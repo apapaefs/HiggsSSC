@@ -1,0 +1,268 @@
+{
+  "gg_h": {
+    "inputs": [
+      {
+        "relative_path": "signal_gg_h_4e/hard-4e.lhe.gz",
+        "sha256": "7b1db549c7cb487d7a21b42e894ab538f25fa1724f3d000ef400957c02c11f1c",
+        "count": 20000
+      },
+      {
+        "relative_path": "signal_gg_h_4mu/hard-4mu.lhe.gz",
+        "sha256": "fda10d96e7bc4e5537d366426d7636d53bebe4c88f876a85fd0cf972fd50eb73",
+        "count": 20000
+      },
+      {
+        "relative_path": "signal_gg_h_2e2mu/hard-2e2mu.lhe.gz",
+        "sha256": "c74ea4ce64abe642252eec33f61253a29807d1a8ec09990d2891e50fe396ee6c",
+        "count": 20000
+      }
+    ],
+    "count": 60000,
+    "nnegative": 10154,
+    "nominal_signed_sum": 12837880.381,
+    "conditional_angular_loose": 0.8106281287457615,
+    "conditional_angular_cracks": 0.8088576891501844,
+    "conditional_angular_mcse_loose": 0.0006258974388018317,
+    "conditional_angular_mcse_cracks": 0.0007133571922643088,
+    "acceptance_loose": 0.4758572345997148,
+    "acceptance_cracks": 0.3685164231170418,
+    "mcse_loose": 0.009459598513724379,
+    "mcse_cracks": 0.007299462114117466,
+    "preangular_loose": 0.587022850213675,
+    "preangular_cracks": 0.45560106315391363,
+    "preangular_mcse_loose": 0.011661681451413502,
+    "preangular_mcse_cracks": 0.009021605253344929,
+    "preangular_half_rule_shift_loose": -0.00038022280893768023,
+    "preangular_half_rule_shift_cracks": -0.00020645834744603686,
+    "half_rule_shift_loose": -6.808367903504697e-05,
+    "half_rule_shift_cracks": 5.522911754990423e-05
+  },
+  "vbf_h": {
+    "inputs": [
+      {
+        "relative_path": "signal_vbf_h_4e/hard-4e.lhe.gz",
+        "sha256": "9dd1e0fcd4d414b0525ef22d1615a02f6b5406eec74ebcec13da54cdb8e96236",
+        "count": 10000
+      },
+      {
+        "relative_path": "signal_vbf_h_4mu/hard-4mu.lhe.gz",
+        "sha256": "ae907e1ff22d40bff1f3805708e090080a90950eb595ee57549489d7d7168476",
+        "count": 10000
+      },
+      {
+        "relative_path": "signal_vbf_h_2e2mu/hard-2e2mu.lhe.gz",
+        "sha256": "fd8bdeb062bf5a12b9ab1aae4f635cb1e823256884d6db58c191ffbf9c17ee0d",
+        "count": 10000
+      }
+    ],
+    "count": 30000,
+    "nnegative": 3672,
+    "nominal_signed_sum": 673914.048,
+    "conditional_angular_loose": 0.7809881592625056,
+    "conditional_angular_cracks": 0.781454747776608,
+    "conditional_angular_mcse_loose": 0.0007380766002960596,
+    "conditional_angular_mcse_cracks": 0.0008968843677797548,
+    "acceptance_loose": 0.4749623013081538,
+    "acceptance_cracks": 0.36860578289139795,
+    "mcse_loose": 0.0020347685010598388,
+    "mcse_cracks": 0.0015608985751645653,
+    "preangular_loose": 0.6081555727511478,
+    "preangular_cracks": 0.47169178246104937,
+    "preangular_mcse_loose": 0.002716262234151469,
+    "preangular_mcse_cracks": 0.0020118926586295246,
+    "preangular_half_rule_shift_loose": -1.558637888277037e-05,
+    "preangular_half_rule_shift_cracks": 8.578542935511191e-05,
+    "half_rule_shift_loose": -4.5560847568015816e-05,
+    "half_rule_shift_cracks": 7.078526383802464e-05
+  },
+  "wp_h": {
+    "inputs": [
+      {
+        "relative_path": "signal_wp_h_4e/hard-4e.lhe.gz",
+        "sha256": "a84e0f73e17ffad62b876c30946ff72c46205bffae5973cebe63e8514d5611cb",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_wp_h_4mu/hard-4mu.lhe.gz",
+        "sha256": "d2722277f4c65342c747ee361a13e2f792e9755626f9c2278efdf93f390bcea3",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_wp_h_2e2mu/hard-2e2mu.lhe.gz",
+        "sha256": "338b1fcf774f316fc816d6556fb454d3dae1ed504bd1c1a19b4b076bdfd21600",
+        "count": 5000
+      }
+    ],
+    "count": 15000,
+    "nnegative": 1266,
+    "nominal_signed_sum": 48901.353732,
+    "conditional_angular_loose": 0.7952473203560689,
+    "conditional_angular_cracks": 0.7971116137399099,
+    "conditional_angular_mcse_loose": 0.001110574951827888,
+    "conditional_angular_mcse_cracks": 0.001318346797614562,
+    "acceptance_loose": 0.37609378446322456,
+    "acceptance_cracks": 0.296846912470925,
+    "mcse_loose": 0.0029731786624276023,
+    "mcse_cracks": 0.0023126801113254724,
+    "preangular_loose": 0.4729268176531925,
+    "preangular_cracks": 0.3724031959315843,
+    "preangular_mcse_loose": 0.003861732648158466,
+    "preangular_mcse_cracks": 0.0029377488513975657,
+    "preangular_half_rule_shift_loose": -4.7778563122102824e-05,
+    "preangular_half_rule_shift_cracks": 6.63887050859624e-05,
+    "half_rule_shift_loose": -8.443490333409631e-06,
+    "half_rule_shift_cracks": 0.0001110812429827579
+  },
+  "wm_h": {
+    "inputs": [
+      {
+        "relative_path": "signal_wm_h_4e/hard-4e.lhe.gz",
+        "sha256": "bdfd973af97790b38b1384d7a1f7ee23ba86f3d440d0e220f7265635761f00da",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_wm_h_4mu/hard-4mu.lhe.gz",
+        "sha256": "43fa3fe12ddf3febb9825879a33ec92f2d4b9e2b91a87cf1a8d355b97753dc7d",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_wm_h_2e2mu/hard-2e2mu.lhe.gz",
+        "sha256": "362999e210677d71fa2cd169bf025c2a9765f2def453b65c581b871b430026d0",
+        "count": 5000
+      }
+    ],
+    "count": 15000,
+    "nnegative": 1296,
+    "nominal_signed_sum": 35599.420560000006,
+    "conditional_angular_loose": 0.792786360274917,
+    "conditional_angular_cracks": 0.7932343153361308,
+    "conditional_angular_mcse_loose": 0.000992738185967166,
+    "conditional_angular_mcse_cracks": 0.0011890493191849972,
+    "acceptance_loose": 0.44469866970905764,
+    "acceptance_cracks": 0.34661905373549246,
+    "mcse_loose": 0.002828975677049959,
+    "mcse_cracks": 0.0021743426219299326,
+    "preangular_loose": 0.5609312823631931,
+    "preangular_cracks": 0.4369693128928917,
+    "preangular_mcse_loose": 0.0037024823991369704,
+    "preangular_mcse_cracks": 0.002768260271045524,
+    "preangular_half_rule_shift_loose": -0.0001310740802309418,
+    "preangular_half_rule_shift_cracks": 5.9815240174287965e-06,
+    "half_rule_shift_loose": -7.558757454778631e-05,
+    "half_rule_shift_cracks": 1.9392730496503585e-05
+  },
+  "z_h": {
+    "inputs": [
+      {
+        "relative_path": "signal_z_h_4e/hard-4e.lhe.gz",
+        "sha256": "b7c1665db7557eb2f0294d2a226d61cec199e444c456cde59af5c8a621a81b7a",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_z_h_4mu/hard-4mu.lhe.gz",
+        "sha256": "183105821acee9bcd29372a78998f68e43a97414fc26312fa9164fe21b43fa70",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_z_h_2e2mu/hard-2e2mu.lhe.gz",
+        "sha256": "6af4beb40c1575f46aa9a798dbcbc5b655f25dbf97f76407d9bcb445ef3861e7",
+        "count": 5000
+      }
+    ],
+    "count": 15000,
+    "nnegative": 1258,
+    "nominal_signed_sum": 48268.916601600016,
+    "conditional_angular_loose": 0.793018872263646,
+    "conditional_angular_cracks": 0.7935975353798309,
+    "conditional_angular_mcse_loose": 0.00101614555222481,
+    "conditional_angular_mcse_cracks": 0.0012036766910167476,
+    "acceptance_loose": 0.42134081624479325,
+    "acceptance_cracks": 0.33023502896207113,
+    "mcse_loose": 0.0028925721485391917,
+    "mcse_cracks": 0.0022333403383111828,
+    "preangular_loose": 0.5313124705873518,
+    "preangular_cracks": 0.41612406067266117,
+    "preangular_mcse_loose": 0.003771155335397152,
+    "preangular_mcse_cracks": 0.0028436759628868062,
+    "preangular_half_rule_shift_loose": -0.00014091474587629715,
+    "preangular_half_rule_shift_cracks": -0.0001116585479407628,
+    "half_rule_shift_loose": -7.534644344581176e-05,
+    "half_rule_shift_cracks": -4.501073874590977e-05
+  },
+  "gg_z_h": {
+    "inputs": [
+      {
+        "relative_path": "signal_gg_z_h_4e/hard-4e.lhe.gz",
+        "sha256": "7e16c4c342b421580156a07f7e88b913158cb026fcda0aae916dd3fb7aec090e",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_gg_z_h_4mu/hard-4mu.lhe.gz",
+        "sha256": "e6864f916a15a793750f083472c004dc15e4d0fa4566b60376bf317857e346d7",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_gg_z_h_2e2mu/hard-2e2mu.lhe.gz",
+        "sha256": "4fbb73f9917b2d21e88d5007420a1737a63af3f13c40af0d17f485a202674897",
+        "count": 5000
+      }
+    ],
+    "count": 15000,
+    "nnegative": 0,
+    "nominal_signed_sum": 6888.900000000003,
+    "conditional_angular_loose": 0.7426792047416003,
+    "conditional_angular_cracks": 0.7416913232780405,
+    "conditional_angular_mcse_loose": 0.0006425979367105032,
+    "conditional_angular_mcse_cracks": 0.0008656250880018232,
+    "acceptance_loose": 0.5164106901041658,
+    "acceptance_cracks": 0.39442247395833313,
+    "mcse_loose": 0.0017535815331007093,
+    "mcse_cracks": 0.0013538814754639288,
+    "preangular_loose": 0.695334791666666,
+    "preangular_cracks": 0.5317879036458332,
+    "preangular_mcse_loose": 0.002480476815200555,
+    "preangular_mcse_cracks": 0.0018018937529054478,
+    "preangular_half_rule_shift_loose": -0.00018500000000121197,
+    "preangular_half_rule_shift_cracks": -5.1341145834160606e-05,
+    "half_rule_shift_loose": -0.0004716796874999485,
+    "half_rule_shift_cracks": -0.0002617708333323421
+  },
+  "tt_h": {
+    "inputs": [
+      {
+        "relative_path": "signal_tt_h_4e/hard-4e.lhe.gz",
+        "sha256": "f7de8b4c79c45288478ed41de567c2b7c33817ede1f708e05029f4de71a72330",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_tt_h_4mu/hard-4mu.lhe.gz",
+        "sha256": "2a4460711e3669176fcb54f2b719bec3263604d7ba3015b505cedda6368f3c01",
+        "count": 5000
+      },
+      {
+        "relative_path": "signal_tt_h_2e2mu/hard-2e2mu.lhe.gz",
+        "sha256": "2aeb9f2365693a569968cbd5a4fdc01bccc92e870401becd4741c6715fbb34ab",
+        "count": 5000
+      }
+    ],
+    "count": 15000,
+    "nnegative": 3753,
+    "nominal_signed_sum": 82429.87829999998,
+    "conditional_angular_loose": 0.7523426141241093,
+    "conditional_angular_cracks": 0.7495326646893532,
+    "conditional_angular_mcse_loose": 0.001354429060990289,
+    "conditional_angular_mcse_cracks": 0.0017628866199151335,
+    "acceptance_loose": 0.5545680294235381,
+    "acceptance_cracks": 0.4204681714121296,
+    "mcse_loose": 0.0030813319658382016,
+    "mcse_cracks": 0.0024514930007151947,
+    "preangular_loose": 0.7371216504453574,
+    "preangular_cracks": 0.5609737790232189,
+    "preangular_mcse_loose": 0.004337616283396719,
+    "preangular_mcse_cracks": 0.0031573977284585645,
+    "preangular_half_rule_shift_loose": -0.00015275241026224684,
+    "preangular_half_rule_shift_cracks": -0.00011373682279181008,
+    "half_rule_shift_loose": -0.00025650728916393195,
+    "half_rule_shift_cracks": -0.00021983732819624846
+  }
+}

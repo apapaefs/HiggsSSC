@@ -1,0 +1,79 @@
+{
+  "source_file": "/home/shared/HiggsSSC/fourlepton/ssc40-20261118/manifest_ssc.json",
+  "source_sha256": "2e58f441ec25b5fb6f82dd83ff786d6e28337029215fd648a2128d55317465c6",
+  "source_field": "samples[].normalization.production_cross_section_pb",
+  "energy_TeV": 40,
+  "higgs_mass_GeV": 125,
+  "modes": {
+    "gg_h": {
+      "cross_section_pb": 226.82097758353328,
+      "hard_order_and_matching": "NNLO+PS",
+      "normalization_rule": "ihixs_n3lo_times_h4l_br",
+      "source_flavours": [
+        "4e",
+        "4mu",
+        "2e2mu"
+      ]
+    },
+    "vbf_h": {
+      "cross_section_pb": 22.2956,
+      "hard_order_and_matching": "NLO+PS",
+      "normalization_rule": "native_production_times_h4l_br",
+      "source_flavours": [
+        "4e",
+        "4mu",
+        "2e2mu"
+      ]
+    },
+    "wp_h": {
+      "cross_section_pb": 3.2705023,
+      "hard_order_and_matching": "NLO+PS",
+      "normalization_rule": "native_production_times_h4l_br",
+      "source_flavours": [
+        "4e",
+        "4mu",
+        "2e2mu"
+      ]
+    },
+    "wm_h": {
+      "cross_section_pb": 2.3891032,
+      "hard_order_and_matching": "NLO+PS",
+      "normalization_rule": "native_production_times_h4l_br",
+      "source_flavours": [
+        "4e",
+        "4mu",
+        "2e2mu"
+      ]
+    },
+    "z_h": {
+      "cross_section_pb": 3.2048941,
+      "hard_order_and_matching": "NLO+PS",
+      "normalization_rule": "native_production_times_h4l_br",
+      "source_flavours": [
+        "4e",
+        "4mu",
+        "2e2mu"
+      ]
+    },
+    "gg_z_h": {
+      "cross_section_pb": 0.45926,
+      "hard_order_and_matching": "LO_loop_induced",
+      "normalization_rule": "native_production_times_h4l_br",
+      "source_flavours": [
+        "4e",
+        "4mu",
+        "2e2mu"
+      ]
+    },
+    "tt_h": {
+      "cross_section_pb": 5.4687732,
+      "hard_order_and_matching": "NLO+PS",
+      "normalization_rule": "native_production_times_h4l_br",
+      "source_flavours": [
+        "4e",
+        "4mu",
+        "2e2mu"
+      ]
+    }
+  }
+}

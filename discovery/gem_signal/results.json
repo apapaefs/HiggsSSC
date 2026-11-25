@@ -1,0 +1,197 @@
+{
+  "mass_gev": 125,
+  "energy_tev": 40,
+  "historical_peak_width_gev": 0.85,
+  "mass_window_gev": [
+    123.3,
+    126.7
+  ],
+  "background_fb_per_gev": 222.5,
+  "historical_inclusive_fb": 282.0,
+  "historical_preangular_fb": 94.0,
+  "historical_postangular_fb": 72.0,
+  "historical_acceptance_preangle": 0.3333333333333333,
+  "historical_acceptance_postangle": 0.2553191489361702,
+  "peak_fraction": 0.955,
+  "br": 0.00227,
+  "core_modes": [
+    "gg_h",
+    "vbf_h",
+    "bb_h"
+  ],
+  "associated_modes": [
+    "wp_h",
+    "wm_h",
+    "z_h",
+    "gg_z_h",
+    "tt_h"
+  ],
+  "calibration": 0.7293541992489936,
+  "angular_correction": 1.0018173418124783,
+  "anchor_checks": {
+    "120": {
+      "gem_published_z": 7.8,
+      "z_from_rounded_yields": 7.71072915148879
+    },
+    "140": {
+      "gem_published_z": 9.0,
+      "z_from_rounded_yields": 8.829428569828385
+    }
+  },
+  "modes": {
+    "gg_h": {
+      "production_pb": 226.82244161097535,
+      "acceptance_before_window": 0.26926746400890816,
+      "signal_window_fb": 132.40339769057357
+    },
+    "vbf_h": {
+      "production_pb": 22.2956,
+      "acceptance_before_window": 0.2693327573806981,
+      "signal_window_fb": 13.017799262077158
+    },
+    "wp_h": {
+      "production_pb": 3.2705023,
+      "acceptance_before_window": 0.21690000853648234,
+      "signal_window_fb": 1.5378120398811341
+    },
+    "wm_h": {
+      "production_pb": 2.3891032,
+      "acceptance_before_window": 0.2532675010439918,
+      "signal_window_fb": 1.3117274412004627
+    },
+    "z_h": {
+      "production_pb": 3.2048941,
+      "acceptance_before_window": 0.24129602698136335,
+      "signal_window_fb": 1.6764595670420104
+    },
+    "gg_z_h": {
+      "production_pb": 0.45926,
+      "acceptance_before_window": 0.28819648908062084,
+      "signal_window_fb": 0.2869303816710234
+    },
+    "tt_h": {
+      "production_pb": 5.4687732,
+      "acceptance_before_window": 0.30722755109518846,
+      "signal_window_fb": 3.642330081811142
+    },
+    "bb_h": {
+      "production_pb": 2.77,
+      "acceptance_before_window": 0.26926746400890816,
+      "signal_window_fb": 1.6169361770292412
+    }
+  },
+  "scenarios": {
+    "historical": {
+      "signal_window_fb": 68.75999999999999,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 7.905537477134579,
+      "gem_fb_inv": 4.000158546931755,
+      "gem_design_months": 4.800190256318106,
+      "exact_median_fb_inv": 4.120721557418648,
+      "exact_design_months": 4.944865868902377,
+      "exact_critical_count": 3401,
+      "null_tail": 2.8557097471972233e-07
+    },
+    "modern_rates_historical_acceptance": {
+      "signal_window_fb": 139.41842323566453,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 16.02934220320763,
+      "gem_fb_inv": 0.9729905170090387,
+      "gem_design_months": 1.1675886204108463,
+      "exact_median_fb_inv": 1.032088038429094,
+      "exact_design_months": 1.2385056461149129,
+      "exact_critical_count": 925,
+      "null_tail": 2.8276817011213664e-07
+    },
+    "modern_rates_and_kinematics": {
+      "signal_window_fb": 147.03813312967998,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 16.90540244363858,
+      "gem_fb_inv": 0.8747601309443099,
+      "gem_design_months": 1.0497121571331718,
+      "exact_median_fb_inv": 0.9304163923359557,
+      "exact_design_months": 1.116499670803147,
+      "exact_critical_count": 841,
+      "null_tail": 2.8373422699365064e-07
+    },
+    "with_associated_production": {
+      "signal_window_fb": 155.49339264128574,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 17.877528257307834,
+      "gem_fb_inv": 0.7822130592743196,
+      "gem_design_months": 0.9386556711291835,
+      "exact_median_fb_inv": 0.8340703987260828,
+      "exact_design_months": 1.0008844784712994,
+      "exact_critical_count": 761,
+      "null_tail": 2.8661455460761405e-07
+    },
+    "ggf_only_direct_reconstruction": {
+      "signal_window_fb": 130.96372403945756,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 15.057280810631802,
+      "gem_fb_inv": 1.1026734275294046,
+      "gem_design_months": 1.3232081130352855,
+      "exact_median_fb_inv": 1.164742465271763,
+      "exact_design_months": 1.3976909583261157,
+      "exact_critical_count": 1034,
+      "null_tail": 2.859958223532873e-07
+    }
+  },
+  "individual_variations": {
+    "boosted_plus_beam": {
+      "signal_window_fb": 145.49915466225934,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 16.728461606659277,
+      "gem_fb_inv": 0.8933630807703422,
+      "gem_design_months": 1.0720356969244107,
+      "exact_median_fb_inv": 0.9497422312400748,
+      "exact_design_months": 1.1396906774880897,
+      "exact_critical_count": 857,
+      "null_tail": 2.8330902794194895e-07
+    },
+    "boosted_minus_beam": {
+      "signal_window_fb": 144.44170826899148,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 16.606883914802964,
+      "gem_fb_inv": 0.9064914431536966,
+      "gem_design_months": 1.0877897317844358,
+      "exact_median_fb_inv": 0.963066402043177,
+      "exact_design_months": 1.1556796824518123,
+      "exact_critical_count": 868,
+      "null_tail": 2.842062756744713e-07
+    },
+    "ggf_scale_up": {
+      "signal_window_fb": 147.9563535251866,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 17.010972917008957,
+      "gem_fb_inv": 0.8639362607182632,
+      "gem_design_months": 1.0367235128619159,
+      "exact_median_fb_inv": 0.9195210881954585,
+      "exact_design_months": 1.1034253058345502,
+      "exact_critical_count": 832,
+      "null_tail": 2.825822439707255e-07
+    },
+    "ggf_scale_down": {
+      "signal_window_fb": 141.64377940875121,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 16.28519788421853,
+      "gem_fb_inv": 0.9426575026249924,
+      "gem_design_months": 1.1311890031499907,
+      "exact_median_fb_inv": 1.0005822110569766,
+      "exact_design_months": 1.2006986532683719,
+      "exact_critical_count": 899,
+      "null_tail": 2.835135654251376e-07
+    },
+    "omit_direct_bbH_yield": {
+      "signal_window_fb": 145.42119695265075,
+      "background_window_fb": 756.5,
+      "gem_z_at_10": 16.719498581718288,
+      "gem_fb_inv": 0.894321169531585,
+      "gem_design_months": 1.073185403437902,
+      "exact_median_fb_inv": 0.9509330666543087,
+      "exact_design_months": 1.1411196799851704,
+      "exact_critical_count": 858,
+      "null_tail": 2.8253197968095023e-07
+    }
+  }
+}
