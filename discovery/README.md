@@ -76,6 +76,8 @@ The two panels show the central model after the mass window and classifier selec
 
 ## Comparison with the 1993 GEM study
 
+Updating the Higgs signal while using GEM's background, photon efficiency before its angular cut, and mass resolution gives a median local diphoton threshold of **0.93 fb⁻¹** at 125 GeV. Using GEM's own significance formula gives **0.875 fb⁻¹**, compared with **4.00 fb⁻¹** for its historical signal interpolated to the same mass. [Calculation, checks and figure](gem_signal/README.md)
+
 | Inclusive diphoton projection | Higgs mass | Significance at 10 fb⁻¹ reported by GEM | Approximate 5σ luminosity | Design months |
 | --- | ---: | ---: | ---: | ---: |
 | GEM, Table 18 | 120 GeV | 7.8σ | 4.11 fb⁻¹ | 4.93 |
