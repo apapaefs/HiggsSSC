@@ -76,6 +76,8 @@ def main():
         run([HERE/'auxiliary_power.py','--scenario',scenario,'--output',a.output/(scenario+'-auxiliary.json')])
     if 'simulated' in suites:
         run([HERE/'simultaneous.py','--output',a.output/'simultaneous-backgrounds.json'])
+        run([HERE/'instrumental_sweep.py','--joint',a.output/'simultaneous-backgrounds.json','--output',a.output/'instrumental-sweep.json'])
+        run([HERE/'scheduled_looks.py','--joint',a.output/'simultaneous-backgrounds.json','--output',a.output/'scheduled-looks.json'])
         run([HERE/'profile.py','--output',a.output/'joint-profile.json'])
         for channel in ('diphoton','combined'):
             run([HERE/'shape_scan.py','--channel',channel,'--nominal-result',a.output/('simulated-'+channel+'-sideband-scan.json'),

@@ -189,6 +189,18 @@ def empty_heavy_flavour():
     return zeros
 
 
+def control_spectra(source,prefix):
+    controls=json.loads(source.read_text())
+    if prefix:
+        # This benchmark and its calibrated discovery records freeze the same five rare processes.
+        frozen=json.loads((HERE/"reach/prefix-200k/prompt.json").read_text())
+        for field in ("mass_edges_gev","flavours"):
+            if frozen[field]!=controls[field]:
+                raise ValueError("Changed control binning for the fixed prefix")
+        controls.update(frozen)
+    return controls
+
+
 def mass_response(source,output):
     modern=json.loads((source/"mass-templates.json").read_text())["templates"]
     vintage=np.genfromtxt(source.parent/"gem/mass-response.csv",delimiter=",",names=True)
@@ -224,7 +236,7 @@ def mass_response(source,output):
 
 def fourlepton_mass(archives, controls, output, lumi, prefix=False):
     arc = json.loads(archives.read_text())
-    pack = json.loads(controls.read_text())
+    pack = control_spectra(controls,prefix)
     if pack["pending_samples"] and not prefix:
         raise ValueError("Incomplete rare and control production: "+", ".join(pack["pending_samples"]))
     edges = np.array(arc["mass_edges_gev"])
@@ -307,7 +319,7 @@ def fourlepton_mass(archives, controls, output, lumi, prefix=False):
     if prefix:
         detail=r"First 200,000 $q\bar q$ showers per flavour"
         if pack["pending_samples"]:
-            detail+=", "+str(len(pack["pending_samples"]))+r" EW $4\ell jj$ samples pending"
+            detail+=", "+str(len(pack["pending_samples"]))+r" EW $4\ell jj$ samples excluded"
     fig.suptitle(rf"SSC expectation, $\sqrt{{s}}=40$ TeV, {lumi:g} fb$^{{-1}}$" + "\n" + detail,fontsize=12)
     fig.savefig(output/(stem+".pdf"), metadata=PDF_META)
     plt.close(fig)
@@ -353,7 +365,7 @@ def fourlepton_observables(source, output, lumi, prefix=False):
     if not archived.is_file():
         archived=HERE/"fourlepton/archive-prefix200k.json"
     expected={s["sample"] for s in json.loads(archived.read_text())["samples"]}
-    controls=json.loads((HERE/"fourlepton_controls/spectra.json").read_text())
+    controls=control_spectra(HERE/"fourlepton_controls/spectra.json",prefix)
     expected.update(s["generation"]["name"] for s in controls["prompt_samples"])
     missing=expected.difference(s["name"] for s in samples)
     if not prefix and (missing or controls["pending_samples"]):
@@ -419,7 +431,7 @@ def fourlepton_observables(source, output, lumi, prefix=False):
         title+="\n"+r"First 200,000 $q\bar q$ showers per flavour"
         nmissing=len(missing.union(controls["pending_samples"]))
         if nmissing:
-            title+=f", {nmissing} prompt samples pending"
+            title+=f", {nmissing} prompt samples excluded"
     fig.suptitle(title,fontsize=12)
     stem="prefix-observables" if prefix else "fourlepton-observables"
     rows_to_csv(output/(stem+".csv"),rows)

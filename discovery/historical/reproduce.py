@@ -260,6 +260,9 @@ def reproduce(target, scratch, require_complete):
     flags=["--partial"] if controls["pending_samples"] else []
     run("fourlepton_controls/package.py",raw_controls,"--output",out_control,*flags)
     completed("Rare four-lepton and loose-lepton control yields")
+    if (FOUR/"hf-sidebands.json").is_file():
+        run("control_tables.py","--controls",out_control,"--output",out_control.parent)
+        completed("Loose-to-tight real-lepton control counts and instrumental probe coefficients by flavour")
     if prefix_packet.is_file():
         run("plots.py","fourlepton-prefix","--input",target/"fourlepton","--output",target/"fourlepton")
         completed("Audited quark-continuum prefix mass spectrum with available prompt backgrounds")

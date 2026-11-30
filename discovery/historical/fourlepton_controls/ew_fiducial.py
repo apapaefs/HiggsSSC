@@ -171,6 +171,12 @@ def main():
     p.add_argument("--jobs", type=int, default=12)
     p.add_argument("--points", type=int, default=180)
     p.add_argument("--seed", type=int, default=937019)
+    p.add_argument(
+        "--selection-seed",
+        type=int,
+        default=937019,
+        help="Keep fixed to compare integration seeds on the same diagrams",
+    )
     p.add_argument("--strata", type=int, default=16)
     p.add_argument("--ranks", type=int, nargs="+", default=[2, 5, 12, 60])
     a = p.parse_args()
@@ -184,7 +190,7 @@ def main():
             Path(__file__).with_suffix(".f"),
             a.seed + i,
         )
-        cfg[flavour] = plan(pdirs[flavour], a.seed + 983 * i, a.strata)
+        cfg[flavour] = plan(pdirs[flavour], a.selection_seed + 983 * i, a.strata)
     previous = 0
     for limit in a.ranks:
         tasks = [
@@ -202,6 +208,7 @@ def main():
             pdf="nn23lo1",
             sqrt_s_gev=40000,
             seed=a.seed,
+            selection_seed=a.selection_seed,
             points=a.points,
             rank=limit,
         )

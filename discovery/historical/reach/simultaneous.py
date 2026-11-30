@@ -15,10 +15,11 @@ from sideband_shape import transfers
 from peak_statistics import peak_statistics,shift_model
 
 
-def electron_limit(model):
-    data=json.loads((HIST/'fourlepton_controls/fake-shapes.json').read_text())
+def electron_limit(model,index=None,data=None):
+    if data is None:data=json.loads((HIST/'fourlepton_controls/fake-shapes.json').read_text())
+    if index is None:index=model.anchor
     nbin=len(data['mass_edges_gev'])-1
-    mask=np.concatenate([next(c for c in model.comp if c['name']==flavour)['mask'][model.anchor]
+    mask=np.concatenate([next(c for c in model.comp if c['name']==flavour)['mask'][index]
                          for flavour in data['flavours']])
     if len(mask)!=nbin*len(data['flavours']):
         raise ValueError('Electron fake and four-lepton mass spectra have different binning')
@@ -105,6 +106,24 @@ def reach(model,p0,tau,gmax,hypotheses,power):
                 design_months=1.2*lumi,checked_power=test(lumi),calendar=calendar(lumi,extend=True))
 
 
+def mass_grid(scenario):
+    from shape_scan import alternatives,closure,guard
+    from sideband_scan import SidebandScan
+    model=SidebandScan('combined',scenario)
+    fitted=closure();variants,_=alternatives(model,fitted)
+    shape=guard(model,fitted,variants,None)
+    data=json.loads((HIST/'fourlepton_controls/fake-shapes.json').read_text())
+    rows=[]
+    for i,mass in enumerate(model.mass):
+        upper=shape[i]['upper_fraction']
+        lep=electron_limit(model,i,data)['conservative_sum_fb'] if mass>=110 else 0.
+        rows.append(dict(mass_gev=mass,photon_fraction_ceiling=upper,
+                         photon_test_fraction=upper*np.exp(model.weights[i,0]),
+                         fourlepton_template_signal_fb=model.ref[i,1],
+                         fourlepton_prompt_fb=model.b[i,1],fourlepton_instrumental_upper_fb=lep))
+    return rows
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--scenario',default='simulated')
@@ -141,7 +160,11 @@ def main():
                                instrumental=name,tests=values,
                                conditional_sufficient=optimized(changed,a.scenario,es,worst['fraction_ceiling'],gmax,
                                    [(len(model.model.mass),p) for p in (.5,.9)])))
-    output=dict(scenario=a.scenario,peak_mc_covariances=cov,peak_mc_variations=shifts,photon_null_transfer=worst,photon_signal_fraction=model.p1,
+    grid=mass_grid(a.scenario)
+    anchor=grid[model.model.anchor]
+    np.testing.assert_allclose([anchor['photon_fraction_ceiling'],anchor['fourlepton_instrumental_upper_fb']],
+                               [worst['fraction_ceiling'],fake['conservative_sum_fb']])
+    output=dict(scenario=a.scenario,mass_grid=grid,peak_mc_covariances=cov,peak_mc_variations=shifts,photon_null_transfer=worst,photon_signal_fraction=model.p1,
         lepton_signal_fb=model.s4,lepton_prompt_fb=model.b4,empty_control_exposures_fb_inv=es,
         electron_stress=fake,results=results,
         size='At each mass the expected product of the guarded conditional photon likelihood ratio and the per-count lepton likelihood ratio, including the empty event controls, is at most one under the declared null. Markov and the union bound control any upward discovery in the scan. Power is a lower bound from the response at the true 125 GeV mass.',

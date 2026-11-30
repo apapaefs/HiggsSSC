@@ -3,6 +3,7 @@ import csv
 import gzip
 import json
 import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +23,13 @@ def table(path):
 
 def read_json(path):
     return json.loads(path.read_text())
+
+
+def write_result(path,record):
+    with tempfile.NamedTemporaryFile('w',dir=path.parent,prefix='.'+path.name+'.',delete=False) as stream:
+        json.dump(record,stream,indent=2,allow_nan=False)
+        stream.write('\n')
+    os.replace(stream.name,path)
 
 
 def signal_scale(mode,scenario):

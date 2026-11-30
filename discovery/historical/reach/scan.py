@@ -1,6 +1,5 @@
 """Conditional global discovery power from overlapping exact Poisson mass windows."""
 import argparse
-from inputs import audited_prefix
 import hashlib
 import json
 import math
@@ -14,7 +13,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import gammaincinv, logsumexp
 from scipy.stats import norm, poisson
-from inputs import HERE,HIST,MASSES,SCENARIOS,calendar,fourlepton,photon
+from inputs import HERE,HIST,MASSES,SCENARIOS,audited_prefix,calendar,fourlepton,photon,write_result
 sys.path.insert(0,str(HIST.parent))
 from likelihood import ALPHA,fourlepton_counting_reach
 
@@ -259,7 +258,7 @@ def main():
                 reference_background_fb=model.b[model.anchor].tolist(),
                 components=[dict(name=c["name"],window_gev=c["edges"][[c["lo"][model.anchor],c["hi"][model.anchor]]].tolist(),
                                  signed_negative_rate_fb=c["clipped_fb"]) for c in model.comp],crossings=results)
-    path.write_text(json.dumps(record,indent=2,allow_nan=False)+"\n")
+    write_result(path,record)
     print(path,[(r["global_luminosity_fb_inv"],r["checked_power"],r["checked_global_p"]) for r in results],flush=True)
 
 

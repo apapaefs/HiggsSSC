@@ -102,7 +102,7 @@ def repeated(record,out):
         ax.axvspan(date(2006,1,1),date(2006,12,31),color="#66737e",alpha=.11,zorder=0)
         ax.set(title=title,xlabel="Scheduled seminar",xlim=(date(2003,6,1),date(2006,12,31)),ylim=(-.035,1.04))
         ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(7,)))
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))
         ax.tick_params(direction="in",top=True,right=True)
     axes[0].set_ylabel("Lower bound on discovery probability")
     axes[0].legend(frameon=False,fontsize=7,loc="upper left")

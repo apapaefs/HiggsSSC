@@ -48,6 +48,22 @@ class CountTests(unittest.TestCase):
         reference=np.sum(indicator*ph[:,None,None]*off[None,:,None]*leps[None,None,:])
         self.assertAlmostEqual(SidebandScan.tail(b,3.124,w,0.),reference,places=12)
 
+    def test_profiled_instrumental_interval(self):
+        from simultaneous import lepton_score
+        b=.15;s=1.6;tau=5.49;gmax=1.1;lumi=3.
+        k=np.arange(35)
+        envelope=np.exp(poisson.logpmf(k,lumi*(b+s))-lepton_score(k,lumi,b,s,tau,gmax))
+        for g in np.linspace(0,gmax,7):
+            for f in np.linspace(0.,1.8,17):
+                self.assertTrue(np.all(poisson.pmf(k,lumi*(b+g+f))*np.exp(-tau*f)<=envelope+1e-13))
+
+    def test_binomial_lookup_tails(self):
+        from sideband_power import survival_table
+        n=np.array([1,12,80,420,12800]);p=.109
+        k=np.arange(-15,251)[None,:]+np.rint(n*p).astype(int)[:,None]
+        result=survival_table(n,p,k.min(axis=1),k.max(axis=1))(k)
+        np.testing.assert_allclose(result,binom.sf(k-1,n[:,None],p),rtol=1e-11,atol=1e-17)
+
     def test_scan_overlaps(self):
         m=Search('diphoton','gem')
         c=m.comp[0];i=m.anchor

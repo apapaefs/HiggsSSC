@@ -54,7 +54,7 @@ def main():
                 raise ValueError(f'Power misses the requested crossing in {path.name}')
         files.update(['diphoton/sidebands.csv','diphoton/background-variations.npz'])
     if (HERE/'simultaneous-backgrounds.json').exists():
-        files.update(['diphoton/signal-covariance.npz','fourlepton/hf.json','fourlepton_controls/fake-shapes.json','diphoton/sidebands.json'])
+        files.update(['diphoton/signal-covariance.npz','fourlepton/hf.json','fourlepton_controls/fake-shapes.json','fourlepton_controls/fake-candidates.npz','diphoton/sidebands.json'])
     if not nr:raise ValueError('No reach files present')
     files.add('reach/ssc-mock-luminosity.csv')
     data=''.join(f'{hashlib.sha256((HIST/f).read_bytes()).hexdigest()}  {f}\n' for f in sorted(files))

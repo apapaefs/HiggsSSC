@@ -33,7 +33,8 @@ d=discovery/historical/diphoton
 sig=discovery/mass_scan/gem_range/lepton_tag/signal
 release=/home/shared/HiggsSSC/student-results/ssc40-discovery-20261123
 native=/home/shared/HiggsSSC/diphoton/ssc40-20261118
-parents=$HOME/HiggsSSC/inputs/pipeline/sideband_20pct_20261120/nlo/parents
+historical=/home/shared/HiggsSSC/student-results/ssc40-historical-20261130/diphoton
+parents="$historical/isolation-parents"
 events=/home/shared/HiggsSSC/fourlepton/ssc40-20261118/nominal/events
 work=$(mktemp -d)
 python3 hfourlepton/hwsim/build_plugin.py --source-repo /home/shared/Herwig/src/Herwig-7.3.0/Contrib/hwsim --output-dir "$work/plugin"
@@ -53,7 +54,7 @@ python3 "$d/isolation_reduce.py" "$work/isolation" "$work/isolation-showers" "$w
 python3 "$d/isolation.py" "$work/isolation-events.npz" "$work/isolation-transfer.json"
 ~~~
 
-The rare-photon integration uses separate hard samples, each with a finite source denominator. A second, larger single-photon run replaces the two small single-photon pilots. The original two-photon samples enter once. The run names in these commands are used by the packet packer.
+The student snapshot includes the complete hard LHE inputs, the 230 shower-response packets and the first full ROOT shower shard of each of the five rare photon processes. To generate full particle-level trees for every rare event, add `--keep-all-roots` to the two shower commands. The rare-photon integration uses separate hard samples, each with a finite source denominator. A second, larger single-photon run replaces the two small single-photon pilots. The original two-photon samples enter once. The run names in these commands are used by the packet packer.
 
 ~~~bash
 mg5="$PWD/MG5_aMC_v3_5_15/bin/mg5_aMC"

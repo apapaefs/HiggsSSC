@@ -1,6 +1,5 @@
 """Calibrate a mass scan with independent Poisson sidebands for the diphoton normalization."""
 import argparse
-from inputs import audited_prefix
 import json
 from pathlib import Path
 
@@ -8,6 +7,7 @@ import numpy as np
 from scipy.special import logsumexp
 from scipy.stats import poisson
 
+from inputs import audited_prefix,write_result
 from scan import ALPHA, HERE, SCENARIOS, Search
 from sideband_power import OnOff
 
@@ -154,7 +154,7 @@ def main():
                 reference_signal_fb=m.true[m.anchor].tolist(),reference_background_fb=m.b[m.anchor].tolist(),
                 reference_gamma_on_side_fb=m.onoff.bb.tolist(),crossings=results)
     path=a.output or HERE/(a.scenario+"-"+a.channel+"-sideband-scan.json")
-    path.write_text(json.dumps(record,indent=2,allow_nan=False)+"\n")
+    write_result(path,record)
     print(path,[(r["global_luminosity_fb_inv"],r["checked_power"],r["checked_global_p"]) for r in results],flush=True)
 
 

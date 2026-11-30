@@ -49,7 +49,7 @@ def verify(folder):
     for required in ('joint-profile.json','independent-tail.json','simultaneous.json','auxiliary.json',
                      'combined-shape-and-HF.json',CENTRAL+'-combined-coherent-shapes.json',
                      'sideband-discovery-probability.pdf','sideband-local-probabilities.csv',
-                     'sideband-discovery-power.csv','discovery-summary.csv'):
+                     'sideband-discovery-power.csv','discovery-summary.csv','scheduled-looks.json','instrumental-sweep.json'):
         if not (folder/required).exists():raise FileNotFoundError(folder/required)
     joint=json.loads((folder/'simultaneous.json').read_text())
     for r in joint['results']+joint['peak_mc_variations']:
@@ -78,6 +78,8 @@ def main():
     second=[['shape_scan.py','--channel','combined','--scenario',CENTRAL,'--nominal-result',nominal,
              '--output',folder/(CENTRAL+'-combined-coherent-shapes.json')],
             ['excursion.py',*[f for _,s,_,f in commands(folder) if s==CENTRAL],'--output',folder/'independent-tail.json'],
+            ['instrumental_sweep.py','--scenario',CENTRAL,'--joint',folder/'simultaneous.json','--output',folder/'instrumental-sweep.json'],
+            ['scheduled_looks.py','--scenario',CENTRAL,'--joint',folder/'simultaneous.json','--output',folder/'scheduled-looks.json'],
             ['summary.py','--scenario',CENTRAL,'--results',folder,'--output',folder]]
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(run,second))
     run(['report.py','--results',folder,'--output',folder]);verify(folder)
