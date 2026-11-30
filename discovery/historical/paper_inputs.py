@@ -3,6 +3,7 @@ import argparse
 import csv
 from datetime import date
 import json
+import math
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -66,6 +67,74 @@ def calendar_table(path):
         body+r'\botrule\end{tabular}'+'\n')
 
 
+def assumptions_table(folder, central):
+    definitions = [
+        ('gem_legacy_photon_rate', r'GEM diphoton signal and continuum rates'),
+        ('gem', r'Updated signal, GEM diphoton continuum'),
+        (central, r'Updated signal and simulated backgrounds'),
+        ('simulated_ggf_only', r'Gluon fusion alone in both channels'),
+        ('simulated_native_ggf', r'Native MiNNLO gluon-fusion normalization'),
+        ('simulated_born_mixture', r'Jet-to-photon probabilities by jet flavour'),
+        ('simulated_cone', r'Cone-isolated prompt diphoton calculation'),
+        ('simulated_fake_stress', r'Doubled $\gamma j$ and quadrupled $jj$'),
+        ('simulated_mixed_zz', r'Mixed-flavour neutral continuum raised by 63\%'),
+        ('simulated_sdc_background', r'Four-lepton continuum stress from SDC'),
+    ]
+    lines = [r'\begin{tabular}{@{}lrr@{}}\toprule',
+             r'Assumption & 50\% [fb$^{-1}$] & 90\% [fb$^{-1}$] \\ \midrule']
+    for i, (name, label) in enumerate(definitions):
+        record = json.loads((folder / f'{name}-combined-sideband-scan.json').read_text())
+        if (record['scenario'], record['channel'], record['treatment']) != (name, 'combined', 'photon_on_off_scan'):
+            raise ValueError(f'Unexpected analysis for {name}')
+        exposures = {row['power_requested']: row['global_luminosity_fb_inv'] for row in record['crossings']}
+        if set(exposures) != {.5, .9}:
+            raise ValueError(f'Missing discovery probability for {name}')
+        if i == 3:
+            lines.append(r'\midrule')
+        lines.append(f'{label} & {exposures[.5]:.2f} & {exposures[.9]:.2f} '+r'\\')
+    return '\n'.join([*lines, r'\botrule\end{tabular}', ''])
+
+
+def lepton_yields(archive_path, rare_path):
+    archive=json.loads(archive_path.read_text())
+    rare=json.loads(rare_path.read_text())
+    edges=archive['mass_edges_gev']
+    flavours=archive['flavours']
+    if (rare['mass_edges_gev'],rare['flavours'])!=(edges,flavours):
+        raise ValueError('Different mass bins or flavour definitions for rare and continuum samples')
+    n=len(edges)-1
+    selected={f:{i*n+b for b in range(n) if 120<=edges[b] and edges[b+1]<=130}
+              for i,f in enumerate(flavours)}
+    selected['All']=set.union(*selected.values())
+    categories={'Higgs':[],r'$q\bar q\to4\ell$':[],r'$gg\to4\ell$':[],
+                'Rare prompt':[]}
+    for row in archive['samples']:
+        key='Higgs' if row['category']=='signal' else { 'qq':r'$q\bar q\to4\ell$','gg':r'$gg\to4\ell$'}[row['sample'].split('_')[1]]
+        categories[key].append(row)
+    for row in rare['prompt_samples']:
+        key=r'EW $4\ell jj$' if row['generation']['name'].startswith('ew4ljj_') else 'Rare prompt'
+        categories.setdefault(key,[]).append(row)
+    lines=[r'\begin{tabular}{@{}lrrrr@{}}\toprule',r'Process & $4e$ & $2e2\mu$ & $4\mu$ & All \\ \midrule']
+    for key,rows in categories.items():
+        values=[]
+        for f in ('4e','2e2mu','4mu','All'):
+            use=selected[f]
+            mean=sum(v for row in rows for i,v in row['rates_fb'] if i in use)
+            var=sum(v*(1 if i==j else 2) for row in rows for i,j,v in row['source_covariance_fb2'] if i in use and j in use)
+            if var < -1e-12: raise ValueError('Negative variance in flavour table')
+            events,error=10*mean,10*math.sqrt(max(0,var))
+            if events==error==0:
+                values.append(r'\textemdash')
+            elif 0<abs(events)<.001:
+                order=math.floor(math.log10(abs(events)))
+                values.append(f'$({events/10**order:.1f}\\pm{error/10**order:.1f})10^{{{order}}}$')
+            else:
+                decimals=3 if abs(events)<.1 else 2
+                values.append(f'${events:.{decimals}f}\\pm{error:.{decimals}f}$')
+        lines.append(key+' & '+' & '.join(values)+r' \\')
+    return '\n'.join([*lines,r'\botrule\end{tabular}',''])
+
+
 def seminar_macros(path):
     doc=json.loads(path.read_text())
     lines=[]
@@ -82,12 +151,33 @@ def seminar_macros(path):
     return '\n'.join(lines)+'\n'
 
 
+def tracker_macros(path):
+    doc=json.loads(path.read_text())
+    keys={'tracker_and_sdc_muons':'TrackerVeto','tracker_without_veto_and_sdc_muons':'TrackerLoose'}
+    out={}
+    for row in doc['rows']:
+        name=keys.get(row['working_point'])
+        if name:
+            base=name if row['shared_fraction']==0 else 'TrackerPhoton'
+            key=base+('Median' if row['power']==.5 else 'Ninety')
+            value=row['preferred_sufficient_fb_inv']
+            if key in out and abs(out[key]-value)>1e-7:
+                raise ValueError('Inconsistent lepton-independent photon limit')
+            out[key]=value
+    if len(out)!=6:
+        raise ValueError('Incomplete tracker study')
+    return ''.join('\\newcommand{\\'+key+'}{'+f'{v:.2f}'+'}\n' for key,v in sorted(out.items()))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('inputs',type=Path,help='Historical analysis output or the released historical directory')
     p.add_argument('paper',type=Path,help='Checkout of the HiggsAtSSC manuscript')
     p.add_argument('--install',action='store_true',help='Update the named manuscript inputs')
-    p.add_argument('--prefix-200k',action='store_true',help='Use the explicitly labelled finite-sample study')
+    scope_group=p.add_mutually_exclusive_group()
+    scope_group.add_argument('--prefix-200k',action='store_true',help='Use the explicitly labelled quark subsample')
+    scope_group.add_argument('--full-quarks',action='store_true',help='Use the complete quark sample and five rare prompt processes')
+    scope_group.add_argument('--weighted-ew',action='store_true',help='Use complete quark spectra and all eight rare prompt processes from the weighted electroweak calculation')
     a=p.parse_args()
     if not (a.paper/'main.tex').is_file():
         p.error('Specify a manuscript checkout containing main.tex')
@@ -97,29 +187,51 @@ def main():
     if a.prefix_200k:
         data=data/'prefix-200k'
         scenario='simulated_prefix'
+    elif a.full_quarks:
+        data=data/'full-qq-five-prompt'
+        scenario='simulated_full_qq'
+    elif a.weighted_ew:
+        data=data/'full-qq-weighted-ew'
+        scenario='simulated_ew_weighted'
+    five_prompt=a.prefix_200k or a.full_quarks
+    named=five_prompt or a.weighted_ew
     search=json.loads((data/f'{scenario}-combined-sideband-scan.json').read_text())
-    joint_path='simultaneous.json' if a.prefix_200k else 'simultaneous-backgrounds.json'
+    joint_path='simultaneous.json' if named else 'simultaneous-backgrounds.json'
     joint=json.loads((data/joint_path).read_text())
     if search['scenario']!=scenario or joint['scenario']!=scenario:
         raise ValueError('Mixed study or detector convention')
     figure_sources={k:base/(v+'.pdf') for k,v in FIGURES.items()}
-    lepton='prefix-' if a.prefix_200k else 'fourlepton-'
+    lepton={ 'simulated_prefix':'prefix-','simulated_full_qq':'full-five-',
+            'simulated_ew_weighted':'weighted-ew-','simulated':'fourlepton-'}[scenario]
     for name,suffix in [('lepton-observables','observables'),('lepton-mass','mass')]:
         figure_sources['historical-'+name]=base/'fourlepton'/(lepton+suffix+'.pdf')
-    power=data if a.prefix_200k else data/'simulated-figures'
-    calendars=data if a.prefix_200k else base
+    power=data if named else data/'simulated-figures'
+    calendars=data if named else base
     figure_sources.update({'historical-discovery':power/'sideband-discovery-probability.pdf',
         'historical-uncertainty':power/'uncertainty-power.pdf',
         'historical-calendar':calendars/'historical-calendar.pdf',
         'historical-scheduled-announcements':calendars/'scheduled-announcements.pdf'})
     expected={Path('figures')/(name+'.pdf'):source.read_bytes() for name,source in figure_sources.items()}
     scope=("The current benchmark uses 200,000 quark-continuum showers per flavour and five rare prompt four-lepton samples. The pure electroweak four-lepton plus two-jet samples are still being integrated." if a.prefix_200k else
+           "The current benchmark uses the complete quark and gluon continua and five rare prompt four-lepton samples. The pure electroweak four-lepton plus two-jet contribution is evaluated separately." if a.full_quarks else
+           "The simulation includes the quark and gluon continua, five rare prompt processes and the three flavours of non-Higgs electroweak four-lepton plus two-jet production, evaluated with weighted full tree amplitudes." if a.weighted_ew else
            "The simulation includes the quark and gluon continua, rare prompt processes and non-Higgs electroweak production of four leptons and two jets.")
     expected[Path('sections/historical-numbers.tex')]=(macros(search,joint)+seminar_macros(data/'scheduled-looks.json')+
+        tracker_macros(data/'tracker-power.json')+
         "\\newcommand{\\HistScope}{"+scope+"}\n").encode()
     expected[Path('sections/historical-calendar-rows.tex')]=calendar_table(calendars/'historical-calendar.csv').encode()
+    expected[Path('sections/historical-assumptions.tex')]=assumptions_table(data,scenario).encode()
+    archive='archive-prefix200k.json' if a.prefix_200k else 'archive-spectra.json'
+    rare=base/'reach/prefix-200k/prompt.json' if five_prompt else base/'fourlepton_controls'/('spectra-importance.json' if a.weighted_ew else 'spectra.json')
+    expected[Path('sections/historical-flavour-yields.tex')]=lepton_yields(base/'fourlepton'/archive,rare).encode()
     if a.prefix_200k:
         expected[Path('sections/historical-reach-table.tex')]=prefix_table(data).encode()
+    elif a.full_quarks or a.weighted_ew:
+        table=(data/'historical-reach-table.tex').read_text()
+        scope_label='tab:historical-reach-'+scenario.replace('_','-')
+        if scope_label not in table:
+            raise ValueError('Wrong study in independently generated luminosity table')
+        expected[Path('sections/historical-reach-table.tex')]=table.replace(scope_label,'tab:historical-reach').encode()
     else:
         expected[Path('sections/historical-reach-table.tex')]=(base/'historical-reach-table.tex').read_bytes()
     for filename,data in expected.items():

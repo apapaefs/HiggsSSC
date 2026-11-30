@@ -32,6 +32,7 @@ GEM,160,4mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.73,1
 GEM,160,4mu accepted signal [fb],Born ggF shower vs historical signal,0.56,0.44871803757042394,0.8012822099471856,0.015934444724471877
 GEM,160,2e2mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.56,1.4634024434672313,0.9380784894020713,0.04692933220825598
 GEM,160,2e2mu accepted signal [fb],Born ggF shower vs historical signal,1.4,0.8547396923095643,0.6105283516496888,0.024511341722437283
-GEM,140,4e continuum density [fb/GeV],Pending archive projection,0.025,,,
-GEM,140,4mu continuum density [fb/GeV],Pending archive projection,0.016,,,
-GEM,140,2e2mu continuum density [fb/GeV],Pending archive projection,0.038,,,
+GEM,140,4e continuum density [fb/GeV],prompt qq/gg continuum vs historical total,0.025,0.011685269884076576,0.467410795363063,0.0005201664941187122
+GEM,140,4e prompt neutral-current density [fb/GeV],qq and gg neutral-current vs GEM Table 21 ZZ,0.011,0.011685269884076576,1.0622972621887796,0.0005201664941187122
+GEM,140,4mu continuum density [fb/GeV],prompt qq/gg continuum vs historical total,0.016,0.0096250906792172,0.6015681674510749,0.00039106168603925476
+GEM,140,2e2mu continuum density [fb/GeV],prompt qq/gg continuum vs historical total,0.038,0.017849414157287795,0.46972142519178406,0.0008165881222072973

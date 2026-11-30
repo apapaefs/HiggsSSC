@@ -1,0 +1,161 @@
+{
+  "conditional": true,
+  "scenario": "gem_vertex",
+  "channel": "combined",
+  "range_gev": [
+    80.0,
+    160.0
+  ],
+  "fourlepton_release": "full source release",
+  "toys": 20000,
+  "seed": 890450,
+  "scan_input_sha256": "ff70612baa46b56814331d3f518912173c39c4e9998765b6d268c1c6c58fa03a",
+  "reference_signal_fb": [
+    88.95049232407911,
+    1.6482099580198917
+  ],
+  "reference_background_fb": [
+    668.7111898984731,
+    0.1376012770766498
+  ],
+  "components": [
+    {
+      "name": "diphoton",
+      "window_gev": [
+        123.5,
+        126.5
+      ],
+      "signed_negative_rate_fb": [
+        0.0018498481713777437,
+        -0.0
+      ]
+    },
+    {
+      "name": "4e",
+      "window_gev": [
+        123.0,
+        127.0
+      ],
+      "signed_negative_rate_fb": [
+        0.001348777164913845,
+        0.00018078108968486552
+      ]
+    },
+    {
+      "name": "4mu",
+      "window_gev": [
+        122.5,
+        127.5
+      ],
+      "signed_negative_rate_fb": [
+        0.001131838323359609,
+        0.00011836970724782219
+      ]
+    },
+    {
+      "name": "2e2mu",
+      "window_gev": [
+        122.5,
+        127.5
+      ],
+      "signed_negative_rate_fb": [
+        0.0012574446224597304,
+        5.981924327651807e-20
+      ]
+    }
+  ],
+  "crossings": [
+    {
+      "power_requested": 0.5,
+      "global_luminosity_fb_inv": 1.8012142943695535,
+      "global_design_months": 2.161457153243464,
+      "checked_power": 0.5028,
+      "checked_power_mc_se": 0.002499960799692667,
+      "checked_global_p": 2.905185847001957e-07,
+      "checked_global_p_mc_se": 4.143713192908487e-09,
+      "local_fb_inv": 1.4628561294186004,
+      "local_design_months": 1.7554273553023205,
+      "sufficient_bonferroni_fb_inv": 2.03524157688723,
+      "score_threshold": 17.1381973541953,
+      "anchor_null_exact": 1.9701711931563266e-09,
+      "anchor_null_sampled": 1.6287552472654608e-09,
+      "anchor_null_se": 2.944083607710241e-10,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-11",
+          "seminar": "2005-07-04"
+        }
+      },
+      "history": [
+        [
+          1.7490488531529151,
+          0.46444644464446444,
+          0.0061085287195485035,
+          17.169239256986145
+        ],
+        [
+          1.8012142943695535,
+          0.50405,
+          0.0035354179208404767,
+          17.1381973541953
+        ],
+        [
+          1.8012142943695535,
+          0.4993166666666667,
+          0.002041239546025713,
+          17.1381973541953
+        ]
+      ]
+    },
+    {
+      "power_requested": 0.9,
+      "global_luminosity_fb_inv": 2.8350885588282844,
+      "global_design_months": 3.4021062705939413,
+      "checked_power": 0.897375,
+      "checked_power_mc_se": 0.0015173423260342405,
+      "checked_global_p": 2.8403958465998893e-07,
+      "checked_global_p_mc_se": 3.995214215448164e-09,
+      "local_fb_inv": 2.456291268000109,
+      "local_design_months": 2.9475495216001306,
+      "sufficient_bonferroni_fb_inv": 3.18797388913285,
+      "score_threshold": 17.17393394914606,
+      "anchor_null_exact": 2.004982491435027e-09,
+      "anchor_null_sampled": 2.1577258758362664e-09,
+      "anchor_null_se": 3.5526143999355345e-10,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-19",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-01",
+          "seminar": "2005-12-13"
+        }
+      },
+      "history": [
+        [
+          2.8221325785664795,
+          0.8975397539753975,
+          0.0037142564762673845,
+          17.17559170034815
+        ],
+        [
+          2.8350885588282844,
+          0.90065,
+          0.0021151782135319006,
+          17.17393394914606
+        ],
+        [
+          2.8350885588282844,
+          0.8986333333333333,
+          0.0012321489733764313,
+          17.17393394914606
+        ]
+      ]
+    }
+  ]
+}

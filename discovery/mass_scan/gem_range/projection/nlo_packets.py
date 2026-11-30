@@ -22,8 +22,12 @@ OVERLAP = slice(35, 90)
 SAMPLES = ("bkg_prompt_aa", "bkg_gamma_j")
 
 
-def project_tree(path, cross_section_pb, parent_events, denominator, shard_events, gem_angular=False):
+def project_tree(path, cross_section_pb, parent_events, denominator, shard_events, gem_angular=False, angle_edges=None):
     ids, masses, weights = [], [], []
+    axis=EDGES if angle_edges is None else angle_edges
+    low,high=(EDGES[0],EDGES[-1]) if angle_edges is None else (80.,160.)
+    if angle_edges is not None and not gem_angular:
+        raise ValueError("An angle projection requires the historical photon selection")
     with uproot.open(path) as source:
         for arrays in source["Data2"].iterate(["variables", "sourceevent", "eventweight"],
                                               step_size="64 MB", library="np", how=dict):
@@ -31,7 +35,7 @@ def project_tree(path, cross_section_pb, parent_events, denominator, shard_event
             eligible = v[:, 9] >= 2
             if not (np.isfinite(v[eligible, 0]).all() and np.isfinite(arrays["eventweight"]).all()):
                 raise ValueError(f"Nonfinite mass or weight in {path}")
-            keep = eligible & (v[:, 0] >= EDGES[0]) & (v[:, 0] < EDGES[-1])
+            keep = eligible & (v[:, 0] >= low) & (v[:, 0] < high)
             if gem_angular:
                 selected = v[keep]
                 m, p1, eta1, p2, eta2 = selected[:, :5].T
@@ -39,25 +43,27 @@ def project_tree(path, cross_section_pb, parent_events, denominator, shard_event
                 if np.any(~np.isfinite(cosine)) or np.any(np.abs(cosine)>1.000001):
                     raise ValueError(f"Unphysical photon angles at {path}")
                 keep[keep] = np.abs(cosine)<.7
-            masses.append(v[keep, 0])
+            masses.append(v[keep,0] if angle_edges is None else np.abs(cosine[np.abs(cosine)<.7]))
             ids.append(arrays["sourceevent"].reshape(-1)[keep])
             weights.append(arrays["eventweight"].reshape(-1)[keep])
     if not ids:
-        return np.zeros(100), np.zeros((100, 100))
+        return np.zeros(len(axis)-1), np.zeros((len(axis)-1, len(axis)-1))
     sources, rows = np.unique(np.concatenate(ids), return_inverse=True)
-    bins = np.searchsorted(EDGES, np.concatenate(masses), side="right") - 1
+    bins = np.searchsorted(axis, np.concatenate(masses), side="right") - 1
     raw = np.concatenate(weights)
     if shard_events is None:
         scaled = raw * 1000 * cross_section_pb / denominator
     else:
         scaled = raw * 1000 * cross_section_pb * parent_events / (denominator * shard_events)
-    matrix = coo_matrix((scaled, (rows, bins)), shape=(len(sources), len(EDGES) - 1)).tocsr()
+    matrix = coo_matrix((scaled, (rows, bins)), shape=(len(sources), len(axis) - 1)).tocsr()
     return np.asarray(matrix.sum(axis=0)).ravel(), (matrix.T @ matrix).toarray()
 
 
 def project_packet(task):
     sources, name, packet, *options = task
     gem_angular = bool(options and options[0])
+    angle_edges = options[1] if len(options)>1 else None
+    bins = len(EDGES if angle_edges is None else angle_edges)-1
     sample, n = packet["sample"], packet["generated_events"]
     origin = packet["provenance"]
     if "shard_directory" not in origin:
@@ -73,7 +79,7 @@ def project_packet(task):
         if hasher.hexdigest() != digest:
             raise ValueError(f"Tree hash failed for {name}")
         rate, cov = project_tree(tree, packet["cross_section_pb"], n,
-                                 packet["normalization_sum_weight"], None, gem_angular)
+                                 packet["normalization_sum_weight"], None, gem_angular,angle_edges)
         ntrees = 1
     else:
         suffix = Path(origin["shard_directory"]).name
@@ -84,7 +90,7 @@ def project_packet(task):
         if ntrees != origin["complete_shards"] or not ntrees:
             raise ValueError(f"Incomplete shower receipts in {folder}")
         covered = signed = 0
-        rate, cov = np.zeros(100), np.zeros((100, 100))
+        rate, cov = np.zeros(bins), np.zeros((bins,bins))
         denom = origin["source_signed_denominator"]
         for receipt_path in receipts:
             receipt = json.loads(receipt_path.read_bytes())
@@ -93,7 +99,7 @@ def project_packet(task):
                     or receipt["parent_events"] != n or receipt["global_denominator"] != denom):
                 raise ValueError(f"Inconsistent source coverage in {receipt_path}")
             tree = receipt_path.with_name("ssc-side_var.root")
-            shard_rate, shard_cov = project_tree(tree, origin["native_cross_section_pb"], n, denom, size, gem_angular)
+            shard_rate, shard_cov = project_tree(tree, origin["native_cross_section_pb"], n, denom, size, gem_angular,angle_edges)
             rate += shard_rate * (size / n)
             cov += shard_cov * (size / n) ** 2
             covered += size

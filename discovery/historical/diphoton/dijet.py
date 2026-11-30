@@ -24,10 +24,13 @@ def read(path, checksum):
 
 
 def measure(task):
-    name,p,folder,checks=task
+    name,p,folder,checks,*options=task
+    angle_edges=options[0] if options else None
+    nbin=N if angle_edges is None else len(angle_edges)-1
+    nvariant=len(VARIANTS) if angle_edges is None else 1
     size=p["generated_events"]
-    rate=np.zeros((len(VARIANTS),N))
-    covariance=np.zeros((len(VARIANTS),N,N))
+    rate=np.zeros((nvariant,nbin))
+    covariance=np.zeros((nvariant,nbin,nbin))
     if size!=sum(s["events"] for s in p["shards"]):
         raise ValueError("Invalid packet exposure "+name)
     for shard in p["shards"]:
@@ -55,7 +58,8 @@ def measure(task):
             ids,f1,f2,fq,fg,m,pt1,eta1,pt2,eta2,qt=cols.T
             if np.any(ids!=ids.astype(int)) or ids.min()<0 or ids.max()>=meta["generated_events"]:
                 raise ValueError("Invalid source collision")
-            keep=(m>=EDGES[0])&(m<EDGES[-1])
+            low,high=(EDGES[0],EDGES[-1]) if angle_edges is None else (80.,160.)
+            keep=(m>=low)&(m<high)
             m=m[keep]
             idx=np.searchsorted(EDGES,m,side="right")-1
             _,events=np.unique(ids[keep],return_inverse=True)
@@ -71,14 +75,22 @@ def measure(task):
             matched=f1[keep]*f2[keep]
             probs=[fq[keep]**2,gem*matched,gem*fq[keep]**2,gem*fg[keep]**2,
                    gem*np.minimum(2*matched,np.minimum(f1[keep],f2[keep]))]
+            if angle_edges is not None:
+                mask=angle<.7
+                if not np.any(mask):
+                    continue
+                idx=np.searchsorted(angle_edges,angle[mask],side="right")-1
+                events=events[mask]
+                probs=[(gem*matched)[mask]]
             for i,prob in enumerate(probs):
                 w=prob*meta["sigma_nb"]*1.e6/size
-                matrix=coo_matrix((w,(events,idx)),shape=(events.max()+1,N)).tocsr()
+                matrix=coo_matrix((w,(events,idx)),shape=(events.max()+1,nbin)).tocsr()
                 rate[i]+=np.asarray(matrix.sum(axis=0)).ravel()
                 covariance[i]+=(matrix.T@matrix).toarray()
-    ref=p.get("rate_fb",p.get("rates_fb"))
-    np.testing.assert_allclose(rate[0,35:90],ref,rtol=1.e-9,atol=1.e-9)
-    np.testing.assert_allclose(covariance[0,35:90,35:90],p["covariance_fb2"],rtol=1.e-9,atol=1.e-9)
+    if angle_edges is None:
+        ref=p.get("rate_fb",p.get("rates_fb"))
+        np.testing.assert_allclose(rate[0,35:90],ref,rtol=1.e-9,atol=1.e-9)
+        np.testing.assert_allclose(covariance[0,35:90,35:90],p["covariance_fb2"],rtol=1.e-9,atol=1.e-9)
     return p["independent_id"],size,rate,covariance
 
 

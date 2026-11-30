@@ -6,6 +6,7 @@
     80.0,
     160.0
   ],
+  "fourlepton_release": null,
   "toys": 20000,
   "seed": 890450,
   "scan_input_sha256": "5753775d89d6de5c1482e7463ffccad5670b41fced9264a244158cde2f4f50b9",

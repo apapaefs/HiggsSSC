@@ -2,6 +2,20 @@
 
 One experiment observes 40 TeV proton–proton collisions. The signal has a mass of 125 GeV and modern Standard Model production and decay rates. The experiment searches in 0.5 GeV steps over 80–160 GeV in inclusive diphotons and 110–160 GeV in four leptons. Below 140 GeV the four-lepton analysis extends GEM's search. There is no lepton-tagged diphoton category. The earlier 2.38 fb⁻¹ combined median uses a modern four-lepton classifier with a narrower mass range. [Historical statistical model](reach/README.md) · [Manuscript](../../paper/main.tex)
 
+## Complete quark continuum and five rare prompt processes
+
+With all three quark-continuum samples, the local and global luminosities are as follows. The global test includes the unknown-mass search. The diphoton sidebands constrain a common continuum normalization. The five rare four-lepton contributions are ttZ, WWZ, WZZ, ZZZ and ZZZ with an invisible Z decay. The three pure electroweak four-lepton-plus-jets modes are outside this comparison.
+
+| Channel | Local 50% / 90% [fb⁻¹] | Global 50% / 90% [fb⁻¹] | Global 50% / 90% [design months] |
+|---|---:|---:|---:|
+| Diphotons | 2.82 / 4.46 | 3.40 / 5.12 | 4.08 / 6.15 |
+| Four leptons | 4.29 / 7.95 | 5.18 / 8.96 | 6.21 / 10.75 |
+| Combined | 1.71 / 2.89 | **2.11 / 3.37** | **2.53 / 4.04** |
+
+The median exposure first allows a December 2004 seminar on the LHC-like schedule and December 2005 on the slower schedule. The 90% exposure first allows July 2005 and December 2005, respectively. The first 200,000 quark showers per flavour and the disjoint remaining showers yield 1.537 ± 0.045 and 1.513 ± 0.023 fb of accepted quark continuum over 110–160 GeV. Their mass spectra give χ² = 6.18 for 10 degrees of freedom. [Per-channel table and numerical inputs](reach/full-qq-five-prompt/historical-reach.csv) · [Complete four-lepton mass spectrum](fourlepton/full-five-mass.pdf) · [Selected four-lepton observables](fourlepton/full-five-observables.pdf) · [Discovery calendar](reach/full-qq-five-prompt/historical-calendar.pdf) · [Disjoint mass-shape comparison](fourlepton/prefix-closure.json)
+
+The tracker sensitivity study applies the documented GEM electron-rejection hypotheses and a separate SDC/UA1 muon transfer to the simulated probes. Across the tested detector choices and jet correlations, the sufficient median exposure ranges from 5.37 to 7.83 fb⁻¹, and the 90% exposure from 8.43 to 11.64 fb⁻¹. The larger exposures permit an instrumental background that closely resembles the four-lepton signal. In these cases the preselected photon-only test can supply the stronger bound. [Detector transfer hypotheses](fourlepton_controls/tracker.json) · [Power and preferred test for each working point](reach/full-qq-five-prompt/tracker-power.json)
+
 ## Audited four-lepton subsample
 
 The first 200,000 quark-continuum showers of each lepton flavour give an early combined reach calculation. It includes the full diphoton model, seven Higgs production modes, quark and gluon four-lepton continua, ttZ, and four triboson processes. The three pure electroweak four-lepton-plus-jets subprocesses are outside this particular calculation. The central test fits the photon normalization to the sidebands and fixes the transfer from the sidebands to the tested mass window.
@@ -23,6 +37,7 @@ On the LHC-like startup schedule the 50% and 90% exposures first allow the Decem
 | GEM 120 GeV core width | 0.84 GeV | 0.796 ± 0.008 GeV | Calorimeter energy resolution, known vertex |
 | GEM 120 GeV continuum plus jets | 250 fb/GeV | 290.9 ± 6.8 fb/GeV | Independent prompt calculation supplemented by GEM's jet contributions |
 | GEM 120 / 140 GeV diphoton significance at 10 fb⁻¹ | 7.8 / 9.0 | 7.71 / 8.83 | Apply GEM's estimator to its rounded rates |
+| GEM 120 / 140 GeV simulated diphoton significance at 10 fb⁻¹ | 7.8 / 9.0 | 6.27 ± 0.11 / 7.01 ± 0.09 | Use independently simulated signal acceptance, core width and prompt continuum with the published jet contributions |
 | GEM 140 GeV four-lepton significance at 10 fb⁻¹ | 11 | 10.97 | Apply GEM’s equation 10 in each flavour window and combine the tails |
 | SDC 130 GeV signal at 10 fb⁻¹ | 18 | 16.13 | Independent ggF and VBF with SDC selection |
 | SDC 130 GeV background at 10 fb⁻¹ | 3.5 | 1.75 ± 0.15 | 1.46 prompt continuum plus Zbb, dileptonic tt and ttZ under SDC's isolation assumptions |

@@ -60,28 +60,24 @@ def main():
             commands.append([HERE/'sideband_scan.py','--scenario',scenario,'--channel',channel,'--toys',a.toys,
                              '--output',a.output/(scenario+'-'+channel+'-sideband-scan.json')])
             commands.append([HERE/'sideband_power.py','--scenario',scenario,'--channel',channel,'--output',target])
-    if 'simulated' in suites:
-        for scenario in ('simulated_cone','simulated_born_mixture','simulated_fake_stress','simulated_bbh','simulated_modern_templates',
-                         'simulated_sdc_background','simulated_correlated_fakes','simulated_theory_low','simulated_theory_high'):
-            for channel in (('diphoton','combined') if scenario in
-                            ('simulated_cone','simulated_born_mixture','simulated_fake_stress','simulated_bbh','simulated_modern_templates') else ('combined',)):
+    for scenario,channels in RUNS.items():
+        if scenario in ('simulated','gem') or scenario.split('_')[0] not in suites:continue
+        for channel in channels:
+            if channel!='fourlepton':
                 commands.append([HERE/'sideband_scan.py','--scenario',scenario,'--channel',channel,'--toys',a.toys,
                                  '--output',a.output/(scenario+'-'+channel+'-sideband-scan.json')])
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(run,commands))
-    for scenario in suites:
-        directory=a.output if scenario=='gem' else a.output/'simulated-figures'
-        run([HERE/'summary.py','--results',a.output,'--output',directory,'--scenario',scenario,'--power-toys',a.power_toys])
     control=HERE.parent/'fourlepton/hf.json';prompt=HERE.parent/'fourlepton_controls/spectra.json'
     for scenario in suites:
         run([HERE/'auxiliary_power.py','--scenario',scenario,'--output',a.output/(scenario+'-auxiliary.json')])
     if 'simulated' in suites:
         run([HERE/'simultaneous.py','--output',a.output/'simultaneous-backgrounds.json'])
-        run([HERE/'uncertainty_plot.py','--joint',a.output/'simultaneous-backgrounds.json','--power-table',a.output/'simulated-figures/sideband-discovery-power.csv','--output',a.output/'simulated-figures/uncertainty-power.pdf'])
+        run([HERE/'tracker_power.py','--joint',a.output/'simultaneous-backgrounds.json','--output',a.output/'tracker-power.json'])
         run([HERE/'instrumental_sweep.py','--joint',a.output/'simultaneous-backgrounds.json','--output',a.output/'instrumental-sweep.json'])
         run([HERE/'scheduled_looks.py','--joint',a.output/'simultaneous-backgrounds.json','--output',a.output/'scheduled-looks.json'])
         run([HERE/'profile.py','--output',a.output/'joint-profile.json'])
         for channel in ('diphoton','combined'):
-            run([HERE/'shape_scan.py','--channel',channel,'--nominal-result',a.output/('simulated-'+channel+'-sideband-scan.json'),
+            run([HERE/'shape_scan.py','--channel',channel,'--jobs',str(min(a.jobs,2)),'--nominal-result',a.output/('simulated-'+channel+'-sideband-scan.json'),
                  '--output',a.output/('simulated-'+channel+'-coherent-shapes.json')])
         for channel in ('diphoton','combined'):
             run([HERE/'sideband_shape.py','--channel',channel,'--output',a.output/('simulated-'+channel+'-shape-envelope.json')])
@@ -95,7 +91,13 @@ def main():
             if ch!='fourlepton':central.append(a.output/(scenario+'-'+ch+'-sideband-scan.json'))
     run([HERE/'excursion.py',*central,'--output',a.output/'independent-tail.json'])
     if 'simulated' in suites:run([HERE/'plot_transfer.py','--table',a.output/'simulated-diphoton-coherent-shapes.csv','--output',a.output/'sideband-closure.pdf'])
+    for scenario in suites:
+        directory=a.output if scenario=='gem' else a.output/'simulated-figures'
+        run([HERE/'summary.py','--results',a.output,'--output',directory,'--scenario',scenario,'--power-toys',a.power_toys])
+    if 'simulated' in suites:
+        run([HERE/'uncertainty_plot.py','--joint',a.output/'simultaneous-backgrounds.json','--power-table',a.output/'simulated-figures/sideband-discovery-power.csv','--output',a.output/'simulated-figures/uncertainty-power.pdf'])
     run([HERE/'report.py','--results',a.output,'--output',a.output])
+    if 'simulated' in suites:run([HERE/'release_note.py','--results',a.output,'--scenario','simulated','--output',a.output/'results.md'])
 
 
 if __name__=='__main__':main()

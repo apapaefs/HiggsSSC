@@ -4872,6 +4872,253 @@
     "interpretation": "The combined test pools the lepton counts in the three separate flavour windows. At total unknown instrumental rate equal to the signal the aggregate signal-plus-background lepton count is exactly reproducible under the null. For each added rate cap the test with the lower required exposure can be selected before examining data. A photon-only test covers arbitrary uncalibrated lepton contamination.",
     "coefficient_scope": "Each coefficient sums eligible charge assignments grouped by the source shower and is an upper opportunity count. The product with a per-assignment joint fake probability upper bound gives an upper yield by the union bound. Reaching the rate gap with that product is necessary for this source alone to account for it and insufficient to establish an actual event yield. Alternative visible fractions, multiple assignments, and possible source overlap preclude adding all entries. The finite-source errors do not measure identification or conversion efficiencies. ge+ge uses distinct photons each reconstructed as one electron, and does not model two tracks from the same conversion."
   },
+  "tracker-power": {
+    "scenario": "simulated_prefix",
+    "rows": [
+      {
+        "working_point": "original_jet_only",
+        "shared_fraction": 0.0,
+        "cap_fb": 3.442630824037216e-05,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 5.377998137664441,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 5.377998137664441,
+        "design_months": 6.453597765197329
+      },
+      {
+        "working_point": "original_jet_only",
+        "shared_fraction": 0.0,
+        "cap_fb": 3.442630824037216e-05,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 8.44066357221377,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 8.44066357221377,
+        "design_months": 10.128796286656524
+      },
+      {
+        "working_point": "original_jet_only",
+        "shared_fraction": 1.0,
+        "cap_fb": 1.1024478406869433,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 7.50325577682643,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 7.50325577682643,
+        "design_months": 9.003906932191716
+      },
+      {
+        "working_point": "original_jet_only",
+        "shared_fraction": 1.0,
+        "cap_fb": 1.1024478406869433,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 11.18387253289341,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 11.18387253289341,
+        "design_months": 13.420647039472092
+      },
+      {
+        "working_point": "tracker_jet_only",
+        "shared_fraction": 0.0,
+        "cap_fb": 4.5220544536353634e-05,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 5.3780311920945065,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 5.3780311920945065,
+        "design_months": 6.453637430513408
+      },
+      {
+        "working_point": "tracker_jet_only",
+        "shared_fraction": 0.0,
+        "cap_fb": 4.5220544536353634e-05,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 8.440693464123216,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 8.440693464123216,
+        "design_months": 10.128832156947858
+      },
+      {
+        "working_point": "tracker_jet_only",
+        "shared_fraction": 1.0,
+        "cap_fb": 1.3642792028500927,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 7.776050087814552,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 7.776050087814552,
+        "design_months": 9.331260105377462
+      },
+      {
+        "working_point": "tracker_jet_only",
+        "shared_fraction": 1.0,
+        "cap_fb": 1.3642792028500927,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 11.558767446682825,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 11.558767446682825,
+        "design_months": 13.87052093601939
+      },
+      {
+        "working_point": "tracker_partner_veto",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.0024398070032913013,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 5.383008525251482,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 5.383008525251482,
+        "design_months": 6.459610230301778
+      },
+      {
+        "working_point": "tracker_partner_veto",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.0024398070032913013,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 8.44706277313152,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 8.44706277313152,
+        "design_months": 10.136475327757823
+      },
+      {
+        "working_point": "tracker_partner_veto",
+        "shared_fraction": 1.0,
+        "cap_fb": 1.8494630836512205,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 7.834525404596156,
+        "design_months": 9.401430485515387
+      },
+      {
+        "working_point": "tracker_partner_veto",
+        "shared_fraction": 1.0,
+        "cap_fb": 1.8494630836512205,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 11.639164980338714,
+        "design_months": 13.966997976406457
+      },
+      {
+        "working_point": "tracker_without_partner_veto",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.025478365786967074,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 5.430918497776004,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 5.430918497776004,
+        "design_months": 6.517102197331204
+      },
+      {
+        "working_point": "tracker_without_partner_veto",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.025478365786967074,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 8.506254369234789,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 8.506254369234789,
+        "design_months": 10.207505243081746
+      },
+      {
+        "working_point": "tracker_without_partner_veto",
+        "shared_fraction": 1.0,
+        "cap_fb": 2.0492480908633377,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 7.834525404596156,
+        "design_months": 9.401430485515387
+      },
+      {
+        "working_point": "tracker_without_partner_veto",
+        "shared_fraction": 1.0,
+        "cap_fb": 2.0492480908633377,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 11.639164980338714,
+        "design_months": 13.966997976406457
+      },
+      {
+        "working_point": "tracker_and_sdc_muons",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.0029525595924930394,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 5.384079431848554,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 5.384079431848554,
+        "design_months": 6.460895318218265
+      },
+      {
+        "working_point": "tracker_and_sdc_muons",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.0029525595924930394,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 8.448420997322248,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 8.448420997322248,
+        "design_months": 10.138105196786698
+      },
+      {
+        "working_point": "tracker_and_sdc_muons",
+        "shared_fraction": 1.0,
+        "cap_fb": 11.676892516142601,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 7.834525404596156,
+        "design_months": 9.401430485515387
+      },
+      {
+        "working_point": "tracker_and_sdc_muons",
+        "shared_fraction": 1.0,
+        "cap_fb": 11.676892516142601,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 11.639164980338714,
+        "design_months": 13.966997976406457
+      },
+      {
+        "working_point": "tracker_without_veto_and_sdc_muons",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.025961167539723513,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": 5.431909835505357,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 5.431909835505357,
+        "design_months": 6.518291802606429
+      },
+      {
+        "working_point": "tracker_without_veto_and_sdc_muons",
+        "shared_fraction": 0.0,
+        "cap_fb": 0.025961167539723513,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": 8.507538545766,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 8.507538545766,
+        "design_months": 10.2090462549192
+      },
+      {
+        "working_point": "tracker_without_veto_and_sdc_muons",
+        "shared_fraction": 1.0,
+        "cap_fb": 11.876603624612965,
+        "power": 0.5,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 7.834525404596156,
+        "preferred_sufficient_fb_inv": 7.834525404596156,
+        "design_months": 9.401430485515387
+      },
+      {
+        "working_point": "tracker_without_veto_and_sdc_muons",
+        "shared_fraction": 1.0,
+        "cap_fb": 11.876603624612965,
+        "power": 0.9,
+        "joint_sufficient_fb_inv": null,
+        "photon_sufficient_fb_inv": 11.639164980338714,
+        "preferred_sufficient_fb_inv": 11.639164980338714,
+        "design_months": 13.966997976406457
+      }
+    ],
+    "null_mass_trials": 161,
+    "interpretation": "Photon transfer and three heavy-flavour controls enter as in the joint size-controlled search. Each trial has a fixed false-positive budget. At the true mass we compare the joint and photon-only tests at design time before seeing collision data. When the instrumental cap spans the signal, the photon-only test suffices. Power assumes central true prompt backgrounds and zero true instrumental contributions."
+  },
   "simulated_prefix-combined-coherent-shapes": {
     "scenario": "simulated_prefix",
     "channel": "combined",

@@ -22,6 +22,9 @@ PHOTONS = HERE / "diphoton"
 FOUR = HERE / "fourlepton"
 CONTROL = HERE / "fourlepton_controls"
 REACH = HERE / "reach"
+STUDIES={"prefix-200k":("simulated_prefix",[]),
+         "full-qq-five-prompt":("simulated_full_qq",["--full-quarks"]),
+         "full-qq-weighted-ew":("simulated_ew_weighted",["--weighted-ew"])}
 
 
 def digest(path):
@@ -188,14 +191,16 @@ def extract_packets(source, directory):
                     shutil.copyfileobj(src,dest)
 
 
-def prefix_reports(folder,output,environment):
-    env=dict(environment,SSC_AUDITED_PREFIX="1")
+def study_reports(folder,output,environment,scenario):
+    weighted=scenario=="simulated_ew_weighted"
+    env=dict(environment,SSC_AUDITED_PREFIX="1" if scenario=="simulated_prefix" else "0",
+             SSC_FIVE_PROMPT="0" if weighted else "1",SSC_WEIGHTED_EW="1" if weighted else "0")
     def run(script,*args):
         subprocess.run([sys.executable,str(REACH/script),*map(str,args)],env=env,check=True)
-    run("summary.py","--scenario","simulated_prefix","--results",folder,"--output",output)
+    run("summary.py","--scenario",scenario,"--results",folder,"--output",output)
     run("report.py","--results",folder,"--output",output)
     if (folder/"simultaneous.json").is_file():
-        run("uncertainty_plot.py","--scenario","simulated_prefix","--joint",folder/"simultaneous.json",
+        run("uncertainty_plot.py","--scenario",scenario,"--joint",folder/"simultaneous.json",
             "--power-table",output/"sideband-discovery-power.csv","--output",output/"uncertainty-power.pdf")
 
 
@@ -232,6 +237,8 @@ def reproduce(target, scratch, require_complete):
     completed("ATLAS design four-lepton filter and selected rates by flavour")
     run("lhc/atlas_run1_4l.py","--output",target/"lhc/atlas-run1-fourlepton.json")
     completed("Run 1 ATLAS four-lepton background flavour transfers")
+    run("lhc/cms_design.py","--output",target/"lhc/cms-design.json")
+    completed("CMS design diphoton counting-window reach and sideband uncertainty")
     diphox=gamma/"diphox"
     diphox.mkdir()
     run("diphoton/diphox/compare.py","--output",diphox/"comparison.json")
@@ -271,6 +278,20 @@ def reproduce(target, scratch, require_complete):
     flags=["--partial"] if controls["pending_samples"] else []
     run("fourlepton_controls/package.py",raw_controls,"--output",out_control,*flags)
     completed("Rare four-lepton and loose-lepton control yields")
+    if (target/"fourlepton/archive-spectra.json").is_file():
+        run("plots.py","fourlepton-full-five","--input",target/"fourlepton","--output",target/"fourlepton")
+        if (FOUR/"observables.json").is_file():
+            run("plots.py","fourlepton-full-five-observables","--output",target/"fourlepton")
+        completed("Full quark sample with five rare prompt processes, selected variables and mass spectrum")
+    weighted_spectrum=(CONTROL/"spectra-importance.json").is_file()
+    weighted_observables=(FOUR/"observables-importance.json").is_file()
+    if weighted_spectrum:
+        publish_input(CONTROL/"spectra-importance.json","fourlepton_controls/spectra-importance.json")
+        run("plots.py","fourlepton-weighted-ew","--input",target/"fourlepton","--output",target/"fourlepton")
+        completed("Eight-prompt four-lepton mass spectrum with matrix-element-weighted electroweak showers")
+        if weighted_observables:
+            run("plots.py","fourlepton-weighted-ew-observables","--output",target/"fourlepton")
+            completed("Selected four-lepton observables with matrix-element-weighted electroweak showers")
     if (FOUR/"hf-sidebands.json").is_file():
         run("control_tables.py","--controls",out_control,"--output",out_control.parent)
         completed("Loose-to-tight real-lepton control counts and instrumental probe coefficients by flavour")
@@ -290,6 +311,10 @@ def reproduce(target, scratch, require_complete):
         run("fourlepton_controls/fake_spectra.py","replay",CONTROL/"fake-candidates.npz",out_control.with_name("fake-shapes.json"))
         run("plots.py","fake-controls","--input",out_control.parent,"--output",out_control.parent)
         completed("Conditional jet-to-electron mass spectra under independent and correlated fake hypotheses")
+    tracker_windows=REACH/"prefix-200k/instrumental-sweep.json"
+    if tracker_windows.is_file() and (CONTROL/"tracker.json").is_file():
+        run("fourlepton_controls/tracker.py","--windows",tracker_windows,"--output",out_control.with_name("tracker.json"))
+        completed("GEM tracker and SDC/UA1 lepton-transfer working points in the 125 GeV windows")
     transfer=PHOTONS/"isolation-events.npz"
     if transfer.is_file():
         run("diphoton/isolation.py",transfer,gamma/"isolation-transfer.json")
@@ -322,12 +347,14 @@ def reproduce(target, scratch, require_complete):
         required=list(controls["pending_samples"])
         if not (FOUR/"archive-spectra.json").is_file():
             required.append("nominal four-lepton archive")
-        pending.append("Four-lepton mass spectra await "+", ".join(required))
-    if (FOUR/"observables.json").is_file():
+        if not weighted_spectrum:
+            pending.append("Four-lepton mass spectra await "+", ".join(required))
+    if (FOUR/"observables.json").is_file() and not controls["pending_samples"]:
         run("plots.py","fourlepton-observables","--output",target/"fourlepton")
         completed("Four-lepton softest-lepton momentum and subleading Z mass")
     else:
-        pending.append("Historical four-lepton selected observables await the compact projection")
+        if not weighted_observables:
+            pending.append("Historical four-lepton selected observables await the complete prompt projection")
     # These per-window control summaries originate in the event archive.
     for name in ("hf.json","isolation.json","sdc-hf.json","hf-sidebands.json"):
         if (FOUR/name).is_file():
@@ -341,23 +368,42 @@ def reproduce(target, scratch, require_complete):
             continue
         publish_input(path,"reach/"+path.name)
     run("reach/verify.py")
-    prefix=REACH/"prefix-200k"
-    pilot_combined=prefix/"simulated_prefix-combined-sideband-scan.json"
-    if pilot_combined.is_file():
-        stage=reach_output/"prefix-200k"
+    verified_studies=set()
+    for study,(scenario,verification_flags) in STUDIES.items():
+        prefix=REACH/study
+        pilot_combined=prefix/(scenario+"-combined-sideband-scan.json")
+        if not pilot_combined.is_file():
+            continue
+        stage=reach_output/study
         stage.mkdir()
         for path in sorted(prefix.glob("*.json")):
             if path.name!="discovery-summary.json":
-                publish_input(path,"reach/prefix-200k/"+path.name)
+                publish_input(path,"reach/"+study+"/"+path.name)
+        if (stage/"tracker-power.json").is_file():
+            power=json.loads((stage/"tracker-power.json").read_text())
+            tracker=json.loads(out_control.with_name("tracker.json").read_text())
+            hypotheses={(k,h["shared_fraction"],p):h["sum_of_larger_rate_plus_mc_se_fb"]
+                        for k,v in tracker["results"].items() for h in v["models"] for p in (.5,.9)}
+            if power["scenario"]!=scenario or power["null_mass_trials"]!=161 or len(power["rows"])!=len(hypotheses):
+                raise ValueError("Inconsistent tracker-power mass range or hypothesis count")
+            for r in power["rows"]:
+                key=(r["working_point"],r["shared_fraction"],r["power"])
+                cap=hypotheses.pop(key)
+                preferred=min(v for v in (r["joint_sufficient_fb_inv"],r["photon_sufficient_fb_inv"]) if v is not None)
+                np.testing.assert_allclose([r["cap_fb"],r["preferred_sufficient_fb_inv"],r["design_months"]],
+                                           [cap,preferred,1.2*preferred])
+            completed("Verified tracker caps, discovery-power targets and design months across the 161 mass trials")
+        run("manuscript_table.py","--input",stage,"--output",stage,"--study",scenario)
         run("calendar_plot.py","--record",stage/pilot_combined.name,"--output",stage)
-        completed("Projected discovery calendar from the fixed 200k quark subsamples")
+        completed("Projected discovery calendar for "+study)
         if (stage/"scheduled-looks.json").is_file():
             run("calendar_plot.py","--looks",stage/"scheduled-looks.json","--output",stage)
             completed("Repeated-seminar probability with the joint mass and calendar trials correction")
         if (prefix/"discovery-summary.csv").is_file():
-            run("reach/prefix_replay.py","--verify")
-            prefix_reports(stage,stage,env)
-            completed("Audited prefix significance, mass-dependent probabilities and discovery-power plot")
+            run("reach/prefix_replay.py",*verification_flags,"--verify")
+            study_reports(stage,stage,env,scenario)
+            verified_studies.add(scenario)
+            completed("Verified significance, mass-dependent probabilities and discovery power for "+study)
     coherent=REACH/"simulated-diphoton-coherent-shapes.csv"
     if coherent.is_file():
         run("reach/plot_transfer.py","--table",coherent,"--output",reach_output/"sideband-closure.pdf")
@@ -368,10 +414,13 @@ def reproduce(target, scratch, require_complete):
             out=reach_output if scenario=="gem" else reach_output/"simulated-figures"
             run("reach/summary.py","--scenario",scenario,"--output",out)
             completed(scenario+" reach and discovery-probability curves")
-        else:
+        elif scenario!="simulated" or "simulated_ew_weighted" not in verified_studies:
             pending.append(scenario+" per-channel discovery calibration")
     run("reach/report.py","--results",reach_output,"--output",reach_output)
-    run("manuscript_table.py","--input",reach_output,"--output",target)
+    if "simulated_ew_weighted" in verified_studies and not (reach_output/"simulated-combined-sideband-scan.json").is_file():
+        run("manuscript_table.py","--input",reach_output/"full-qq-weighted-ew","--study","simulated_ew_weighted","--output",target)
+    else:
+        run("manuscript_table.py","--input",reach_output,"--output",target)
     completed("Historical reach LaTeX table, numerical exposures and announcement opportunities")
     combined=reach_output/"simulated-combined-sideband-scan.json"
     if combined.is_file():
@@ -381,7 +430,7 @@ def reproduce(target, scratch, require_complete):
         run("calendar_plot.py","--looks",reach_output/"scheduled-looks.json","--output",target)
     full_tables = [REACH/f"{scenario}-{ch}-sideband-scan.json"
                    for scenario in ("gem","simulated") for ch in ("diphoton","combined")]
-    if not all(path.is_file() for path in full_tables):
+    if not all(path.is_file() for path in full_tables) and "simulated_ew_weighted" not in verified_studies:
         pending.append("Mass-scan probabilities with fitted photon normalization await the remaining calibrations")
     if require_complete and pending:
         raise ValueError("Required release products unavailable: "+"; ".join(pending))
@@ -394,17 +443,37 @@ def main():
     parser.add_argument("--require-complete",action="store_true",help="Require both channels and all discovery calibrations")
     parser.add_argument("--refresh-inputs",action="store_true",help="Maintainer operation: hash the current release inputs")
     parser.add_argument("--refresh-prefix",action="store_true",help="Rebuild every calibrated prefix report and its checksums")
+    parser.add_argument("--refresh-full-quarks",action="store_true",help="Rebuild the full-quark five-prompt reports and checksums")
+    parser.add_argument("--refresh-weighted-ew",action="store_true",help="Rebuild the eight-prompt weighted electroweak reports and checksums")
+    parser.add_argument("--refresh-reports",action="store_true",help="Rebuild all frozen search reports and benchmark comparisons before hashing")
     args=parser.parse_args()
-    if args.refresh_prefix:
-        source=REACH/"prefix-200k"
+    refresh=[s for s,flag in (("prefix-200k",args.refresh_prefix),("full-qq-five-prompt",args.refresh_full_quarks),
+                              ("full-qq-weighted-ew",args.refresh_weighted_ew)) if flag]
+    if args.refresh_reports:
+        refresh=[s for s,(scenario,_) in STUDIES.items()
+                 if (REACH/s/(scenario+"-combined-coherent-shapes.json")).is_file()]
+    for study in refresh:
+        scenario,flags=STUDIES[study]
+        source=REACH/study
         with tempfile.TemporaryDirectory() as tmp:
             env=dict(os.environ,MPLCONFIGDIR=str(Path(tmp)/"mpl"),MPLBACKEND="Agg",OPENBLAS_NUM_THREADS="1",
                      MKL_NUM_THREADS="1",OMP_NUM_THREADS="1",VECLIB_MAXIMUM_THREADS="1")
-            prefix_reports(source,source,env)
-            for flag,file in (("--record","simulated_prefix-combined-sideband-scan.json"),("--looks","scheduled-looks.json")):
+            study_reports(source,source,env,scenario)
+            subprocess.run([sys.executable,str(HERE/"manuscript_table.py"),"--input",str(source),
+                            "--output",str(source),"--study",scenario],env=env,check=True)
+            for flag,file in (("--record",scenario+"-combined-sideband-scan.json"),("--looks","scheduled-looks.json")):
                 subprocess.run([sys.executable,str(HERE/"calendar_plot.py"),flag,str(source/file),"--output",str(source)],env=env,check=True)
-            subprocess.run([sys.executable,str(REACH/"prefix_replay.py"),"--verify"],env=env,check=True)
-    if args.refresh_inputs or args.refresh_prefix:
+            subprocess.run([sys.executable,str(REACH/"prefix_replay.py"),*flags,"--verify"],env=env,check=True)
+    if args.refresh_reports:
+        subprocess.run([sys.executable,str(HERE/"comparisons.py"),"--output",str(HERE/"benchmark-comparison.csv")],check=True)
+        subprocess.run([sys.executable,str(REACH/"report.py"),"--results",str(REACH),"--output",str(REACH)],check=True)
+        source=REACH
+        flags=[]
+        if "full-qq-weighted-ew" in refresh and not (REACH/"simulated-combined-sideband-scan.json").is_file():
+            source=REACH/"full-qq-weighted-ew"
+            flags=["--study","simulated_ew_weighted"]
+        subprocess.run([sys.executable,str(HERE/"manuscript_table.py"),"--input",str(source),"--output",str(HERE),*flags],check=True)
+    if args.refresh_inputs or refresh or args.refresh_reports:
         files = input_set()
         MANIFEST.write_text("".join(f"{digest(p)}  {p.relative_to(REPO).as_posix()}\n" for p in files))
         print(f"Recorded {len(files)} files in {MANIFEST}")

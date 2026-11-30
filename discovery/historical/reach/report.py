@@ -26,7 +26,7 @@ def main():
     p.add_argument("--output",type=Path,default=HERE)
     args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     measures=collect(args.results)
-    source=[m for m in measures if m["scenario"] in ("simulated","gem","simulated_prefix") and
+    source=[m for m in measures if m["scenario"] in ("simulated","gem","simulated_prefix","simulated_full_qq","simulated_ew_weighted") and
             (m["treatment"]=="photon_on_off_scan" or m["channel"]=="fourlepton")]
     if not source:raise ValueError("No release results")
     head=("Scenario","Channel","Discovery probability","Fixed mass [fb^-1]","Mass scan [fb^-1]",
@@ -40,7 +40,7 @@ def main():
             writer.writerow([s["scenario"],s["channel"],s["power"],s["local_fb_inv"],s["global_fb_inv"],s["design_months"],*dates,chosen])
     pack=dict(primary=source,all_scenarios=measures,
               scope="Photon normalization fitted with local sidebands; accepted background shape and four-lepton central rates conditioned on the indicated scenario.")
-    for name in ("simulated-auxiliary","simulated-control-bound","simulated-combined-shape-envelope","joint-profile","independent-tail","simultaneous-backgrounds","simultaneous","scheduled-looks","instrumental-sweep"):
+    for name in ("simulated-auxiliary","simulated-control-bound","simulated-combined-shape-envelope","joint-profile","independent-tail","simultaneous-backgrounds","simultaneous","scheduled-looks","instrumental-sweep","tracker-power","ew-profile"):
         path=args.results/(name+".json")
         if path.exists():pack[name]=json.loads(path.read_text())
     for path in args.results.glob("*-coherent-shapes*.json"):

@@ -10,11 +10,14 @@ SCENARIOS = {
     "simulated": "Simulated photon continuum",
     "gem": "GEM tabulated photon continuum",
 }
+NAMED_STUDIES = {"simulated_prefix":"First 200,000 quark-continuum showers per flavour, five rare prompt processes",
+               "simulated_full_qq":"Complete quark-continuum samples, five rare prompt processes",
+               "simulated_ew_weighted":"Complete quark-continuum samples, eight rare prompt processes"}
 
 
-def collect(folder):
+def collect(folder,scenarios=SCENARIOS):
     rows=[]
-    for scenario in SCENARIOS:
+    for scenario in scenarios:
         for channel in CHANNELS:
             suffix = "" if channel=="fourlepton" else "-sideband-scan"
             path=folder/f"{scenario}-{channel}{suffix}.json"
@@ -42,8 +45,9 @@ def collect(folder):
     return rows
 
 
-def write(folder, output):
-    rows=collect(folder)
+def write(folder, output, study=None):
+    scenarios={study:NAMED_STUDIES[study]} if study else SCENARIOS
+    rows=collect(folder,scenarios)
     with (output/"historical-reach.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]))
         w.writeheader()
@@ -63,7 +67,13 @@ def write(folder, output):
         r"Channel & 50\% & 90\% & 50\% & 90\% & 50\% & 90\% \\",
     ]
     pending=False
-    for scenario,title in SCENARIOS.items():
+    if study:
+        ew=(r"The three non-Higgs electroweak $4\ell jj$ processes use matrix-element-weighted showers."
+            if study=="simulated_ew_weighted" else
+            r"The three non-Higgs electroweak $4\ell jj$ processes are excluded from this benchmark.")
+        lines[3]=lines[3][:-1]+" "+ew+"}"
+        lines[4]=r"\label{tab:historical-reach-"+study.replace("_","-")+"}"
+    for scenario,title in scenarios.items():
         lines.extend([r"\midrule",r"\multicolumn{7}{@{}l}{\emph{"+title+r"}} \\"])
         for channel,name in CHANNELS.items():
             values=sorted((r for r in rows if r["channel"]==channel and r["scenario"]==scenario),
@@ -84,6 +94,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input",type=Path,default=HERE/"reach")
     p.add_argument("--output",type=Path,default=HERE)
+    p.add_argument("--study",choices=NAMED_STUDIES)
     args=p.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
-    write(args.input,args.output)
+    write(args.input,args.output,args.study)

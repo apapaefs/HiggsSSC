@@ -1,0 +1,119 @@
+{
+  "treatment": "photon_on_off_scan",
+  "scenario": "simulated_theory_high",
+  "channel": "combined",
+  "range_gev": [
+    80.0,
+    160.0
+  ],
+  "fourlepton_release": "full quark archive and five non-EW rare prompt sources",
+  "toys": 20000,
+  "seed": 791301,
+  "scan_input_sha256": "22d9159f782b6f46f154233abc07253d80c7154331f7db7524c4567ea1856601",
+  "reference_signal_fb": [
+    94.87920286710316,
+    1.6700582518675926
+  ],
+  "reference_background_fb": [
+    841.2075067945989,
+    0.13760127707664976
+  ],
+  "reference_gamma_on_side_fb": [
+    841.2075067945989,
+    6827.096948255436
+  ],
+  "crossings": [
+    {
+      "power_requested": 0.5,
+      "global_luminosity_fb_inv": 2.058650285025158,
+      "global_design_months": 2.470380342030189,
+      "checked_power": 0.49915,
+      "checked_power_mc_se": 0.00249999638749739,
+      "checked_global_p": 2.8532538712745064e-07,
+      "checked_global_p_mc_se": 4.0942037532661985e-09,
+      "local_fb_inv": 1.6652978084872943,
+      "local_design_months": 1.998357370184753,
+      "sufficient_bonferroni_fb_inv": 2.3189988805970687,
+      "score_threshold": 17.117202243952647,
+      "anchor_null_exact": 2.0048299103263995e-09,
+      "anchor_null_sampled": 2.26345212242758e-09,
+      "anchor_null_se": 3.731634040202469e-10,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-10",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-17",
+          "seminar": "2005-07-04"
+        }
+      },
+      "history": [
+        [
+          1.9921483445421815,
+          0.4602460246024602,
+          0.0061046433051409376,
+          17.110652683107944
+        ],
+        [
+          2.058650285025158,
+          0.4936,
+          0.0035352442631309084,
+          17.117202243952647
+        ],
+        [
+          2.058650285025158,
+          0.4997666666666667,
+          0.0020412412300507892,
+          17.117202243952647
+        ]
+      ]
+    },
+    {
+      "power_requested": 0.9,
+      "global_luminosity_fb_inv": 3.274996199835817,
+      "global_design_months": 3.92999543980298,
+      "checked_power": 0.8987,
+      "checked_power_mc_se": 0.001508627770525254,
+      "checked_global_p": 2.83130856094201e-07,
+      "checked_global_p_mc_se": 4.000557503035853e-09,
+      "local_fb_inv": 2.8174996606075164,
+      "local_design_months": 3.3809995927290197,
+      "sufficient_bonferroni_fb_inv": 3.651049893475965,
+      "score_threshold": 17.15791402883466,
+      "anchor_null_exact": 2.024261767345294e-09,
+      "anchor_null_sampled": 2.41677291783318e-09,
+      "anchor_null_se": 3.937569157218202e-10,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-15",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-18",
+          "seminar": "2005-12-13"
+        }
+      },
+      "history": [
+        [
+          3.234274777041741,
+          0.893039303930393,
+          0.003785425838629625,
+          17.1486311223052
+        ],
+        [
+          3.274996199835817,
+          0.8969,
+          0.0021502370799518825,
+          17.15791402883466
+        ],
+        [
+          3.274996199835817,
+          0.9007166666666667,
+          0.0012208340936668088,
+          17.15791402883466
+        ]
+      ]
+    }
+  ]
+}

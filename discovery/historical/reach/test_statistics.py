@@ -64,6 +64,18 @@ class CountTests(unittest.TestCase):
         result=survival_table(n,p,k.min(axis=1),k.max(axis=1))(k)
         np.testing.assert_allclose(result,binom.sf(k-1,n[:,None],p),rtol=1e-11,atol=1e-17)
 
+    def test_weighted_shared_hard_integral(self):
+        from ew_covariance import components
+        pack=dict(scope='full_madgraph_ew_importance',flavours=['4e','4mu'],mass_edges_gev=[120.,130.],
+                  shared_normalizations=[dict(id='shared',derivatives_fb={'ew4ljj_4e':[(0,.2)],
+                                                                          'ew4ljj_4mu':[(1,.3)]})],
+                  prompt_samples=[dict(generation={'name':'ew4ljj_4e'},rates_fb=[(0,2.)],source_covariance_fb2=[(0,0,.04)]),
+                                  dict(generation={'name':'ew4ljj_4mu'},rates_fb=[(1,3.)],source_covariance_fb2=[(1,1,.09)])])
+        rates,source,hard,_=components(pack)
+        np.testing.assert_allclose(rates,[2.,3.]);np.testing.assert_allclose(source,np.diag([.04,.09]))
+        self.assertAlmostEqual(hard[0,1],.06)
+        self.assertAlmostEqual((source+hard).sum(),.38)
+
     def test_scan_overlaps(self):
         m=Search('diphoton','gem')
         c=m.comp[0];i=m.anchor

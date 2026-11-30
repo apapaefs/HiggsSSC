@@ -1,0 +1,4111 @@
+{
+  "primary": [
+    {
+      "scenario": "gem",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.4836179563125746,
+      "global_fb_inv": 1.8351069681593677,
+      "design_months": 2.202128361791241,
+      "p_global": 2.870780675136569e-07,
+      "power_checked": 0.502275,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-12",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-12",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.491558140139732,
+      "global_fb_inv": 2.9128112645885897,
+      "design_months": 3.4953735175063074,
+      "p_global": 2.831569960028763e-07,
+      "power_checked": 0.90265,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-03",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-03",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.2657362690288805,
+      "global_fb_inv": 2.7413733893458785,
+      "design_months": 3.289648067215054,
+      "p_global": 2.8143111728478405e-07,
+      "power_checked": 0.50345,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 3.5895624743989916,
+      "global_fb_inv": 4.122125009475683,
+      "design_months": 4.946550011370819,
+      "p_global": 2.85672941332422e-07,
+      "power_checked": 0.898675,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-01",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-30",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-01",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-30",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "fourlepton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 4.294546529765898,
+      "global_fb_inv": 5.1838717384448705,
+      "design_months": 6.220646086133844,
+      "p_global": 2.777171457913624e-07,
+      "power_checked": 0.49955,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-05",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-05",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "fourlepton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 7.954922677695461,
+      "global_fb_inv": 9.157939791691636,
+      "design_months": 10.989527750029962,
+      "p_global": 2.868904816632159e-07,
+      "power_checked": 0.899325,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-10-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-10-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2006-07-15",
+          "seminar": "2006-12-13",
+          "extrapolated_at_design": true
+        }
+      }
+    },
+    {
+      "scenario": "simulated",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.8184774838484024,
+      "global_fb_inv": 3.4030512921329,
+      "design_months": 4.08366155055948,
+      "p_global": 2.919959913763756e-07,
+      "power_checked": 0.495925,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-24",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-24",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 4.462415876529798,
+      "global_fb_inv": 5.124322793603307,
+      "design_months": 6.149187352323968,
+      "p_global": 2.786625631735387e-07,
+      "power_checked": 0.90045,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    }
+  ],
+  "all_scenarios": [
+    {
+      "scenario": "gem",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.4836179563125746,
+      "global_fb_inv": 1.8351069681593677,
+      "design_months": 2.202128361791241,
+      "p_global": 2.870780675136569e-07,
+      "power_checked": 0.502275,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-12",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-12",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.491558140139732,
+      "global_fb_inv": 2.9128112645885897,
+      "design_months": 3.4953735175063074,
+      "p_global": 2.831569960028763e-07,
+      "power_checked": 0.90265,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-03",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-03",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.3678040430566065,
+      "global_fb_inv": 1.6793008243559586,
+      "design_months": 2.0151609892271503,
+      "p_global": 2.8409779124149083e-07,
+      "power_checked": 0.5016,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-09-26",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-08",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-09-26",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-08",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 2.2900415964036807,
+      "global_fb_inv": 2.6337499458240807,
+      "design_months": 3.1604999349888967,
+      "p_global": 2.863912477238491e-07,
+      "power_checked": 0.899225,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-10",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-27",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-10",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-27",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.2657362690288805,
+      "global_fb_inv": 2.7413733893458785,
+      "design_months": 3.289648067215054,
+      "p_global": 2.8143111728478405e-07,
+      "power_checked": 0.50345,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 3.5895624743989916,
+      "global_fb_inv": 4.122125009475683,
+      "design_months": 4.946550011370819,
+      "p_global": 2.85672941332422e-07,
+      "power_checked": 0.898675,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-01",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-30",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-01",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-30",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.994726923454491,
+      "global_fb_inv": 2.409449533576951,
+      "design_months": 2.891339440292341,
+      "p_global": 2.9296494892356756e-07,
+      "power_checked": 0.500425,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-22",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-22",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-22",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-22",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.1763309316303814,
+      "global_fb_inv": 3.6254478497837574,
+      "design_months": 4.350537419740509,
+      "p_global": 2.824933340681798e-07,
+      "power_checked": 0.902775,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-22",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-01",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-22",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-01",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "fourlepton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 4.294546529765898,
+      "global_fb_inv": 5.1838717384448705,
+      "design_months": 6.220646086133844,
+      "p_global": 2.777171457913624e-07,
+      "power_checked": 0.49955,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-05",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-05",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem",
+      "channel": "fourlepton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 7.954922677695461,
+      "global_fb_inv": 9.157939791691636,
+      "design_months": 10.989527750029962,
+      "p_global": 2.868904816632159e-07,
+      "power_checked": 0.899325,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-10-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-10-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2006-07-15",
+          "seminar": "2006-12-13",
+          "extrapolated_at_design": true
+        }
+      }
+    },
+    {
+      "scenario": "gem_4e_response",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.3484697515570743,
+      "global_fb_inv": 1.6657425015021021,
+      "design_months": 1.9988910018025225,
+      "p_global": 2.889270123713416e-07,
+      "power_checked": 0.4964,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-09-25",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-09-25",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_4e_response",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.2921447970411273,
+      "global_fb_inv": 2.6672161882622483,
+      "design_months": 3.2006594259146977,
+      "p_global": 2.83773426560039e-07,
+      "power_checked": 0.895675,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-11",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-28",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-11",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-28",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_4e_response",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.25055208013844,
+      "global_fb_inv": 1.5406941684953348,
+      "design_months": 1.8488330021944017,
+      "p_global": 2.871776056104221e-07,
+      "power_checked": 0.49885,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-09-22",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-04",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-09-22",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-04",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_4e_response",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 2.1215572827452758,
+      "global_fb_inv": 2.4499214494004877,
+      "design_months": 2.939905739280585,
+      "p_global": 2.9118672913863197e-07,
+      "power_checked": 0.900325,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-23",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-22",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-23",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-22",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.6277834671075304,
+      "global_fb_inv": 2.005667909833136,
+      "design_months": 2.406801491799763,
+      "p_global": 2.8710295227620366e-07,
+      "power_checked": 0.501075,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-08",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-08",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.74990334350844,
+      "global_fb_inv": 3.2141147842060835,
+      "design_months": 3.8569377410473002,
+      "p_global": 2.764804896229436e-07,
+      "power_checked": 0.90225,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-17",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-17",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.5066100439360497,
+      "global_fb_inv": 1.8610730755126546,
+      "design_months": 2.2332876906151853,
+      "p_global": 2.8830752436000667e-07,
+      "power_checked": 0.5041,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-13",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-13",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 2.5339197570240892,
+      "global_fb_inv": 2.9349526134409207,
+      "design_months": 3.5219431361291047,
+      "p_global": 2.891267378313731e-07,
+      "power_checked": 0.9015,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-03",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-04",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-03",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-04",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.617488172518848,
+      "global_fb_inv": 3.1572968255318354,
+      "design_months": 3.7887561906382023,
+      "p_global": 2.8831269449324983e-07,
+      "power_checked": 0.49625,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-13",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-16",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-13",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-16",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 4.147298848925038,
+      "global_fb_inv": 4.782380714371501,
+      "design_months": 5.738856857245802,
+      "p_global": 2.785819131615705e-07,
+      "power_checked": 0.904125,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-11",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-24",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-11",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-24",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.307092468415782,
+      "global_fb_inv": 2.7844233443002593,
+      "design_months": 3.3413080131603112,
+      "p_global": 2.8722471862672663e-07,
+      "power_checked": 0.50095,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-15",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-15",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_direct_response",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.6698092103204516,
+      "global_fb_inv": 4.189739068460228,
+      "design_months": 5.027686882152273,
+      "p_global": 2.8455668144615277e-07,
+      "power_checked": 0.900125,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-02",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-02",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.8403677377244545,
+      "global_fb_inv": 2.2775643594448516,
+      "design_months": 2.7330772313338216,
+      "p_global": 2.8826395074320253e-07,
+      "power_checked": 0.50315,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-16",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-14",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-16",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-14",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 3.1322646201715876,
+      "global_fb_inv": 3.646484915136987,
+      "design_months": 4.375781898164385,
+      "p_global": 2.949451404642238e-07,
+      "power_checked": 0.89795,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-22",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-01",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-22",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-01",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.7147147356478094,
+      "global_fb_inv": 2.113682430876813,
+      "design_months": 2.536418917052176,
+      "p_global": 2.908222263509495e-07,
+      "power_checked": 0.501625,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-12",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-04",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-12",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-04",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 2.9071718304814906,
+      "global_fb_inv": 3.3677700200328293,
+      "design_months": 4.041324024039395,
+      "p_global": 2.862633688760925e-07,
+      "power_checked": 0.901175,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-23",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-23",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 3.211139116644647,
+      "global_fb_inv": 3.874358620555926,
+      "design_months": 4.649230344667111,
+      "p_global": 2.854168005825188e-07,
+      "power_checked": 0.495825,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-26",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-07",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-26",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-07",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 5.08414978447293,
+      "global_fb_inv": 5.8254016995572835,
+      "design_months": 6.99048203946874,
+      "p_global": 2.806446040445859e-07,
+      "power_checked": 0.901325,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-21",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-25",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-07-21",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-25",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.8380772448259544,
+      "global_fb_inv": 3.430243307334789,
+      "design_months": 4.116291968801747,
+      "p_global": 2.877342975775768e-07,
+      "power_checked": 0.499525,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-25",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-25",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_fake_stress",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 4.507488257852124,
+      "global_fb_inv": 5.163101239342953,
+      "design_months": 6.195721487211543,
+      "p_global": 2.835856738308891e-07,
+      "power_checked": 0.9045,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.311117336013596,
+      "global_fb_inv": 2.8907830291142984,
+      "design_months": 3.468939634937158,
+      "p_global": 2.8530519215869166e-07,
+      "power_checked": 0.500925,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-20",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-20",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 3.9982419303428998,
+      "global_fb_inv": 4.676565301127366,
+      "design_months": 5.611878361352839,
+      "p_global": 2.8558740953532173e-07,
+      "power_checked": 0.89905,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-10",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-21",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-10",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-21",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.178835764603344,
+      "global_fb_inv": 2.7060948858399905,
+      "design_months": 3.2473138630079883,
+      "p_global": 2.7858212925777943e-07,
+      "power_checked": 0.502275,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-29",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-29",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.7560514551848216,
+      "global_fb_inv": 4.377300900178271,
+      "design_months": 5.252761080213925,
+      "p_global": 2.82672056192318e-07,
+      "power_checked": 0.898475,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-05",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-07",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-05",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-07",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 4.967708243812829,
+      "global_fb_inv": 6.0056795360034,
+      "design_months": 7.206815443204079,
+      "p_global": 2.886769740498565e-07,
+      "power_checked": 0.502575,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-23",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-12-03",
+          "seminar": "2006-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-07-23",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-12-03",
+          "seminar": "2006-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 7.863047555051662,
+      "global_fb_inv": 8.987890801691623,
+      "design_months": 10.785468962029947,
+      "p_global": 2.875112119738627e-07,
+      "power_checked": 0.89735,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-09-30",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-09-30",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2006-07-07",
+          "seminar": "2006-12-13",
+          "extrapolated_at_design": true
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 4.389941128320672,
+      "global_fb_inv": 5.313246305659629,
+      "design_months": 6.375895566791554,
+      "p_global": 2.9041785924726077e-07,
+      "power_checked": 0.50155,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-07",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-07-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-07",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_legacy_photon_rate",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 6.970345347422018,
+      "global_fb_inv": 7.911067454362468,
+      "design_months": 9.493280945234961,
+      "p_global": 2.871298799537839e-07,
+      "power_checked": 0.8952,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-08-28",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-08-28",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2006-06-05",
+          "seminar": "2006-07-04",
+          "extrapolated_at_design": true
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.70087095068138,
+      "global_fb_inv": 2.1475866990144343,
+      "design_months": 2.577104038817321,
+      "p_global": 2.797184620683034e-07,
+      "power_checked": 0.50145,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-13",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-05",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-13",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-05",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.8751380769757646,
+      "global_fb_inv": 3.4421452370230488,
+      "design_months": 4.1305742844276585,
+      "p_global": 2.8836553344066326e-07,
+      "power_checked": 0.90005,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-19",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-25",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-19",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-25",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.5320164736371042,
+      "global_fb_inv": 1.937203319385579,
+      "design_months": 2.324643983262695,
+      "p_global": 2.971066197418731e-07,
+      "power_checked": 0.501625,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-04",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-15",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-04",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-15",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 2.579252617144399,
+      "global_fb_inv": 3.070202634345179,
+      "design_months": 3.684243161214215,
+      "p_global": 2.8115422778730773e-07,
+      "power_checked": 0.895875,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-12",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-09",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-12",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-09",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.803104321607498,
+      "global_fb_inv": 3.562793047889161,
+      "design_months": 4.275351657466993,
+      "p_global": 2.905234650749634e-07,
+      "power_checked": 0.502925,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-21",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-30",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-21",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-30",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 4.435286179162938,
+      "global_fb_inv": 5.375122459474662,
+      "design_months": 6.450146951369594,
+      "p_global": 2.86073618318593e-07,
+      "power_checked": 0.90255,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-11",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-07-04",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-11",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.3682575704185336,
+      "global_fb_inv": 2.9998964806534234,
+      "design_months": 3.599875776784108,
+      "p_global": 2.8583939533087494e-07,
+      "power_checked": 0.502825,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-07",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-07",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_pointing",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.764557052031339,
+      "global_fb_inv": 4.489394794263629,
+      "design_months": 5.387273753116355,
+      "p_global": 2.8648621615676034e-07,
+      "power_checked": 0.897025,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-16",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-16",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.2284549855042057,
+      "global_fb_inv": 1.5092338328609785,
+      "design_months": 1.811080599433174,
+      "p_global": 2.8192348786144524e-07,
+      "power_checked": 0.4961,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-09-21",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-02",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-09-21",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-02",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.0446246104801284,
+      "global_fb_inv": 2.366897862357503,
+      "design_months": 2.8402774348290034,
+      "p_global": 2.8450776024589104e-07,
+      "power_checked": 0.89635,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-17",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-20",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-17",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-20",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.1229678855062597,
+      "global_fb_inv": 1.3741332796090853,
+      "design_months": 1.6489599355309024,
+      "p_global": 2.8988541690025134e-07,
+      "power_checked": 0.49825,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-09-14",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-05-29",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-09-14",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-05-29",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 1.8654539240068562,
+      "global_fb_inv": 2.143358380530677,
+      "design_months": 2.572030056636812,
+      "p_global": 2.887373758625959e-07,
+      "power_checked": 0.895975,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-13",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-05",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-13",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-05",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.7200576776184164,
+      "global_fb_inv": 2.0817045272181103,
+      "design_months": 2.498045432661732,
+      "p_global": 2.804224464225967e-07,
+      "power_checked": 0.504525,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-12",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-12",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.7298654522049923,
+      "global_fb_inv": 3.1413238114191753,
+      "design_months": 3.76958857370301,
+      "p_global": 2.799032254291335e-07,
+      "power_checked": 0.90145,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-13",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-15",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-13",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-15",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.5139883574844182,
+      "global_fb_inv": 1.8334576315615774,
+      "design_months": 2.2001491578738928,
+      "p_global": 2.849061761622607e-07,
+      "power_checked": 0.499475,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-12",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-12",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_signal_response",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 2.4131104489609854,
+      "global_fb_inv": 2.764251666531746,
+      "design_months": 3.317101999838095,
+      "p_global": 2.88513012772258e-07,
+      "power_checked": 0.90355,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-30",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 1.5855768660561782,
+      "global_fb_inv": 1.9532759368378267,
+      "design_months": 2.343931124205392,
+      "p_global": 2.8423183653273935e-07,
+      "power_checked": 0.497425,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-04",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-15",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-04",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-15",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "combined",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 2.667158412302108,
+      "global_fb_inv": 3.0974046073940436,
+      "design_months": 3.716885528872852,
+      "p_global": 2.789287155767891e-07,
+      "power_checked": 0.90015,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-12",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-09",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-12",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-09",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 1.4628561294186004,
+      "global_fb_inv": 1.8012142943695535,
+      "design_months": 2.161457153243464,
+      "p_global": 2.905185847001957e-07,
+      "power_checked": 0.5028,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-11",
+          "seminar": "2005-07-04"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2004-10-02",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-06-11",
+          "seminar": "2005-07-04"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "combined",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 2.456291268000109,
+      "global_fb_inv": 2.8350885588282844,
+      "design_months": 3.4021062705939413,
+      "p_global": 2.8403958465998893e-07,
+      "power_checked": 0.897375,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-19",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-01",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-19",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-01",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.5036551629156745,
+      "global_fb_inv": 3.0298486150141577,
+      "design_months": 3.635818338016989,
+      "p_global": 2.827553600394975e-07,
+      "power_checked": 0.5025,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-11",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-08",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-11",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-08",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 3.968343838763622,
+      "global_fb_inv": 4.541516153890046,
+      "design_months": 5.449819384668055,
+      "p_global": 2.915507788943188e-07,
+      "power_checked": 0.898125,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-08",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-17",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-08",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-17",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.205029919936788,
+      "global_fb_inv": 2.670245464424935,
+      "design_months": 3.2042945573099217,
+      "p_global": 2.843968393765936e-07,
+      "power_checked": 0.50065,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-12",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-28",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-12",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-28",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "gem_vertex",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.5101174597293614,
+      "global_fb_inv": 4.009932197054709,
+      "design_months": 4.81191863646565,
+      "p_global": 2.869077532130944e-07,
+      "power_checked": 0.899175,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-29",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-16",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-29",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-16",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.8184774838484024,
+      "global_fb_inv": 3.4030512921329,
+      "design_months": 4.08366155055948,
+      "p_global": 2.919959913763756e-07,
+      "power_checked": 0.495925,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-24",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-24",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 4.462415876529798,
+      "global_fb_inv": 5.124322793603307,
+      "design_months": 6.149187352323968,
+      "p_global": 2.786625631735387e-07,
+      "power_checked": 0.90045,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-03",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.4867011038816207,
+      "global_fb_inv": 3.0109706485940495,
+      "design_months": 3.6131647783128593,
+      "p_global": 2.90771331858875e-07,
+      "power_checked": 0.505675,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-08",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-08",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-08",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-08",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.9528663783744493,
+      "global_fb_inv": 4.5299455322087265,
+      "design_months": 5.435934638650472,
+      "p_global": 2.9373350882520765e-07,
+      "power_checked": 0.9043,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-17",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-17",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_bbh",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.7561142123961657,
+      "global_fb_inv": 3.3372839209741523,
+      "design_months": 4.004740705168983,
+      "p_global": 2.8878206540557663e-07,
+      "power_checked": 0.497625,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-23",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-23",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_bbh",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 4.3672619700808415,
+      "global_fb_inv": 4.99114408249387,
+      "design_months": 5.989372898992643,
+      "p_global": 2.842246052223768e-07,
+      "power_checked": 0.8961,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-31",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-31",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_bbh",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.433724196874004,
+      "global_fb_inv": 2.9458335338107435,
+      "design_months": 3.535000240572892,
+      "p_global": 2.8792471828203875e-07,
+      "power_checked": 0.5036,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-06",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-04",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-06",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-04",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_bbh",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.868567486852882,
+      "global_fb_inv": 4.417930093698087,
+      "design_months": 5.301516112437704,
+      "p_global": 2.860326901238174e-07,
+      "power_checked": 0.901,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-06",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-14",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-06",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-14",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_born_mixture",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 2.49486185212501,
+      "global_fb_inv": 3.0178039599580107,
+      "design_months": 3.6213647519496126,
+      "p_global": 2.83604328380138e-07,
+      "power_checked": 0.5055,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-08",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-08",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-08",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-08",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_born_mixture",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 3.9511545854218655,
+      "global_fb_inv": 4.532378241135114,
+      "design_months": 5.438853889362137,
+      "p_global": 2.841690078351747e-07,
+      "power_checked": 0.898725,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-17",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-17",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_born_mixture",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.196405831499524,
+      "global_fb_inv": 2.654662720528784,
+      "design_months": 3.1855952646345407,
+      "p_global": 2.780985767863065e-07,
+      "power_checked": 0.5032,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-04-10",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-28",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-04-10",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-07-28",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_born_mixture",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 3.49391855541373,
+      "global_fb_inv": 4.011150403732048,
+      "design_months": 4.813380484478457,
+      "p_global": 2.866865965353417e-07,
+      "power_checked": 0.902525,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-29",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-16",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-29",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-16",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_cone",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 3.1085566826445774,
+      "global_fb_inv": 3.7601746977725576,
+      "design_months": 4.512209637327069,
+      "p_global": 2.881765343383988e-07,
+      "power_checked": 0.499375,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-24",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-04",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-24",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-04",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_cone",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 4.927021920012387,
+      "global_fb_inv": 5.651669872944279,
+      "design_months": 6.782003847533134,
+      "p_global": 2.8721165342844425e-07,
+      "power_checked": 0.899275,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-15",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-18",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-07-15",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-18",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_cone",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 2.7472116314000252,
+      "global_fb_inv": 3.3242739941809556,
+      "design_months": 3.9891287930171466,
+      "p_global": 2.843287311262789e-07,
+      "power_checked": 0.503075,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-21",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-17",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-21",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_cone",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 4.36364395719764,
+      "global_fb_inv": 4.98996377399317,
+      "design_months": 5.987956528791805,
+      "p_global": 2.855743533350625e-07,
+      "power_checked": 0.903325,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-31",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-14",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-31",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_fake_stress",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 4.557477500428042,
+      "global_fb_inv": 5.508825816402324,
+      "design_months": 6.610590979682789,
+      "p_global": 2.879456014036043e-07,
+      "power_checked": 0.49915,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-13",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-14",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-07-13",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-14",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_fake_stress",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 7.209142731107086,
+      "global_fb_inv": 8.256477893827347,
+      "design_months": 9.907773472592815,
+      "p_global": 2.8872211080819806e-07,
+      "power_checked": 0.8981,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-09-03",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-09-03",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2006-06-10",
+          "seminar": "2006-07-04",
+          "extrapolated_at_design": true
+        }
+      }
+    },
+    {
+      "scenario": "simulated_fake_stress",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 4.04081221196463,
+      "global_fb_inv": 4.871821830798063,
+      "design_months": 5.846186196957675,
+      "p_global": 2.870798868360297e-07,
+      "power_checked": 0.502025,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-13",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-27",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-13",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-27",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_fake_stress",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 6.405339908625638,
+      "global_fb_inv": 7.272725971500603,
+      "design_months": 8.727271165800722,
+      "p_global": 2.8478025864156983e-07,
+      "power_checked": 0.897625,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-08-17",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-08-17",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2006-05-24",
+          "seminar": "2006-07-04",
+          "extrapolated_at_design": true
+        }
+      }
+    },
+    {
+      "scenario": "simulated_modern_templates",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.5,
+      "local_fb_inv": 3.5061328298996566,
+      "global_fb_inv": 4.4709089193107205,
+      "design_months": 5.365090703172864,
+      "p_global": 2.884648147311983e-07,
+      "power_checked": 0.498975,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-16",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-06-07",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-16",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_modern_templates",
+      "channel": "diphoton",
+      "treatment": "photon_on_off_scan",
+      "power": 0.9,
+      "local_fb_inv": 5.5499760430397105,
+      "global_fb_inv": 6.724267990952864,
+      "design_months": 8.069121589143437,
+      "p_global": 2.852196684589689e-07,
+      "power_checked": 0.89705,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-08-02",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-08-02",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2006-05-14",
+          "seminar": "2006-07-04",
+          "extrapolated_at_design": true
+        }
+      }
+    },
+    {
+      "scenario": "simulated_modern_templates",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.5,
+      "local_fb_inv": 3.032283782293282,
+      "global_fb_inv": 3.861934264226404,
+      "design_months": 4.634321117071685,
+      "p_global": 2.8221966157903854e-07,
+      "power_checked": 0.5000625,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-26",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-07",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-05-26",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-07",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "scenario": "simulated_modern_templates",
+      "channel": "diphoton",
+      "treatment": "known_rates",
+      "power": 0.9,
+      "local_fb_inv": 4.815513011544405,
+      "global_fb_inv": 5.840035718007737,
+      "design_months": 7.008042861609284,
+      "p_global": 2.822975667386219e-07,
+      "power_checked": 0.90325,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-21",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-25",
+          "seminar": "2005-12-13"
+        }
+      },
+      "calendar_with_design_extension": {
+        "lhc_like": {
+          "data": "2005-07-21",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-25",
+          "seminar": "2005-12-13"
+        }
+      }
+    }
+  ],
+  "scope": "Photon normalization fitted with local sidebands; accepted background shape and four-lepton central rates conditioned on the indicated scenario.",
+  "independent-tail": {
+    "toys_per_check": 15000,
+    "seed": 359012,
+    "results": [
+      {
+        "file": "gem-diphoton.json",
+        "requested_power": 0.5,
+        "global_p_tilt": 2.9296494892356756e-07,
+        "difference_in_standard_errors": -1.8010728343757831,
+        "probability": 2.860046210349496e-07,
+        "mc_se": 4.937378141156095e-10,
+        "sum_local_probabilities": 3.1233024316403955e-07,
+        "max_local_probability": 2.095403833049837e-09,
+        "mean_multiplicity_reciprocal": 0.9157122222222219
+      },
+      {
+        "file": "gem-diphoton.json",
+        "requested_power": 0.9,
+        "global_p_tilt": 2.824933340681798e-07,
+        "difference_in_standard_errors": 0.7157082338543234,
+        "probability": 2.852109545846343e-07,
+        "mc_se": 4.919427157105745e-10,
+        "sum_local_probabilities": 3.1124297084018405e-07,
+        "max_local_probability": 2.0631151603763496e-09,
+        "mean_multiplicity_reciprocal": 0.9163611111111113
+      },
+      {
+        "file": "gem-diphoton-sideband-scan.json",
+        "requested_power": 0.5,
+        "global_p_tilt": 2.8143111728478405e-07,
+        "difference_in_standard_errors": 1.3118286141849154,
+        "probability": 2.8642445113758366e-07,
+        "mc_se": 5.386365719128906e-10,
+        "sum_local_probabilities": 3.174315141405111e-07,
+        "max_local_probability": 1.9868585645840986e-09,
+        "mean_multiplicity_reciprocal": 0.902318888888889
+      },
+      {
+        "file": "gem-diphoton-sideband-scan.json",
+        "requested_power": 0.9,
+        "global_p_tilt": 2.85672941332422e-07,
+        "difference_in_standard_errors": -0.00917416136016118,
+        "probability": 2.8563791762559653e-07,
+        "mc_se": 5.425186388667266e-10,
+        "sum_local_probabilities": 3.171714562152454e-07,
+        "max_local_probability": 1.9823349314309116e-09,
+        "mean_multiplicity_reciprocal": 0.9005788888888888
+      },
+      {
+        "file": "gem-fourlepton.json",
+        "requested_power": 0.5,
+        "global_p_tilt": 2.777171457913624e-07,
+        "difference_in_standard_errors": 0.673080372949793,
+        "probability": 2.8091083555367955e-07,
+        "mc_se": 1.1572535099241827e-09,
+        "sum_local_probabilities": 4.5534035352712333e-07,
+        "max_local_probability": 1.3546175003711717e-08,
+        "mean_multiplicity_reciprocal": 0.6169249735449738
+      },
+      {
+        "file": "gem-fourlepton.json",
+        "requested_power": 0.9,
+        "global_p_tilt": 2.868904816632159e-07,
+        "difference_in_standard_errors": -1.2014170933689572,
+        "probability": 2.8123473607279185e-07,
+        "mc_se": 1.0642363291960946e-09,
+        "sum_local_probabilities": 4.1968451685039305e-07,
+        "max_local_probability": 1.0067382084072066e-08,
+        "mean_multiplicity_reciprocal": 0.6701098677248676
+      },
+      {
+        "file": "gem-combined.json",
+        "requested_power": 0.5,
+        "global_p_tilt": 2.8409779124149083e-07,
+        "difference_in_standard_errors": -0.03697433991882114,
+        "probability": 2.839455627852905e-07,
+        "mc_se": 6.580841375026032e-10,
+        "sum_local_probabilities": 3.2946545079730566e-07,
+        "max_local_probability": 2.4438542020033385e-09,
+        "mean_multiplicity_reciprocal": 0.8618371428571429
+      },
+      {
+        "file": "gem-combined.json",
+        "requested_power": 0.9,
+        "global_p_tilt": 2.863912477238491e-07,
+        "difference_in_standard_errors": 0.020123276535722656,
+        "probability": 2.864729061055592e-07,
+        "mc_se": 6.160425642307698e-10,
+        "sum_local_probabilities": 3.259384080711537e-07,
+        "max_local_probability": 2.350946147821926e-09,
+        "mean_multiplicity_reciprocal": 0.8789173015873017
+      },
+      {
+        "file": "gem-combined-sideband-scan.json",
+        "requested_power": 0.5,
+        "global_p_tilt": 2.870780675136569e-07,
+        "difference_in_standard_errors": -0.978178879648593,
+        "probability": 2.830169477646528e-07,
+        "mc_se": 6.909664663848061e-10,
+        "sum_local_probabilities": 3.331717712429716e-07,
+        "max_local_probability": 2.3698478380230155e-09,
+        "mean_multiplicity_reciprocal": 0.8494625661375661
+      },
+      {
+        "file": "gem-combined-sideband-scan.json",
+        "requested_power": 0.9,
+        "global_p_tilt": 2.831569960028763e-07,
+        "difference_in_standard_errors": 0.4138625707148659,
+        "probability": 2.848362252822838e-07,
+        "mc_se": 6.696923093560216e-10,
+        "sum_local_probabilities": 3.324084057892857e-07,
+        "max_local_probability": 2.3027386624600236e-09,
+        "mean_multiplicity_reciprocal": 0.8568863492063495
+      }
+    ]
+  },
+  "simulated-diphoton-coherent-shapes-uniform": {
+    "channel": "diphoton",
+    "scope": "Uniform familywise size bound for all per-mass photon sideband fractions within the declared envelope; specified lepton rates; nominal injected signal.",
+    "guard_at_125": {
+      "mass_gev": 125.0,
+      "nominal_fraction": 0.1096992838150308,
+      "upper_fraction": 0.11278395784213112,
+      "nominal_test_signal_fraction": 0.12043815516920867,
+      "largest_closure": 0.3363572804145465,
+      "limiting_fraction_model": "born_mixture"
+    },
+    "robust_crossings": [
+      {
+        "target": 0.5,
+        "sufficient_global_fb_inv": 8.069207693908814,
+        "design_months": 9.683049232690577,
+        "threshold": 20.146402758973192,
+        "checked_power": 0.5048333333333334,
+        "mc_se": 0.002282070692051085,
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-09-01",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": null
+        }
+      },
+      {
+        "target": 0.9,
+        "sufficient_global_fb_inv": 11.665014967911647,
+        "design_months": 13.998017961493977,
+        "threshold": 20.146402758973192,
+        "checked_power": 0.8973541666666667,
+        "mc_se": 0.0013852622061713239,
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-11-17",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": null
+        }
+      }
+    ]
+  },
+  "simulated-diphoton-coherent-shapes": {
+    "channel": "diphoton",
+    "scope": "Common sideband statistic with mass-dependent transfer envelope calibrated on the enumerated coherent full-spectrum null models; nominal signal-plus-background power.",
+    "toy_count": 16000,
+    "nominal_threshold_audit": {
+      "0.5": {
+        "nominal": {
+          "probability": 2.841710939938364e-07,
+          "mc_se": 1.3603710047734726e-09,
+          "sum_local_probabilities": 3.1787898115557337e-07,
+          "max_local_probability": 1.9881604858089168e-09,
+          "mean_multiplicity_reciprocal": 0.8939600000000001
+        },
+        "nominal_Z_peak_up": {
+          "probability": 0.1531033694139632,
+          "mc_se": 0.001469515724673552,
+          "sum_local_probabilities": 0.26386517391962405,
+          "max_local_probability": 0.10530519656262313,
+          "mean_multiplicity_reciprocal": 0.5802333333333333
+        },
+        "nominal_Z_peak_down": {
+          "probability": 1.935592821479472e-06,
+          "mc_se": 9.668321829633258e-09,
+          "sum_local_probabilities": 2.1883798754978093e-06,
+          "max_local_probability": 1.0507317209586418e-07,
+          "mean_multiplicity_reciprocal": 0.8844866666666665
+        },
+        "nominal_endpoints_up": {
+          "probability": 0.008605861911831235,
+          "mc_se": 5.713750653688892e-05,
+          "sum_local_probabilities": 0.011080984478086486,
+          "max_local_probability": 0.005646807999304237,
+          "mean_multiplicity_reciprocal": 0.7766333333333334
+        },
+        "nominal_endpoints_down": {
+          "probability": 9.768286807002531e-07,
+          "mc_se": 4.59945527531403e-09,
+          "sum_local_probabilities": 1.0869594079096598e-06,
+          "max_local_probability": 4.699105568935032e-08,
+          "mean_multiplicity_reciprocal": 0.89868
+        },
+        "gem_fake_stress_Z_peak_up": {
+          "probability": 0.9983168088312504,
+          "mc_se": 0.004686478096740507,
+          "sum_local_probabilities": 7.631269264298329,
+          "max_local_probability": 0.9955694858507936,
+          "mean_multiplicity_reciprocal": 0.13081923520923522
+        },
+        "gem_fake_stress_Z_peak_down": {
+          "probability": 0.5125794018808336,
+          "mc_se": 0.005399511429560444,
+          "sum_local_probabilities": 1.0047246187769232,
+          "max_local_probability": 0.462606927463995,
+          "mean_multiplicity_reciprocal": 0.5101690476190477
+        },
+        "born_mixture_Z_peak_up": {
+          "probability": 0.005239742087942906,
+          "mc_se": 3.515835418663673e-05,
+          "sum_local_probabilities": 0.00668846322178058,
+          "max_local_probability": 0.0031180394014667856,
+          "mean_multiplicity_reciprocal": 0.7833999999999999
+        },
+        "born_mixture_Z_peak_down": {
+          "probability": 6.666619566457161e-05,
+          "mc_se": 4.434828375499046e-07,
+          "sum_local_probabilities": 8.230530008465772e-05,
+          "max_local_probability": 1.2024039303539978e-05,
+          "mean_multiplicity_reciprocal": 0.8099866666666665
+        },
+        "fixed_cone_prompt_Z_peak_up": {
+          "probability": 0.10796192214084958,
+          "mc_se": 0.001000620565258122,
+          "sum_local_probabilities": 0.179505723165818,
+          "max_local_probability": 0.07415863024714181,
+          "mean_multiplicity_reciprocal": 0.60144
+        },
+        "fixed_cone_prompt_Z_peak_down": {
+          "probability": 3.485980533723046e-06,
+          "mc_se": 1.7683831769328703e-08,
+          "sum_local_probabilities": 3.9519406869904685e-06,
+          "max_local_probability": 2.298646519617592e-07,
+          "mean_multiplicity_reciprocal": 0.8820933333333335
+        },
+        "jet_veto_Z_peak_up": {
+          "probability": 0.5415252254124902,
+          "mc_se": 0.005308422904821808,
+          "sum_local_probabilities": 1.2026766925062709,
+          "max_local_probability": 0.451255223399868,
+          "mean_multiplicity_reciprocal": 0.4502666666666666
+        },
+        "jet_veto_Z_peak_down": {
+          "probability": 5.752509376715902e-05,
+          "mc_se": 3.448595761460945e-07,
+          "sum_local_probabilities": 6.855516235578991e-05,
+          "max_local_probability": 6.074606667434198e-06,
+          "mean_multiplicity_reciprocal": 0.8391066666666666
+        },
+        "positive_correlation_Z_peak_up": {
+          "probability": 0.4624863474962812,
+          "mc_se": 0.005256108638560284,
+          "sum_local_probabilities": 1.1018550622073722,
+          "max_local_probability": 0.3430456542143694,
+          "mean_multiplicity_reciprocal": 0.4197342857142857
+        },
+        "positive_correlation_Z_peak_down": {
+          "probability": 0.00035823904654188265,
+          "mc_se": 2.097939126116142e-06,
+          "sum_local_probabilities": 0.0004260692751449603,
+          "max_local_probability": 0.00021189393523014428,
+          "mean_multiplicity_reciprocal": 0.8408
+        },
+        "all_gluon_Z_peak_up": {
+          "probability": 0.017713213781141483,
+          "mc_se": 0.00013391358251434342,
+          "sum_local_probabilities": 0.024200583542865674,
+          "max_local_probability": 0.011873392304037838,
+          "mean_multiplicity_reciprocal": 0.7319333333333334
+        },
+        "all_gluon_Z_peak_down": {
+          "probability": 0.00014655629534926246,
+          "mc_se": 9.960485880931621e-07,
+          "sum_local_probabilities": 0.00018313737568427808,
+          "max_local_probability": 2.942486978331143e-05,
+          "mean_multiplicity_reciprocal": 0.8002533333333332
+        },
+        "all_quark_Z_peak_up": {
+          "probability": 0.1531033694139632,
+          "mc_se": 0.001469515724673552,
+          "sum_local_probabilities": 0.26386517391962405,
+          "max_local_probability": 0.10530519656262313,
+          "mean_multiplicity_reciprocal": 0.5802333333333333
+        },
+        "all_quark_Z_peak_down": {
+          "probability": 1.935592821479472e-06,
+          "mc_se": 9.668321829633258e-09,
+          "sum_local_probabilities": 2.1883798754978093e-06,
+          "max_local_probability": 1.0507317209586418e-07,
+          "mean_multiplicity_reciprocal": 0.8844866666666665
+        },
+        "mass_dependent_isolation_Z_peak_up": {
+          "probability": 0.16587611624769683,
+          "mc_se": 0.0016020836528442628,
+          "sum_local_probabilities": 0.2871949009321128,
+          "max_local_probability": 0.11416660346131419,
+          "mean_multiplicity_reciprocal": 0.5775733333333333
+        },
+        "mass_dependent_isolation_Z_peak_down": {
+          "probability": 1.9761523014688123e-06,
+          "mc_se": 9.389786413471293e-09,
+          "sum_local_probabilities": 2.207744722901142e-06,
+          "max_local_probability": 9.999548746084104e-08,
+          "mean_multiplicity_reciprocal": 0.8951
+        }
+      },
+      "0.9": {
+        "nominal": {
+          "probability": 2.849408356177869e-07,
+          "mc_se": 1.3296348007395788e-09,
+          "sum_local_probabilities": 3.1657982314266485e-07,
+          "max_local_probability": 1.9774181792163292e-09,
+          "mean_multiplicity_reciprocal": 0.9000599999999999
+        },
+        "nominal_Z_peak_up": {
+          "probability": 0.5207486653882475,
+          "mc_se": 0.005369628347177099,
+          "sum_local_probabilities": 1.1319310776755902,
+          "max_local_probability": 0.4161250267495446,
+          "mean_multiplicity_reciprocal": 0.4600533333333333
+        },
+        "nominal_Z_peak_down": {
+          "probability": 3.936824686757604e-06,
+          "mc_se": 2.0510234382176824e-08,
+          "sum_local_probabilities": 4.489820969501165e-06,
+          "max_local_probability": 2.462994391308789e-07,
+          "mean_multiplicity_reciprocal": 0.8768333333333332
+        },
+        "nominal_endpoints_up": {
+          "probability": 0.05375856688188583,
+          "mc_se": 0.0003849462938327085,
+          "sum_local_probabilities": 0.0736957140585165,
+          "max_local_probability": 0.03748742620585371,
+          "mean_multiplicity_reciprocal": 0.7294666666666665
+        },
+        "nominal_endpoints_down": {
+          "probability": 1.5547604904290567e-06,
+          "mc_se": 7.486519268842345e-09,
+          "sum_local_probabilities": 1.7406633345600727e-06,
+          "max_local_probability": 9.350317513367787e-08,
+          "mean_multiplicity_reciprocal": 0.8931999999999999
+        },
+        "gem_fake_stress_Z_peak_up": {
+          "probability": 1.0017754266082421,
+          "mc_se": 0.003215870687319288,
+          "sum_local_probabilities": 9.433950536335452,
+          "max_local_probability": 0.999984267541202,
+          "mean_multiplicity_reciprocal": 0.10618832722832723
+        },
+        "gem_fake_stress_Z_peak_down": {
+          "probability": 0.8272722642764847,
+          "mc_se": 0.009146682782694383,
+          "sum_local_probabilities": 2.1434180360058686,
+          "max_local_probability": 0.7991198580900383,
+          "mean_multiplicity_reciprocal": 0.38595936507936507
+        },
+        "born_mixture_Z_peak_up": {
+          "probability": 0.04579973622967004,
+          "mc_se": 0.0003620702763783991,
+          "sum_local_probabilities": 0.06545936574035736,
+          "max_local_probability": 0.03024188822907517,
+          "mean_multiplicity_reciprocal": 0.6996666666666668
+        },
+        "born_mixture_Z_peak_down": {
+          "probability": 0.00047061926936979554,
+          "mc_se": 3.600930772916372e-06,
+          "sum_local_probabilities": 0.0006230232060284832,
+          "max_local_probability": 9.860592812878304e-05,
+          "mean_multiplicity_reciprocal": 0.7553799999999998
+        },
+        "fixed_cone_prompt_Z_peak_up": {
+          "probability": 0.3922796941484817,
+          "mc_se": 0.003936457126163714,
+          "sum_local_probabilities": 0.793413887278997,
+          "max_local_probability": 0.30790022479003876,
+          "mean_multiplicity_reciprocal": 0.49441999999999997
+        },
+        "fixed_cone_prompt_Z_peak_down": {
+          "probability": 5.602695571896099e-06,
+          "mc_se": 2.921065545945424e-08,
+          "sum_local_probabilities": 6.4042029139156955e-06,
+          "max_local_probability": 4.694863327331301e-07,
+          "mean_multiplicity_reciprocal": 0.8748466666666666
+        },
+        "jet_veto_Z_peak_up": {
+          "probability": 0.8934741362539773,
+          "mc_se": 0.007243826928069617,
+          "sum_local_probabilities": 2.573172575802484,
+          "max_local_probability": 0.8436155388521507,
+          "mean_multiplicity_reciprocal": 0.34722666666666674
+        },
+        "jet_veto_Z_peak_down": {
+          "probability": 9.991666669234504e-05,
+          "mc_se": 6.116977040344403e-07,
+          "sum_local_probabilities": 0.00011963393416123946,
+          "max_local_probability": 1.3516560158450809e-05,
+          "mean_multiplicity_reciprocal": 0.8351866666666666
+        },
+        "positive_correlation_Z_peak_up": {
+          "probability": 0.8604603429534616,
+          "mc_se": 0.008941413698241734,
+          "sum_local_probabilities": 2.8013815238777124,
+          "max_local_probability": 0.7562964044808307,
+          "mean_multiplicity_reciprocal": 0.3071557142857143
+        },
+        "positive_correlation_Z_peak_down": {
+          "probability": 0.0013357792266390498,
+          "mc_se": 7.817115731395018e-06,
+          "sum_local_probabilities": 0.0015871272842160674,
+          "max_local_probability": 0.0008780861854860221,
+          "mean_multiplicity_reciprocal": 0.8416333333333336
+        },
+        "all_gluon_Z_peak_up": {
+          "probability": 0.13577265245376416,
+          "mc_se": 0.0011847695648308397,
+          "sum_local_probabilities": 0.21554636046001613,
+          "max_local_probability": 0.10074969546156987,
+          "mean_multiplicity_reciprocal": 0.6299
+        },
+        "all_gluon_Z_peak_down": {
+          "probability": 0.0011784084955550895,
+          "mc_se": 9.452749950304779e-06,
+          "sum_local_probabilities": 0.0016120646274317453,
+          "max_local_probability": 0.000277225076011766,
+          "mean_multiplicity_reciprocal": 0.7309933333333333
+        },
+        "all_quark_Z_peak_up": {
+          "probability": 0.5207486653882475,
+          "mc_se": 0.005369628347177099,
+          "sum_local_probabilities": 1.1319310776755902,
+          "max_local_probability": 0.4161250267495446,
+          "mean_multiplicity_reciprocal": 0.4600533333333333
+        },
+        "all_quark_Z_peak_down": {
+          "probability": 3.936824686757604e-06,
+          "mc_se": 2.0510234382176824e-08,
+          "sum_local_probabilities": 4.489820969501165e-06,
+          "max_local_probability": 2.462994391308789e-07,
+          "mean_multiplicity_reciprocal": 0.8768333333333332
+        },
+        "mass_dependent_isolation_Z_peak_up": {
+          "probability": 0.5429041353766209,
+          "mc_se": 0.005598187852695732,
+          "sum_local_probabilities": 1.1974417760630094,
+          "max_local_probability": 0.43727065387314035,
+          "mean_multiplicity_reciprocal": 0.4533866666666666
+        },
+        "mass_dependent_isolation_Z_peak_down": {
+          "probability": 3.975963136580868e-06,
+          "mc_se": 2.0298022685189185e-08,
+          "sum_local_probabilities": 4.501803836737371e-06,
+          "max_local_probability": 2.2776306690117265e-07,
+          "mean_multiplicity_reciprocal": 0.8831933333333334
+        }
+      }
+    },
+    "model_definitions": {
+      "nominal_Z_peak_up": {
+        "source": "nominal",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "nominal_Z_peak_down": {
+        "source": "nominal",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "nominal_endpoints_up": {
+        "source": "nominal",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 80.0,
+            "amplitude": 1.3222486169904988,
+            "spurious": -0.6724037215016885,
+            "se": 0.6498448954888103,
+            "degree": 3
+          },
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 160.0,
+            "amplitude": 0.20110225278107954,
+            "spurious": -0.10238759267940481,
+            "se": 0.09871466010167473,
+            "degree": 3
+          }
+        ]
+      },
+      "nominal_endpoints_down": {
+        "source": "nominal",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 80.0,
+            "amplitude": 1.3222486169904988,
+            "spurious": -0.6724037215016885,
+            "se": 0.6498448954888103,
+            "degree": 3
+          },
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 160.0,
+            "amplitude": 0.20110225278107954,
+            "spurious": -0.10238759267940481,
+            "se": 0.09871466010167473,
+            "degree": 3
+          }
+        ]
+      },
+      "gem_fake_stress_Z_peak_up": {
+        "source": "gem_fake_stress",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "gem_fake_stress",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 2.2974902524332945,
+            "spurious": 1.6443264994907634,
+            "se": 0.6531637529425312,
+            "degree": 2
+          }
+        ]
+      },
+      "gem_fake_stress_Z_peak_down": {
+        "source": "gem_fake_stress",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "gem_fake_stress",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 2.2974902524332945,
+            "spurious": 1.6443264994907634,
+            "se": 0.6531637529425312,
+            "degree": 2
+          }
+        ]
+      },
+      "born_mixture_Z_peak_up": {
+        "source": "born_mixture",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "born_mixture",
+            "dataset": "a_to_b",
+            "mass": 85.0,
+            "amplitude": 1.3594201537860018,
+            "spurious": 0.919755881495942,
+            "se": 0.4396642722900597,
+            "degree": 3
+          }
+        ]
+      },
+      "born_mixture_Z_peak_down": {
+        "source": "born_mixture",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "born_mixture",
+            "dataset": "a_to_b",
+            "mass": 85.0,
+            "amplitude": 1.3594201537860018,
+            "spurious": 0.919755881495942,
+            "se": 0.4396642722900597,
+            "degree": 3
+          }
+        ]
+      },
+      "fixed_cone_prompt_Z_peak_up": {
+        "source": "fixed_cone_prompt",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "fixed_cone_prompt_Z_peak_down": {
+        "source": "fixed_cone_prompt",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "jet_veto_Z_peak_up": {
+        "source": "jet_veto",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "jet_veto",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 2.108276652343473,
+            "spurious": 1.4469573950066557,
+            "se": 0.6613192573368175,
+            "degree": 2
+          }
+        ]
+      },
+      "jet_veto_Z_peak_down": {
+        "source": "jet_veto",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "jet_veto",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 2.108276652343473,
+            "spurious": 1.4469573950066557,
+            "se": 0.6613192573368175,
+            "degree": 2
+          }
+        ]
+      },
+      "positive_correlation_Z_peak_up": {
+        "source": "positive_correlation",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "positive_correlation_Z_peak_down": {
+        "source": "positive_correlation",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "all_gluon_Z_peak_up": {
+        "source": "all_gluon",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "all_gluon_Z_peak_down": {
+        "source": "all_gluon",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "all_quark_Z_peak_up": {
+        "source": "all_quark",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "all_quark_Z_peak_down": {
+        "source": "all_quark",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "nominal",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5001794682741343,
+            "spurious": 1.045814971636167,
+            "se": 0.4543644966379671,
+            "degree": 2
+          }
+        ]
+      },
+      "mass_dependent_isolation_Z_peak_up": {
+        "source": "mass_dependent_isolation",
+        "sign": 1,
+        "knots": [
+          {
+            "scenario": "mass_dependent_isolation",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5134514633215672,
+            "spurious": 1.0563929097900373,
+            "se": 0.45705855353152997,
+            "degree": 2
+          }
+        ]
+      },
+      "mass_dependent_isolation_Z_peak_down": {
+        "source": "mass_dependent_isolation",
+        "sign": -1,
+        "knots": [
+          {
+            "scenario": "mass_dependent_isolation",
+            "dataset": "b_to_a",
+            "mass": 85.5,
+            "amplitude": 1.5134514633215672,
+            "spurious": 1.0563929097900373,
+            "se": 0.45705855353152997,
+            "degree": 2
+          }
+        ]
+      }
+    },
+    "guard_at_125": {
+      "mass_gev": 125.0,
+      "nominal_fraction": 0.1096992838150308,
+      "upper_fraction": 0.11278395784213112,
+      "nominal_test_signal_fraction": 0.12043815516920867,
+      "largest_closure": 0.3363572804145465,
+      "limiting_fraction_model": "born_mixture"
+    },
+    "uniform_sufficient": [
+      {
+        "target": 0.5,
+        "sufficient_global_fb_inv": 8.069207693908814,
+        "design_months": 9.683049232690577,
+        "threshold": 20.146402758973192,
+        "checked_power": 0.5048333333333334,
+        "mc_se": 0.002282070692051085,
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-09-01",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": null
+        }
+      },
+      {
+        "target": 0.9,
+        "sufficient_global_fb_inv": 11.665014967911647,
+        "design_months": 13.998017961493977,
+        "threshold": 20.146402758973192,
+        "checked_power": 0.8973541666666667,
+        "mc_se": 0.0013852622061713239,
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-11-17",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": null
+        }
+      }
+    ],
+    "robust_crossings": [
+      {
+        "target": 0.5,
+        "global_fb_inv": 4.4297852961143285,
+        "design_months": 5.315742355337194,
+        "checked_power": 0.49715625,
+        "power_mc_se": 0.0027950397642852146,
+        "score_threshold": 11.129427208936079,
+        "limiting_model": "all_gluon_Z_peak_up",
+        "null_checks": {
+          "nominal": {
+            "probability": 1.8600018415317013e-08,
+            "mc_se": 3.0580147977404897e-11,
+            "sum_local_probabilities": 2.021949462490399e-08,
+            "max_local_probability": 4.884688999229917e-09,
+            "mean_multiplicity_reciprocal": 0.9199052083333331
+          },
+          "nominal_Z_peak_up": {
+            "probability": 4.080802319713575e-08,
+            "mc_se": 5.868637085028504e-11,
+            "sum_local_probabilities": 4.3548880888025864e-08,
+            "max_local_probability": 1.3080842907854885e-08,
+            "mean_multiplicity_reciprocal": 0.9370625000000004
+          },
+          "nominal_Z_peak_down": {
+            "probability": 1.8749344288717482e-08,
+            "mc_se": 3.041349872194342e-11,
+            "sum_local_probabilities": 2.0333998184753018e-08,
+            "max_local_probability": 4.884688999229917e-09,
+            "mean_multiplicity_reciprocal": 0.9220687499999999
+          },
+          "nominal_endpoints_up": {
+            "probability": 4.831786412505102e-08,
+            "mc_se": 5.189260122432472e-11,
+            "sum_local_probabilities": 5.002356342198353e-08,
+            "max_local_probability": 2.9299435070543504e-08,
+            "mean_multiplicity_reciprocal": 0.9659020833333333
+          },
+          "nominal_endpoints_down": {
+            "probability": 1.9828388426576035e-08,
+            "mc_se": 3.3269531436377736e-11,
+            "sum_local_probabilities": 2.1640338475536558e-08,
+            "max_local_probability": 4.884688999229917e-09,
+            "mean_multiplicity_reciprocal": 0.9162697916666668
+          },
+          "gem_fake_stress_Z_peak_up": {
+            "probability": 1.102372842389054e-07,
+            "mc_se": 1.608289203941705e-10,
+            "sum_local_probabilities": 1.1798759434226275e-07,
+            "max_local_probability": 3.25600604968833e-08,
+            "mean_multiplicity_reciprocal": 0.9343125000000002
+          },
+          "gem_fake_stress_Z_peak_down": {
+            "probability": 8.556546871353503e-11,
+            "mc_se": 8.523137810219746e-14,
+            "sum_local_probabilities": 8.823266876301707e-11,
+            "max_local_probability": 3.674914614160594e-11,
+            "mean_multiplicity_reciprocal": 0.9697708333333334
+          },
+          "born_mixture_Z_peak_up": {
+            "probability": 1.2894666143342484e-07,
+            "mc_se": 2.3253210570977842e-10,
+            "sum_local_probabilities": 1.4265194726711268e-07,
+            "max_local_probability": 1.5102466594582508e-08,
+            "mean_multiplicity_reciprocal": 0.9039250000000001
+          },
+          "born_mixture_Z_peak_down": {
+            "probability": 1.2704467020650772e-07,
+            "mc_se": 2.3056035883200405e-10,
+            "sum_local_probabilities": 1.40606131599256e-07,
+            "max_local_probability": 1.5102466594582508e-08,
+            "mean_multiplicity_reciprocal": 0.9035499999999997
+          },
+          "fixed_cone_prompt_Z_peak_up": {
+            "probability": 1.2237079602062659e-08,
+            "mc_se": 1.9545136194621255e-11,
+            "sum_local_probabilities": 1.3241204258318476e-08,
+            "max_local_probability": 3.1995942662870256e-09,
+            "mean_multiplicity_reciprocal": 0.9241666666666667
+          },
+          "fixed_cone_prompt_Z_peak_down": {
+            "probability": 1.1986341929032927e-08,
+            "mc_se": 1.9490500663290264e-11,
+            "sum_local_probabilities": 1.3007321849134858e-08,
+            "max_local_probability": 3.1995942662870256e-09,
+            "mean_multiplicity_reciprocal": 0.921507291666667
+          },
+          "jet_veto_Z_peak_up": {
+            "probability": 5.145059980635454e-09,
+            "mc_se": 6.451253954018715e-12,
+            "sum_local_probabilities": 5.403380991691366e-09,
+            "max_local_probability": 1.6900935084460602e-09,
+            "mean_multiplicity_reciprocal": 0.9521927083333332
+          },
+          "jet_veto_Z_peak_down": {
+            "probability": 2.752932704234285e-09,
+            "mc_se": 3.886992910109159e-12,
+            "sum_local_probabilities": 2.9291192256575884e-09,
+            "max_local_probability": 7.374481673714145e-10,
+            "mean_multiplicity_reciprocal": 0.9398500000000002
+          },
+          "positive_correlation_Z_peak_up": {
+            "probability": 8.79557722611129e-09,
+            "mc_se": 1.2163191611585151e-11,
+            "sum_local_probabilities": 9.337647093309339e-09,
+            "max_local_probability": 2.1683515327984925e-09,
+            "mean_multiplicity_reciprocal": 0.941947916666667
+          },
+          "positive_correlation_Z_peak_down": {
+            "probability": 5.183780435141215e-09,
+            "mc_se": 7.669435869369995e-12,
+            "sum_local_probabilities": 5.548619507173856e-09,
+            "max_local_probability": 2.1683515327984925e-09,
+            "mean_multiplicity_reciprocal": 0.9342468749999999
+          },
+          "all_gluon_Z_peak_up": {
+            "probability": 2.862739137254446e-07,
+            "mc_se": 4.737049275693793e-10,
+            "sum_local_probabilities": 3.1168818947474127e-07,
+            "max_local_probability": 6.933344217637734e-08,
+            "mean_multiplicity_reciprocal": 0.9184625000000001
+          },
+          "all_gluon_Z_peak_down": {
+            "probability": 1.8314642748223614e-07,
+            "mc_se": 3.2879698377927084e-10,
+            "sum_local_probabilities": 2.0230956920806643e-07,
+            "max_local_probability": 1.4560223295182427e-08,
+            "mean_multiplicity_reciprocal": 0.9052781250000002
+          },
+          "all_quark_Z_peak_up": {
+            "probability": 4.080992846067459e-08,
+            "mc_se": 5.8700765842759e-11,
+            "sum_local_probabilities": 4.3548880888025864e-08,
+            "max_local_probability": 1.3080842907854885e-08,
+            "mean_multiplicity_reciprocal": 0.93710625
+          },
+          "all_quark_Z_peak_down": {
+            "probability": 1.8685969994375e-08,
+            "mc_se": 3.084436071265671e-11,
+            "sum_local_probabilities": 2.0333998184753018e-08,
+            "max_local_probability": 4.884688999229917e-09,
+            "mean_multiplicity_reciprocal": 0.9189520833333331
+          },
+          "mass_dependent_isolation_Z_peak_up": {
+            "probability": 2.9618264951458533e-08,
+            "mc_se": 3.845161216930143e-11,
+            "sum_local_probabilities": 3.126790764566437e-08,
+            "max_local_probability": 1.4482452501631844e-08,
+            "mean_multiplicity_reciprocal": 0.9472416666666669
+          },
+          "mass_dependent_isolation_Z_peak_down": {
+            "probability": 5.2692940632831245e-09,
+            "mc_se": 7.401014164555744e-12,
+            "sum_local_probabilities": 5.603508312177566e-09,
+            "max_local_probability": 1.0932756566531977e-09,
+            "mean_multiplicity_reciprocal": 0.9403562499999999
+          }
+        },
+        "history": [
+          {
+            "luminosity_fb_inv": 3.4030512921329,
+            "power": 0.2588666666666667,
+            "limiting_model": "all_gluon_Z_peak_up"
+          },
+          {
+            "luminosity_fb_inv": 4.2482332193835175,
+            "power": 0.44926666666666665,
+            "limiting_model": "all_gluon_Z_peak_up"
+          },
+          {
+            "luminosity_fb_inv": 4.4297852961143285,
+            "power": 0.49706666666666666,
+            "limiting_model": "all_gluon_Z_peak_up"
+          }
+        ],
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-06-06",
+            "seminar": "2005-07-04"
+          },
+          "ssc_plan": {
+            "data": "2005-10-15",
+            "seminar": "2005-12-13"
+          }
+        }
+      },
+      {
+        "target": 0.9,
+        "global_fb_inv": 6.790149699898849,
+        "design_months": 8.148179639878618,
+        "checked_power": 0.89775,
+        "power_mc_se": 0.0016936917656040602,
+        "score_threshold": 10.163785561961845,
+        "limiting_model": "all_gluon_Z_peak_up",
+        "null_checks": {
+          "nominal": {
+            "probability": 9.885144768320167e-09,
+            "mc_se": 1.4970941795640023e-11,
+            "sum_local_probabilities": 1.0612047944054696e-08,
+            "max_local_probability": 3.6702028789894057e-09,
+            "mean_multiplicity_reciprocal": 0.9315020833333334
+          },
+          "nominal_Z_peak_up": {
+            "probability": 2.914481898155317e-08,
+            "mc_se": 3.8121080916026075e-11,
+            "sum_local_probabilities": 3.0774251484640984e-08,
+            "max_local_probability": 1.2342632507159793e-08,
+            "mean_multiplicity_reciprocal": 0.9470520833333333
+          },
+          "nominal_Z_peak_down": {
+            "probability": 9.951781665694215e-09,
+            "mc_se": 1.471174290757963e-11,
+            "sum_local_probabilities": 1.06424192454575e-08,
+            "max_local_probability": 3.6702028789894057e-09,
+            "mean_multiplicity_reciprocal": 0.9351052083333335
+          },
+          "nominal_endpoints_up": {
+            "probability": 4.374454463780284e-08,
+            "mc_se": 3.186634005182037e-11,
+            "sum_local_probabilities": 4.445466154911078e-08,
+            "max_local_probability": 3.362531201561743e-08,
+            "mean_multiplicity_reciprocal": 0.9840260416666665
+          },
+          "nominal_endpoints_down": {
+            "probability": 1.0706674632522573e-08,
+            "mc_se": 1.5550934763324657e-11,
+            "sum_local_probabilities": 1.1430181295660161e-08,
+            "max_local_probability": 3.6702028789894057e-09,
+            "mean_multiplicity_reciprocal": 0.9367020833333334
+          },
+          "gem_fake_stress_Z_peak_up": {
+            "probability": 2.068966971872947e-07,
+            "mc_se": 3.0649975887866294e-10,
+            "sum_local_probabilities": 2.2189916075925232e-07,
+            "max_local_probability": 6.288648793161633e-08,
+            "mean_multiplicity_reciprocal": 0.9323906249999998
+          },
+          "gem_fake_stress_Z_peak_down": {
+            "probability": 1.9946216489496186e-11,
+            "mc_se": 1.535853684917604e-14,
+            "sum_local_probabilities": 2.0321421909650946e-11,
+            "max_local_probability": 1.0540769241367669e-11,
+            "mean_multiplicity_reciprocal": 0.9815364583333329
+          },
+          "born_mixture_Z_peak_up": {
+            "probability": 9.674401719796688e-08,
+            "mc_se": 1.6968530289221216e-10,
+            "sum_local_probabilities": 1.0641296525329434e-07,
+            "max_local_probability": 1.4819065077066645e-08,
+            "mean_multiplicity_reciprocal": 0.9091374999999999
+          },
+          "born_mixture_Z_peak_down": {
+            "probability": 9.572032498912652e-08,
+            "mc_se": 1.6846827526462056e-10,
+            "sum_local_probabilities": 1.0532883857014809e-07,
+            "max_local_probability": 1.4819065077066645e-08,
+            "mean_multiplicity_reciprocal": 0.9087760416666668
+          },
+          "fixed_cone_prompt_Z_peak_up": {
+            "probability": 5.937205240343614e-09,
+            "mc_se": 8.248020606854415e-12,
+            "sum_local_probabilities": 6.29905999072762e-09,
+            "max_local_probability": 2.21680997593213e-09,
+            "mean_multiplicity_reciprocal": 0.9425541666666669
+          },
+          "fixed_cone_prompt_Z_peak_down": {
+            "probability": 5.8654117586657075e-09,
+            "mc_se": 8.213775825281402e-12,
+            "sum_local_probabilities": 6.229920514254411e-09,
+            "max_local_probability": 2.21680997593213e-09,
+            "mean_multiplicity_reciprocal": 0.9414906250000001
+          },
+          "jet_veto_Z_peak_up": {
+            "probability": 2.445821981160721e-09,
+            "mc_se": 2.602024540266959e-12,
+            "sum_local_probabilities": 2.5346126298501593e-09,
+            "max_local_probability": 1.079941606815838e-09,
+            "mean_multiplicity_reciprocal": 0.9649687500000002
+          },
+          "jet_veto_Z_peak_down": {
+            "probability": 1.0354666444631753e-09,
+            "mc_se": 1.2754485125863193e-12,
+            "sum_local_probabilities": 1.0853711033178085e-09,
+            "max_local_probability": 3.964192988211271e-10,
+            "mean_multiplicity_reciprocal": 0.9540208333333335
+          },
+          "positive_correlation_Z_peak_up": {
+            "probability": 4.495231654576546e-09,
+            "mc_se": 5.409118247522156e-12,
+            "sum_local_probabilities": 4.704293393151571e-09,
+            "max_local_probability": 1.3729601357100809e-09,
+            "mean_multiplicity_reciprocal": 0.9555593750000002
+          },
+          "positive_correlation_Z_peak_down": {
+            "probability": 2.4467173523839668e-09,
+            "mc_se": 3.1424735955525403e-12,
+            "sum_local_probabilities": 2.5754213517048418e-09,
+            "max_local_probability": 1.3729601357100809e-09,
+            "mean_multiplicity_reciprocal": 0.9500260416666666
+          },
+          "all_gluon_Z_peak_up": {
+            "probability": 2.8642104719302243e-07,
+            "mc_se": 4.413335320720072e-10,
+            "sum_local_probabilities": 3.084944691580948e-07,
+            "max_local_probability": 9.821908537130554e-08,
+            "mean_multiplicity_reciprocal": 0.9284479166666668
+          },
+          "all_gluon_Z_peak_down": {
+            "probability": 1.4801373838645573e-07,
+            "mc_se": 2.5909929716540776e-10,
+            "sum_local_probabilities": 1.6269697049787828e-07,
+            "max_local_probability": 1.4196100382777361e-08,
+            "mean_multiplicity_reciprocal": 0.9097510416666669
+          },
+          "all_quark_Z_peak_up": {
+            "probability": 2.9171489999506525e-08,
+            "mc_se": 3.792576628316933e-11,
+            "sum_local_probabilities": 3.0774251484640984e-08,
+            "max_local_probability": 1.2342632507159793e-08,
+            "mean_multiplicity_reciprocal": 0.94791875
+          },
+          "all_quark_Z_peak_down": {
+            "probability": 9.967700951148878e-09,
+            "mc_se": 1.4550230574008206e-11,
+            "sum_local_probabilities": 1.06424192454575e-08,
+            "max_local_probability": 3.6702028789894057e-09,
+            "mean_multiplicity_reciprocal": 0.9366010416666669
+          },
+          "mass_dependent_isolation_Z_peak_up": {
+            "probability": 2.374342342360409e-08,
+            "mc_se": 2.8546097270648527e-11,
+            "sum_local_probabilities": 2.4877011843493275e-08,
+            "max_local_probability": 1.4013579241282601e-08,
+            "mean_multiplicity_reciprocal": 0.9544322916666665
+          },
+          "mass_dependent_isolation_Z_peak_down": {
+            "probability": 1.97401835396186e-09,
+            "mc_se": 2.3739594501119386e-12,
+            "sum_local_probabilities": 2.0650077583125057e-09,
+            "max_local_probability": 5.623339012593315e-10,
+            "mean_multiplicity_reciprocal": 0.9559374999999997
+          }
+        },
+        "history": [
+          {
+            "luminosity_fb_inv": 5.124322793603307,
+            "power": 0.6565333333333333,
+            "limiting_model": "all_gluon_Z_peak_up"
+          },
+          {
+            "luminosity_fb_inv": 6.254938144048306,
+            "power": 0.842,
+            "limiting_model": "all_gluon_Z_peak_up"
+          },
+          {
+            "luminosity_fb_inv": 6.756063284633637,
+            "power": 0.8923333333333333,
+            "limiting_model": "all_gluon_Z_peak_up"
+          },
+          {
+            "luminosity_fb_inv": 6.849310084299375,
+            "power": 0.9044,
+            "limiting_model": "all_gluon_Z_peak_up"
+          },
+          {
+            "luminosity_fb_inv": 6.790149699898849,
+            "power": 0.8988666666666667,
+            "limiting_model": "all_gluon_Z_peak_up"
+          }
+        ],
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-08-03",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": null
+        }
+      }
+    ]
+  }
+}

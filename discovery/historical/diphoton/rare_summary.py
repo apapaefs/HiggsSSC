@@ -18,7 +18,7 @@ from noise import pass_probability
 EDGES = np.arange(70.,171.)
 
 
-def project(root, mode):
+def project(root, mode, angle_edges=None):
     folder=root/mode
     receipt_paths=sorted(folder.glob("*/receipt.json"))
     if not receipt_paths:
@@ -40,7 +40,8 @@ def project(root, mode):
         x=np.atleast_1d(np.genfromtxt(packet,delimiter=",",names=True))
         # Each saved event contributes a vector, including zeros from failed
         # shower attempts. Two electron assignments share the same real photon.
-        z=np.zeros((r["attempted_events"],len(EDGES)-1))
+        edges=EDGES if angle_edges is None else angle_edges
+        z=np.zeros((r["attempted_events"],len(edges)-1))
         previous={}
         for row in x:
             source=int(row["source"])
@@ -56,7 +57,9 @@ def project(root, mode):
             if not row["other_pt"]<=ptlast:
                 raise ValueError("Photon candidates out of pT order")
             previous[source]=(row["other_pt"],unused*(1.-p[1]))
-            idx=np.searchsorted(EDGES,m,side="right")-1
+            if angle_edges is not None and not 80<=m<160:
+                continue
+            idx=np.searchsorted(edges,m if angle_edges is None else row["abscos"],side="right")-1
             if row["abscos"]<.7 and 0<=idx<z.shape[1]:
                 z[source,idx]+=.988*p[0]*p[1]*unused
         pooled.append(z)
@@ -69,6 +72,8 @@ def project(root, mode):
     rates=events.mean(axis=0)*(sigma*1000)
     stat=np.cov(events,rowvar=False,ddof=1)*(sigma*1000)**2/covered
     norm=np.outer(rates,rates)*(err/sigma)**2
+    if angle_edges is not None:
+        return rates,stat,norm,dict(generated=covered,sigma_pb=sigma,sigma_error_pb=err)
     idx=(EDGES[:-1]>=120)&(EDGES[1:]<=130)
     selected_sources=int(np.count_nonzero(events[:,idx].sum(axis=1)>0))
     # A positive response is bounded by the common trigger, one real photon

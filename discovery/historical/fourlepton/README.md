@@ -24,6 +24,8 @@ Using GEM Table 22 at 140 GeV, each flavour has its own two-width window. Multip
 
 At 125 GeV changing the four lepton thresholds from 10 to 8 GeV increases the selected ggF signal by 43.1 ± 2.4%. Raising them to 12 GeV reduces the signal by 36.5 ± 1.5%. Moving the isolation cone from 0.30 to 0.35 changes the signal by −10.9 ± 0.9% at 125 GeV and −10.3 ± 0.6% at 140 GeV. These are paired variations on identical showers. GEM reports a 7% ggF-like signal loss and a greater than 50% reduction of the jet background in its intermediate-mass study. Our full three-million-event historical-cut replay yields zero Zbb and dileptonic top candidates in the entire 100–170 GeV mass interval. The joint one-sided 95% upper limit is 0.5456 fb. Numerical coincidence with the classifier bound follows from observing zero in both selections using the same simulated exposures. [Threshold variations](thresholds.json) · [Cone test](isolation.json) · [Full unbiased upper bound](hf.json)
 
+The full nominal reconstruction uses 999,702, 999,693 and 999,726 saved quark-continuum showers for $4e$, $4\mu$ and the mixed flavour, respectively, together with all signal and gluon-continuum showers. The original signed pre-shower sums normalise the accepted spectra. In 120–130 GeV the signal is $1.761\pm0.030$ fb and the irreducible continuum is $0.2907\pm0.0091$ fb. These errors count independent generated sources, grouping every detector outcome originating in one collision. All 27 distributions and their covariances reproduce from the compact candidate archive. The pre-mass observables add the five simulated rare prompt samples. [Full mass spectra](archive-spectra.json) · [Full weighted candidates](candidates.npz) · [Full selected observables](observables.json)
+
 The separately audited early release uses all 24 signal and gluon-continuum samples, and the first 200,000 saved showers in each of the three million-event quark-continuum samples. Source indices and signed generator weights were checked against the original metadata, with the signed-weight mean within 0.79 standard errors of the full sample for every flavour. In 120–130 GeV the signal is 1.761 ± 0.030 fb and the irreducible background is 0.310 ± 0.020 fb. Candidate records permit a student to rebuild all 27 mass spectra and their upper-triangular covariances. [Audited prefix spectra](archive-prefix200k.json) · [Source-level prefix candidates](prefix200k-candidates.npz)
 
 ## Reproduce
@@ -31,7 +33,7 @@ The separately audited early release uses all 24 signal and gluon-continuum samp
 From a student checkout with the discovery Python dependencies, rebuild the paper-ready comparison and run the phase-space, source-covariance and confidence-bound tests:
 
 ```sh
-python3 discovery/historical/fourlepton/packets.py replay discovery/historical/fourlepton/prefix200k-candidates.npz /tmp/ssc-fourlepton-prefix.json
+python3 discovery/historical/fourlepton/packets.py replay discovery/historical/fourlepton/candidates.npz /tmp/ssc-fourlepton-full.json
 python3 discovery/historical/fourlepton/report.py --output /tmp/ssc-fourlepton-comparison
 python3 -m unittest discover -s discovery/historical/fourlepton -p 'test*.py'
 ```

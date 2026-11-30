@@ -1,0 +1,72 @@
+{
+  "scenario": "gem",
+  "control_upper_fb": 0.5455754549147009,
+  "control_bounds": {
+    "zbb_tt95_fb": 0.5455754549147009
+  },
+  "simultaneous_coverage_at_least": 0.95,
+  "processes": [
+    "bkg_zbb_ee",
+    "bkg_zbb_mumu",
+    "bkg_ttbar"
+  ],
+  "conditional_on_upper_limit": true,
+  "sufficient_exposures": [
+    {
+      "channel": "fourlepton",
+      "requested_power": 0.5,
+      "mass_hypotheses": 1,
+      "sufficient_fb_inv": 20.532520511203476,
+      "design_months": 24.63902461344417
+    },
+    {
+      "channel": "fourlepton",
+      "requested_power": 0.5,
+      "mass_hypotheses": 101,
+      "sufficient_fb_inv": 27.812046224084376,
+      "design_months": 33.37445546890125
+    },
+    {
+      "channel": "fourlepton",
+      "requested_power": 0.9,
+      "mass_hypotheses": 1,
+      "sufficient_fb_inv": 34.39836732684766,
+      "design_months": 41.27804079221719
+    },
+    {
+      "channel": "fourlepton",
+      "requested_power": 0.9,
+      "mass_hypotheses": 101,
+      "sufficient_fb_inv": 44.10257618026271,
+      "design_months": 52.92309141631525
+    },
+    {
+      "channel": "combined",
+      "requested_power": 0.5,
+      "mass_hypotheses": 1,
+      "sufficient_fb_inv": 1.8188604282107141,
+      "design_months": 2.182632513852857
+    },
+    {
+      "channel": "combined",
+      "requested_power": 0.5,
+      "mass_hypotheses": 161,
+      "sufficient_fb_inv": 2.5333256180615518,
+      "design_months": 3.039990741673862
+    },
+    {
+      "channel": "combined",
+      "requested_power": 0.9,
+      "mass_hypotheses": 1,
+      "sufficient_fb_inv": 2.9100566355379613,
+      "design_months": 3.4920679626455535
+    },
+    {
+      "channel": "combined",
+      "requested_power": 0.9,
+      "mass_hypotheses": 161,
+      "sufficient_fb_inv": 3.7975946650757937,
+      "design_months": 4.557113598090952
+    }
+  ]
+}

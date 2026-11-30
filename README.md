@@ -7,7 +7,7 @@ higher order (HO) or the four-lepton channel.
 
 ## How much SSC luminosity would a Higgs discovery have needed?
 
-The historical search uses GEM-era selections, modern Higgs rates and an unknown mass. It scans 80–160 GeV in diphotons and 110–160 GeV in four leptons. An audited four-lepton subsample with five rare prompt processes gives a median combined global 5σ exposure of **2.12 fb⁻¹**, or **2.55 months** at design luminosity, conditional on the sideband shape and central four-lepton background. This benchmark excludes three electroweak four-lepton-plus-jets processes. The separate modern classifier analysis gives **2.38 fb⁻¹**. [Benchmark scope and background variations](discovery/historical/README.md)
+The historical search uses GEM-era selections, modern Higgs rates and an unknown mass. It scans 80–160 GeV in diphotons and 110–160 GeV in four leptons. The complete quark continuum with five rare four-lepton processes gives a median combined global 5σ exposure of **2.11 fb⁻¹**, or **2.53 months** at design luminosity, conditional on the sideband shape and central four-lepton background. This benchmark excludes three electroweak four-lepton-plus-jets processes. The separate modern classifier analysis gives **2.38 fb⁻¹**. [Benchmark scope and background variations](discovery/historical/README.md)
 
 ~~~bash
 python3 -m pip install -r discovery/requirements.txt

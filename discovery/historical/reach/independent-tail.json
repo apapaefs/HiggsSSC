@@ -1,0 +1,116 @@
+{
+  "toys_per_check": 15000,
+  "seed": 359012,
+  "results": [
+    {
+      "file": "gem-diphoton.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.9296494892356756e-07,
+      "difference_in_standard_errors": -1.8010728343757831,
+      "probability": 2.860046210349496e-07,
+      "mc_se": 4.937378141156095e-10,
+      "sum_local_probabilities": 3.1233024316403955e-07,
+      "max_local_probability": 2.095403833049837e-09,
+      "mean_multiplicity_reciprocal": 0.9157122222222219
+    },
+    {
+      "file": "gem-diphoton.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.824933340681798e-07,
+      "difference_in_standard_errors": 0.7157082338543234,
+      "probability": 2.852109545846343e-07,
+      "mc_se": 4.919427157105745e-10,
+      "sum_local_probabilities": 3.1124297084018405e-07,
+      "max_local_probability": 2.0631151603763496e-09,
+      "mean_multiplicity_reciprocal": 0.9163611111111113
+    },
+    {
+      "file": "gem-diphoton-sideband-scan.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.8143111728478405e-07,
+      "difference_in_standard_errors": 1.3118286141849154,
+      "probability": 2.8642445113758366e-07,
+      "mc_se": 5.386365719128906e-10,
+      "sum_local_probabilities": 3.174315141405111e-07,
+      "max_local_probability": 1.9868585645840986e-09,
+      "mean_multiplicity_reciprocal": 0.902318888888889
+    },
+    {
+      "file": "gem-diphoton-sideband-scan.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.85672941332422e-07,
+      "difference_in_standard_errors": -0.00917416136016118,
+      "probability": 2.8563791762559653e-07,
+      "mc_se": 5.425186388667266e-10,
+      "sum_local_probabilities": 3.171714562152454e-07,
+      "max_local_probability": 1.9823349314309116e-09,
+      "mean_multiplicity_reciprocal": 0.9005788888888888
+    },
+    {
+      "file": "gem-fourlepton.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.777171457913624e-07,
+      "difference_in_standard_errors": 0.673080372949793,
+      "probability": 2.8091083555367955e-07,
+      "mc_se": 1.1572535099241827e-09,
+      "sum_local_probabilities": 4.5534035352712333e-07,
+      "max_local_probability": 1.3546175003711717e-08,
+      "mean_multiplicity_reciprocal": 0.6169249735449738
+    },
+    {
+      "file": "gem-fourlepton.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.868904816632159e-07,
+      "difference_in_standard_errors": -1.2014170933689572,
+      "probability": 2.8123473607279185e-07,
+      "mc_se": 1.0642363291960946e-09,
+      "sum_local_probabilities": 4.1968451685039305e-07,
+      "max_local_probability": 1.0067382084072066e-08,
+      "mean_multiplicity_reciprocal": 0.6701098677248676
+    },
+    {
+      "file": "gem-combined.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.8409779124149083e-07,
+      "difference_in_standard_errors": -0.03697433991882114,
+      "probability": 2.839455627852905e-07,
+      "mc_se": 6.580841375026032e-10,
+      "sum_local_probabilities": 3.2946545079730566e-07,
+      "max_local_probability": 2.4438542020033385e-09,
+      "mean_multiplicity_reciprocal": 0.8618371428571429
+    },
+    {
+      "file": "gem-combined.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.863912477238491e-07,
+      "difference_in_standard_errors": 0.020123276535722656,
+      "probability": 2.864729061055592e-07,
+      "mc_se": 6.160425642307698e-10,
+      "sum_local_probabilities": 3.259384080711537e-07,
+      "max_local_probability": 2.350946147821926e-09,
+      "mean_multiplicity_reciprocal": 0.8789173015873017
+    },
+    {
+      "file": "gem-combined-sideband-scan.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.870780675136569e-07,
+      "difference_in_standard_errors": -0.978178879648593,
+      "probability": 2.830169477646528e-07,
+      "mc_se": 6.909664663848061e-10,
+      "sum_local_probabilities": 3.331717712429716e-07,
+      "max_local_probability": 2.3698478380230155e-09,
+      "mean_multiplicity_reciprocal": 0.8494625661375661
+    },
+    {
+      "file": "gem-combined-sideband-scan.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.831569960028763e-07,
+      "difference_in_standard_errors": 0.4138625707148659,
+      "probability": 2.848362252822838e-07,
+      "mc_se": 6.696923093560216e-10,
+      "sum_local_probabilities": 3.324084057892857e-07,
+      "max_local_probability": 2.3027386624600236e-09,
+      "mean_multiplicity_reciprocal": 0.8568863492063495
+    }
+  ]
+}

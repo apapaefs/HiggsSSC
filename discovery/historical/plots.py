@@ -234,10 +234,11 @@ def mass_response(source,output):
     plt.close(fig)
 
 
-def fourlepton_mass(archives, controls, output, lumi, prefix=False):
+def fourlepton_mass(archives, controls, output, lumi, study="fourlepton"):
+    freeze_five=study in ("prefix","full-five")
     arc = json.loads(archives.read_text())
-    pack = control_spectra(controls,prefix)
-    if pack["pending_samples"] and not prefix:
+    pack = control_spectra(controls,freeze_five)
+    if pack["pending_samples"] and not freeze_five:
         raise ValueError("Incomplete rare and control production: "+", ".join(pack["pending_samples"]))
     edges = np.array(arc["mass_edges_gev"])
     np.testing.assert_array_equal(edges,pack["mass_edges_gev"])
@@ -282,7 +283,7 @@ def fourlepton_mass(archives, controls, output, lumi, prefix=False):
     for k,flavour in enumerate(names):
         for i,(lo,hi) in enumerate(zip(edges[:-1],edges[1:])):
             rows.append(dict(flavour=flavour,low_gev=lo,high_gev=hi,background_mc_se_fb=np.sqrt(max(0.,total_cov[k*bins+i,k*bins+i])),**{p:x[k,i] for p,x in rates.items()}))
-    stem="prefix-mass" if prefix else "fourlepton-mass"
+    stem=study+"-mass"
     rows_to_csv(output/(stem+".csv"),rows)
     # Two GeV display bins reduce fluctuations from sparse half-GeV templates.
     group_yields = {}
@@ -316,8 +317,10 @@ def fourlepton_mass(archives, controls, output, lumi, prefix=False):
         ax.set_xlabel(r"$m_{4\ell}$ [GeV]")
     axes[0,1].legend(frameon=False,fontsize=7,loc="upper right")
     detail="Prompt backgrounds, instrumental transfer factors treated separately"
-    if prefix:
-        detail=r"First 200,000 $q\bar q$ showers per flavour"
+    if study=="weighted-ew":
+        detail=r"Full quark continuum and eight rare prompt processes, matrix-element-weighted EW $4\ell jj$"
+    if freeze_five:
+        detail=r"First 200,000 $q\bar q$ showers per flavour" if study=="prefix" else r"Full $q\bar q$ samples, five rare prompt processes"
         if pack["pending_samples"]:
             detail+=", "+str(len(pack["pending_samples"]))+r" EW $4\ell jj$ samples excluded"
     fig.suptitle(rf"SSC expectation, $\sqrt{{s}}=40$ TeV, {lumi:g} fb$^{{-1}}$" + "\n" + detail,fontsize=12)
@@ -356,7 +359,8 @@ def fake_controls(source, output, lumi):
     plt.close(fig)
 
 
-def fourlepton_observables(source, output, lumi, prefix=False):
+def fourlepton_observables(source, output, lumi, study="fourlepton"):
+    freeze_five=study in ("prefix","full-five")
     data = json.loads(source.read_text())
     if data["mass_range_gev"]!=[110,160] or data["flavours"]!=["4e","4mu","2e2mu"]:
         raise ValueError("Unexpected flavour order or mass range in the four-lepton observable projection")
@@ -365,15 +369,14 @@ def fourlepton_observables(source, output, lumi, prefix=False):
     if not archived.is_file():
         archived=HERE/"fourlepton/archive-prefix200k.json"
     expected={s["sample"] for s in json.loads(archived.read_text())["samples"]}
-    controls=control_spectra(HERE/"fourlepton_controls/spectra.json",prefix)
+    controls=control_spectra(HERE/"fourlepton_controls"/("spectra-importance.json" if study=="weighted-ew" else "spectra.json"),freeze_five)
     expected.update(s["generation"]["name"] for s in controls["prompt_samples"])
+    if freeze_five:
+        samples=[s for s in samples if s["name"] not in controls["pending_samples"]]
     missing=expected.difference(s["name"] for s in samples)
-    if not prefix and (missing or controls["pending_samples"]):
+    if missing or (not freeze_five and controls["pending_samples"]):
         raise ValueError("Four-lepton observable projections unavailable for "+
                          ", ".join(sorted(missing.union(controls["pending_samples"]))))
-    if prefix and not all(s["sample"] in {r["name"] for r in samples}
-                          for s in json.loads(archived.read_text())["samples"]):
-        raise ValueError("The fixed-prefix observable packet needs every nominal signal and continuum sample")
     zeros=empty_heavy_flavour()
     for sample in controls["control_samples"]:
         if sample["windows"]["110-160"]["candidate_sources"]:
@@ -427,13 +430,15 @@ def fourlepton_observables(source, output, lumi, prefix=False):
         ax.set(xlabel=label,ylabel="Expected events / GeV",xlim=(0,100 if key=="z2_gev" else 80))
     axes[1].legend(frameon=False,fontsize=7)
     title=rf"SSC expectation, {lumi:g} fb$^{{-1}}$, $110\leq m_{{4\ell}}<160$ GeV"
-    if prefix:
-        title+="\n"+r"First 200,000 $q\bar q$ showers per flavour"
+    if study=="weighted-ew":
+        title+="\n"+r"Full quark continuum and eight rare prompt processes, matrix-element-weighted EW $4\ell jj$"
+    if freeze_five:
+        title+="\n"+(r"First 200,000 $q\bar q$ showers per flavour" if study=="prefix" else r"Full $q\bar q$ samples, five rare prompt processes")
         nmissing=len(missing.union(controls["pending_samples"]))
         if nmissing:
             title+=f", {nmissing} prompt samples excluded"
     fig.suptitle(title,fontsize=12)
-    stem="prefix-observables" if prefix else "fourlepton-observables"
+    stem=study+"-observables"
     rows_to_csv(output/(stem+".csv"),rows)
     fig.savefig(output/(stem+".pdf"),metadata=PDF_META)
     plt.close(fig)
@@ -442,8 +447,9 @@ def fourlepton_observables(source, output, lumi, prefix=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("channel",choices=("diphoton","observables","fourlepton","fourlepton-observables",
-                                     "fourlepton-prefix","fourlepton-prefix-observables","sideband","fake-controls",
-                                     "mass-response"))
+                                     "fourlepton-prefix","fourlepton-prefix-observables","fourlepton-full-five",
+                                     "fourlepton-full-five-observables","sideband","fake-controls",
+                                     "fourlepton-weighted-ew","fourlepton-weighted-ew-observables","mass-response"))
     p.add_argument("--input",type=Path)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--luminosity",type=float,default=10.)
@@ -461,9 +467,19 @@ if __name__=="__main__":
                         args.output,args.luminosity)
     elif args.channel=="fourlepton-prefix":
         fourlepton_mass(args.input/"archive-prefix200k.json",args.input.parent/"fourlepton_controls/spectra.json",
-                        args.output,args.luminosity,prefix=True)
+                        args.output,args.luminosity,study="prefix")
     elif args.channel=="fourlepton-prefix-observables":
-        fourlepton_observables(args.input/"observables-prefix200k.json",args.output,args.luminosity,prefix=True)
+        fourlepton_observables(args.input/"observables-prefix200k.json",args.output,args.luminosity,study="prefix")
+    elif args.channel=="fourlepton-full-five":
+        fourlepton_mass(args.input/"archive-spectra.json",args.input.parent/"fourlepton_controls/spectra.json",
+                        args.output,args.luminosity,study="full-five")
+    elif args.channel=="fourlepton-full-five-observables":
+        fourlepton_observables(args.input/"observables.json",args.output,args.luminosity,study="full-five")
+    elif args.channel=="fourlepton-weighted-ew":
+        fourlepton_mass(args.input/"archive-spectra.json",args.input.parent/"fourlepton_controls/spectra-importance.json",
+                        args.output,args.luminosity,study="weighted-ew")
+    elif args.channel=="fourlepton-weighted-ew-observables":
+        fourlepton_observables(args.input/"observables-importance.json",args.output,args.luminosity,study="weighted-ew")
     elif args.channel=="fake-controls":
         fake_controls(args.input,args.output,args.luminosity)
     elif args.channel=="sideband":

@@ -7,7 +7,7 @@ import numpy as np
 from scipy.special import logsumexp
 from scipy.stats import poisson
 
-from inputs import audited_prefix,write_result
+from inputs import lepton_release,write_result
 from scan import ALPHA, HERE, SCENARIOS, Search
 from sideband_power import OnOff
 
@@ -149,7 +149,7 @@ def main():
     m=SidebandScan(a.channel,a.scenario)
     results=[m.crossing(q,a.toys,a.seed+100*i) for i,q in enumerate((.5,.9))]
     record=dict(treatment="photon_on_off_scan",scenario=a.scenario,channel=a.channel,
-                range_gev=[m.mass[0],m.mass[-1]],fourlepton_release=(('200k quark prefix and five non-EW rare prompt sources' if audited_prefix(a.scenario) else 'full source release') if a.channel!='diphoton' else None),
+                range_gev=[m.mass[0],m.mass[-1]],fourlepton_release=(lepton_release(a.scenario) if a.channel!='diphoton' else None),
                 toys=a.toys,seed=a.seed,scan_input_sha256=m.fingerprint(),
                 reference_signal_fb=m.true[m.anchor].tolist(),reference_background_fb=m.b[m.anchor].tolist(),
                 reference_gamma_on_side_fb=m.onoff.bb.tolist(),crossings=results)

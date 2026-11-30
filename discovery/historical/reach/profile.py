@@ -10,6 +10,7 @@ from scipy.special import expit, logit, xlogy
 from auxiliary_power import effective_exposure
 from scan import HERE,HIST,Search
 from inputs import fourlepton_files
+from ew_covariance import shared_covariance
 from sideband_power import OnOff
 from sideband_shape import transfers
 
@@ -27,7 +28,9 @@ def inputs(scenario):
     blocks=[c for c in model.comp if c["idx"]==1]
     nb=len(blocks[0]["b"])
     masks=np.concatenate([c["mask"][j] for c in blocks])
-    cov=np.zeros((3,3))
+    transform=np.zeros((3,len(masks)))
+    for i,c in enumerate(blocks):transform[i,i*nb:(i+1)*nb]=c['mask'][j]
+    cov=transform@shared_covariance(rare)@transform.T
     for sample in [r for r in arc["samples"] if r["category"]=="irreducible"]+rare["prompt_samples"]:
         for k,l,w in sample["source_covariance_fb2"]:
             if masks[k] and masks[l]:

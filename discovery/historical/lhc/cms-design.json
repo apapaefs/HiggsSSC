@@ -1,0 +1,66 @@
+{
+  "energy_tev": 14,
+  "mass_gev": 120,
+  "source": "https://cds.cern.ch/record/942733/files/lhcc-2006-021.pdf#page=46",
+  "tdr_tables": [
+    2.1,
+    2.4,
+    2.5,
+    2.7
+  ],
+  "inclusive_sigma_times_br_fb": 97.5,
+  "background_fb_per_gev": {
+    "born": 44,
+    "box": 31,
+    "gamma_jet_two_prompt": 40,
+    "gamma_jet_prompt_fake": 34,
+    "jets": 27,
+    "dielectrons": 2
+  },
+  "windows": [
+    {
+      "half_window_gev": 1.0,
+      "signal_efficiency": 0.18,
+      "signal_events_20_fb_inv": 351.0,
+      "background_events_20_fb_inv": 7120.0,
+      "local_5sigma_known_fb_inv": 29.366888990674585,
+      "local_5sigma_profiled_fb_inv": 44.393401741653754
+    },
+    {
+      "half_window_gev": 1.5,
+      "signal_efficiency": 0.22,
+      "signal_events_20_fb_inv": 429.0,
+      "background_events_20_fb_inv": 10680.0,
+      "local_5sigma_known_fb_inv": 29.40122086335764,
+      "local_5sigma_profiled_fb_inv": 56.6898289342381
+    },
+    {
+      "half_window_gev": 2.5,
+      "signal_efficiency": 0.26,
+      "signal_events_20_fb_inv": 507.0,
+      "background_events_20_fb_inv": 17800.0,
+      "local_5sigma_known_fb_inv": 34.9509397260128,
+      "local_5sigma_profiled_fb_inv": 197.51049523263987
+    },
+    {
+      "half_window_gev": 5.0,
+      "signal_efficiency": 0.29,
+      "signal_events_20_fb_inv": 565.5,
+      "background_events_20_fb_inv": 35600.0,
+      "local_5sigma_known_fb_inv": 55.95543425157876,
+      "local_5sigma_profiled_fb_inv": null
+    }
+  ],
+  "best_tabulated_known_fb_inv": 29.366888990674585,
+  "best_tabulated_profiled_fb_inv": 44.393401741653754,
+  "published_counting_fb_inv": {
+    "known": 27.4,
+    "with_systematics": 48.7
+  },
+  "published_twelve_categories_fb_inv": {
+    "known": 19.3,
+    "with_systematics": 22.8
+  },
+  "published_optimized_eventwise_fb_inv": 7.7,
+  "assumptions": "Published 40 and 35 GeV photon pT thresholds, track and ECAL/HCAL isolation. CMS tabulated its selection and window efficiency relative to all generated signal. Continuum is uniform within each window. We minimize over the four published widths. Median sensitivity uses the fixed-mass Asimov profile likelihood. The Gaussian constraint includes a fixed 0.5 percent fit-shape error and a 0.4 percent statistical error at 20 fb^-1, scaled with luminosity. CMS optimized the counting window and evaluated its confidence levels with pseudoexperiments."
+}

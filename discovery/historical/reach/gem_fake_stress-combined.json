@@ -1,0 +1,167 @@
+{
+  "conditional": true,
+  "scenario": "gem_fake_stress",
+  "channel": "combined",
+  "range_gev": [
+    80.0,
+    160.0
+  ],
+  "fourlepton_release": "full source release",
+  "toys": 20000,
+  "seed": 890450,
+  "scan_input_sha256": "b1c3af7d7ec0ecfe7683c7649a6f5c92f86f2363c80905ad35a3f1ed4b8744a3",
+  "reference_signal_fb": [
+    93.63209718324117,
+    1.6482099580198917
+  ],
+  "reference_background_fb": [
+    964.3611898984818,
+    0.1376012770766498
+  ],
+  "components": [
+    {
+      "name": "diphoton",
+      "window_gev": [
+        123.5,
+        126.5
+      ],
+      "signed_negative_rate_fb": [
+        0.0019472086014502565,
+        -0.0
+      ]
+    },
+    {
+      "name": "4e",
+      "window_gev": [
+        123.0,
+        127.0
+      ],
+      "signed_negative_rate_fb": [
+        0.001348777164913845,
+        0.00018078108968486552
+      ]
+    },
+    {
+      "name": "4mu",
+      "window_gev": [
+        122.5,
+        127.5
+      ],
+      "signed_negative_rate_fb": [
+        0.001131838323359609,
+        0.00011836970724782219
+      ]
+    },
+    {
+      "name": "2e2mu",
+      "window_gev": [
+        122.5,
+        127.5
+      ],
+      "signed_negative_rate_fb": [
+        0.0012574446224597304,
+        5.981924327651807e-20
+      ]
+    }
+  ],
+  "crossings": [
+    {
+      "power_requested": 0.5,
+      "global_luminosity_fb_inv": 2.113682430876813,
+      "global_design_months": 2.536418917052176,
+      "checked_power": 0.501625,
+      "checked_power_mc_se": 0.002499986796840135,
+      "checked_global_p": 2.908222263509495e-07,
+      "checked_global_p_mc_se": 4.1464439581965794e-09,
+      "local_fb_inv": 1.7147147356478094,
+      "local_design_months": 2.0576576827773714,
+      "sufficient_bonferroni_fb_inv": 2.386753783181274,
+      "score_threshold": 17.12366186627378,
+      "anchor_null_exact": 2.0084636813617715e-09,
+      "anchor_null_sampled": 2.1974620014344786e-09,
+      "anchor_null_se": 3.5704977096535103e-10,
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-12",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-04",
+          "seminar": "2005-12-13"
+        }
+      },
+      "history": [
+        [
+          2.0507342594145417,
+          0.4515451545154515,
+          0.006095205849337236,
+          17.15056792484313
+        ],
+        [
+          2.134378205608769,
+          0.5116,
+          0.0035345822949819686,
+          17.139417087731402
+        ],
+        [
+          2.113682430876813,
+          0.49605,
+          0.0035354235778757826,
+          17.12366186627378
+        ],
+        [
+          2.113682430876813,
+          0.49775,
+          0.0020412207846449795,
+          17.12366186627378
+        ]
+      ]
+    },
+    {
+      "power_requested": 0.9,
+      "global_luminosity_fb_inv": 3.3677700200328293,
+      "global_design_months": 4.041324024039395,
+      "checked_power": 0.901175,
+      "checked_power_mc_se": 0.0014921345396360882,
+      "checked_global_p": 2.862633688760925e-07,
+      "checked_global_p_mc_se": 3.999873610270914e-09,
+      "local_fb_inv": 2.9071718304814906,
+      "local_design_months": 3.4886061965777886,
+      "sufficient_bonferroni_fb_inv": 3.765315995814732,
+      "score_threshold": 17.1713979219154,
+      "anchor_null_exact": 1.9728687952167e-09,
+      "anchor_null_sampled": 1.8392906582075933e-09,
+      "anchor_null_se": 3.377910620755673e-10,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-18",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-08-23",
+          "seminar": "2005-12-13"
+        }
+      },
+      "history": [
+        [
+          3.3362439131481114,
+          0.8948394839483949,
+          0.0037572169161761617,
+          17.173470116483657
+        ],
+        [
+          3.3677700200328293,
+          0.89645,
+          0.002154383873639979,
+          17.1713979219154
+        ],
+        [
+          3.3677700200328293,
+          0.8987833333333334,
+          0.0012313397382225286,
+          17.1713979219154
+        ]
+      ]
+    }
+  ]
+}

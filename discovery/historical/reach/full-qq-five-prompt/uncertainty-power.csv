@@ -1,0 +1,89 @@
+model,luminosity_fb_inv,power,mc_se,probability
+nominal_scan,1.5836939439627817,0.2562,0.006173516987908917,calibrated scan
+nominal_scan,1.9264016625082823,0.4084,0.006951394680206268,calibrated scan
+nominal_scan,2.2691093810537826,0.5732,0.00699488041355962,calibrated scan
+nominal_scan,2.611817099599283,0.7064,0.006440481969542341,calibrated scan
+nominal_scan,2.9545248181447836,0.81,0.005547972602672078,calibrated scan
+nominal_scan,3.2972325366902844,0.8886,0.004449495252273004,calibrated scan
+nominal_scan,3.6399402552357842,0.94,0.0033585711247493344,calibrated scan
+photon_transfer_HF,1.0,0.0018114420534040803,,sufficient power at true 125 GeV
+photon_transfer_HF,1.5,0.007928232648718241,,sufficient power at true 125 GeV
+photon_transfer_HF,2.0,0.023165845871001768,,sufficient power at true 125 GeV
+photon_transfer_HF,2.5,0.05233965172372079,,sufficient power at true 125 GeV
+photon_transfer_HF,3.0,0.09876369687383839,,sufficient power at true 125 GeV
+photon_transfer_HF,3.5,0.16304381357801442,,sufficient power at true 125 GeV
+photon_transfer_HF,4.0,0.24286852873139864,,sufficient power at true 125 GeV
+photon_transfer_HF,4.5,0.3336181840508461,,sufficient power at true 125 GeV
+photon_transfer_HF,5.0,0.4294936528338755,,sufficient power at true 125 GeV
+photon_transfer_HF,5.5,0.5246727867570068,,sufficient power at true 125 GeV
+photon_transfer_HF,6.0,0.6142551330549919,,sufficient power at true 125 GeV
+photon_transfer_HF,6.5,0.6947327529730764,,sufficient power at true 125 GeV
+photon_transfer_HF,7.0,0.764122267890296,,sufficient power at true 125 GeV
+photon_transfer_HF,7.5,0.8218102434718886,,sufficient power at true 125 GeV
+photon_transfer_HF,8.0,0.8682261601956942,,sufficient power at true 125 GeV
+photon_transfer_HF,8.5,0.9044859449710759,,sufficient power at true 125 GeV
+photon_transfer_HF,9.0,0.9320643647293687,,sufficient power at true 125 GeV
+photon_transfer_HF,9.5,0.9525315496182412,,sufficient power at true 125 GeV
+photon_transfer_HF,10.0,0.9673834836246608,,sufficient power at true 125 GeV
+photon_transfer_HF,10.5,0.9779397700991856,,sufficient power at true 125 GeV
+photon_transfer_HF,11.0,0.9853004833419656,,sufficient power at true 125 GeV
+photon_transfer_HF,11.5,0.9903416031967047,,sufficient power at true 125 GeV
+photon_transfer_HF,12.0,0.9937388281837294,,sufficient power at true 125 GeV
+photon_transfer_HF,12.5,0.9959919219630491,,sufficient power at true 125 GeV
+photon_transfer_HF,13.0,0.9974648008137917,,sufficient power at true 125 GeV
+photon_transfer_HF,13.5,0.9984146212941951,,sufficient power at true 125 GeV
+photon_transfer_HF,14.0,0.9990192760909677,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,1.0,0.00010601544942102873,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,1.5,0.0006314003373516267,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,2.0,0.002403675266746138,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,2.5,0.006879938340654355,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,3.0,0.016107226311702673,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,3.5,0.03245172262062039,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,4.0,0.058116635236359876,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,4.5,0.09465833264212581,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,5.0,0.1426891959657399,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,5.5,0.20151186246577038,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,6.0,0.26942771512791414,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,6.5,0.3438354842954396,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,7.0,0.42166127643302853,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,7.5,0.4998022226761322,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,8.0,0.5753823015507638,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,8.5,0.6460729569973408,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,9.0,0.7102054364182377,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,9.5,0.766764528952933,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,10.0,0.8153814334544376,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,10.5,0.8561878790997476,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,11.0,0.8896792480538445,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,11.5,0.9166120664288063,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,12.0,0.9378551323222127,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,12.5,0.9543095812162196,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,13.0,0.9668425145882553,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,13.5,0.976234600579725,,sufficient power at true 125 GeV
+photon_transfer_HF_electron,14.0,0.9831693673073403,,sufficient power at true 125 GeV
+photon_only,1.0,8.050411294991959e-05,,sufficient power at true 125 GeV
+photon_only,1.5,0.0004828942253182878,,sufficient power at true 125 GeV
+photon_only,2.0,0.0018527476273835506,,sufficient power at true 125 GeV
+photon_only,2.5,0.005358423914429489,,sufficient power at true 125 GeV
+photon_only,3.0,0.012701411995635277,,sufficient power at true 125 GeV
+photon_only,3.5,0.02593582988223569,,sufficient power at true 125 GeV
+photon_only,4.0,0.04711855078397533,,sufficient power at true 125 GeV
+photon_only,4.5,0.07791216606400418,,sufficient power at true 125 GeV
+photon_only,5.0,0.11922812936425828,,sufficient power at true 125 GeV
+photon_only,5.5,0.17099694949764077,,sufficient power at true 125 GeV
+photon_only,6.0,0.23213693067847418,,sufficient power at true 125 GeV
+photon_only,6.5,0.30071688304775224,,sufficient power at true 125 GeV
+photon_only,7.0,0.37417106977154485,,sufficient power at true 125 GeV
+photon_only,7.5,0.44970562575949163,,sufficient power at true 125 GeV
+photon_only,8.0,0.5245756492555392,,sufficient power at true 125 GeV
+photon_only,8.5,0.5963385070735894,,sufficient power at true 125 GeV
+photon_only,9.0,0.6630559897852477,,sufficient power at true 125 GeV
+photon_only,9.5,0.723374308088705,,sufficient power at true 125 GeV
+photon_only,10.0,0.7765189104815632,,sufficient power at true 125 GeV
+photon_only,10.5,0.8222429486514541,,sufficient power at true 125 GeV
+photon_only,11.0,0.8607198240491023,,sufficient power at true 125 GeV
+photon_only,11.5,0.8924308033680891,,sufficient power at true 125 GeV
+photon_only,12.0,0.9180691867127168,,sufficient power at true 125 GeV
+photon_only,12.5,0.9384273514724372,,sufficient power at true 125 GeV
+photon_only,13.0,0.9543155729418198,,sufficient power at true 125 GeV
+photon_only,13.5,0.9665207777250313,,sufficient power at true 125 GeV
+photon_only,14.0,0.9757541693400544,,sufficient power at true 125 GeV

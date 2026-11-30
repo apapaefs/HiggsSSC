@@ -35,10 +35,20 @@ def collect(root):
         se = row["mc_se"]
         add("GEM",40,row["mass_gev"],row["observable"],row["unit"],row["reference"],row["calculated"],
             row["method"]+", two photons above 20 GeV in the GEM fiducial region",GEM,error_down=se,error_up=se)
+    historical_z={}
     for r in table(root/"gem/historical-counting.csv"):
         if r["gem_reference_z"]:
+            historical_z[r["mass_gev"]]=float(r["gem_reference_z"])
             add("GEM",40,r["mass_gev"],"Diphoton fixed-mass counting significance","sigma",
                 r["gem_reference_z"],r["z_at_10_fb_inv"],"Table 18 mass window, 10 fb^-1",GEM)
+    for r in table(root/"gem/matched-reach.csv"):
+        if r["scenario"]=="MC signal and direct background":
+            lumi=float(r["known_mass_L5_fb_inv"])
+            z=5*math.sqrt(10/lumi)
+            error=.5*z*float(r["mc_se_fb_inv"])/lumi
+            add("GEM",40,r["mass_gev"],"Reconstructed diphoton fixed-mass counting significance","sigma",
+                historical_z[r["mass_gev"]],z,"Native vintage signal and direct continuum with GEM jet fakes, Table 18 window, 10 fb^-1",
+                GEM,error_down=error,error_up=error)
     four_table = table(root/"fourlepton/benchmarks.csv")
     for row in four_table:
         se = row["mc_se"]
@@ -92,6 +102,16 @@ def collect(root):
     add("ATLAS design",14,120,"Prompt continuum in design mass window","fb",c["atlas_expected_fb"],c["predicted_fb"],
         "DIPHOX direct plus one- and two-fragmentation components times signal-calibrated photon response, integration and transfer MC errors",
         lhc["sources"]["atlas_design"],error_down=combined_error,error_up=combined_error)
+    cms_design=json.loads((root/"lhc/cms-design.json").read_text())
+    peak=cms_design["windows"][0]
+    for label,reference,value,unit in [
+        ("Signal in a 2 GeV window at 20 fb^-1",350,peak["signal_events_20_fb_inv"],"events"),
+        ("Background in a 2 GeV window at 20 fb^-1",7000,peak["background_events_20_fb_inv"],"events"),
+        ("Fixed-mass discovery, known background",27.4,cms_design["best_tabulated_known_fb_inv"],"fb^-1"),
+        ("Fixed-mass discovery, fitted background",48.7,cms_design["best_tabulated_profiled_fb_inv"],"fb^-1")]:
+        add("CMS design",14,120,label,unit,reference,value,
+            "Tables 2.1, 2.4, 2.5 and 2.7, tabulated cuts and window efficiencies, approximate Asimov counting inference",
+            cms_design["source"])
     for energy, published in ((7,1.8),(8,2.6)):
         value = lhc["atlas_figure3"][f"{energy}/100-160"]["percent"][2]
         add("ATLAS Run 1",energy,"100-160","Dijet fraction","percent",published,value,

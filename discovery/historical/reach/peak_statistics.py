@@ -4,6 +4,7 @@ import json
 import numpy as np
 
 from inputs import HIST,MODES,fourlepton_files
+from ew_covariance import shared_covariance
 
 
 def peak_statistics(model,scenario):
@@ -27,6 +28,8 @@ def peak_statistics(model,scenario):
     samples=list(arc['samples'])
     if scenario!='simulated_continuum4l':
         pack=json.loads(rare.read_text())
+        hard=shared_covariance(pack)
+        variance['irreducible']+=float(mask@hard@mask)
         samples.extend(dict(category='irreducible',source_covariance_fb2=row['source_covariance_fb2']) for row in pack['prompt_samples'])
     for source in samples:
         var=sum(v*(1 if i==j else 2) for i,j,v in source['source_covariance_fb2'] if mask[i] and mask[j])

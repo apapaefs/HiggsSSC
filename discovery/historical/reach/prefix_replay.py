@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from inputs import HERE,HIST
+from inputs import HERE,HIST,fourlepton_files
 from scan import ALPHA,Search
 
 CENTRAL='simulated_prefix'
@@ -17,11 +17,13 @@ VARIATIONS=('simulated_modern_templates','simulated_fake_stress','simulated_born
             'simulated_native_ggf','simulated_bbh','gem','gem_legacy_photon_rate','gem_4e_response','gem_pointing')
 
 
-def commands(folder):
+def commands(folder,central=CENTRAL):
     out=[]
     for channel in ('diphoton','fourlepton','combined'):
-        out.append(('scan.py',CENTRAL,channel,folder/(CENTRAL+'-'+channel+'.json')))
-    for scenario,channels in [(CENTRAL,('diphoton','combined'))]+[(x,('combined',)) for x in VARIATIONS]:
+        out.append(('scan.py',central,channel,folder/(central+'-'+channel+'.json')))
+    spectrum_variants=('simulated_ew_peak_up','simulated_ew_peak_down','simulated_ew_tail_up','simulated_ew_tail_down')
+    variations=VARIATIONS+spectrum_variants if central=='simulated_ew_weighted' else VARIATIONS
+    for scenario,channels in [(central,('diphoton','combined'))]+[(x,('combined',)) for x in variations]:
         for channel in channels:
             out.append(('sideband_scan.py',scenario,channel,folder/(scenario+'-'+channel+'-sideband-scan.json')))
     return out
@@ -31,14 +33,23 @@ def run(cmd):
     subprocess.run([sys.executable,str(HERE/cmd[0]),*map(str,cmd[1:])],check=True)
 
 
-def verify(folder):
-    origins=json.loads((HERE/'prefix-200k/prompt.json').read_text())
-    if len(origins['prompt_samples'])!=5 or len(origins['pending_samples'])!=3:raise ValueError('Changed prompt coverage')
-    archive=json.loads((HIST/'fourlepton/archive-prefix200k.json').read_text())
-    fraction=[r for r in archive['samples'] if r.get('prefix')]
-    if len(fraction)!=3 or any(r['evaluated_shower_entries']!=200000 for r in fraction):
-        raise ValueError('Expected exactly three 200,000-event quark prefixes')
-    for _,scenario,channel,file in commands(folder):
+def verify(folder,central=CENTRAL):
+    _,prompt=fourlepton_files(central)
+    origins=json.loads(prompt.read_text())
+    weighted=central=='simulated_ew_weighted'
+    if len(origins['prompt_samples'])!=(8 if weighted else 5) or len(origins['pending_samples'])!=(0 if weighted else 3):
+        raise ValueError('Changed prompt coverage')
+    if central==CENTRAL:
+        archive=json.loads((HIST/'fourlepton/archive-prefix200k.json').read_text())
+        fraction=[r for r in archive['samples'] if r.get('prefix')]
+        if len(fraction)!=3 or any(r['evaluated_shower_entries']!=200000 for r in fraction):
+            raise ValueError('Expected exactly three 200,000-event quark prefixes')
+    else:
+        archive=json.loads((HIST/'fourlepton/archive-spectra.json').read_text())
+        quarks=[r for r in archive['samples'] if r['sample'].startswith('bkg_qq_')]
+        if len(quarks)!=3 or any(r['shower_entries']<900000 or r.get('prefix') for r in quarks):
+            raise ValueError('Expected the full three quark-continuum streams')
+    for _,scenario,channel,file in commands(folder,central):
         record=json.loads(file.read_text());model=Search(channel,scenario)
         if record['scan_input_sha256']!=model.fingerprint():raise ValueError(f'Input changed in {file}')
         for c in record['crossings']:
@@ -47,11 +58,11 @@ def verify(folder):
             if abs(c['checked_power']-c['power_requested'])>max(.02,5*c['checked_power_mc_se']):
                 raise ValueError(f'Injected power mismatch in {file}')
     for required in ('joint-profile.json','independent-tail.json','simultaneous.json','auxiliary.json',
-                     'combined-shape-and-HF.json',CENTRAL+'-combined-coherent-shapes.json',
+                     'combined-shape-and-HF.json',central+'-combined-coherent-shapes.json',
                      'sideband-discovery-probability.pdf','sideband-local-probabilities.csv',
                      'sideband-discovery-power.csv','discovery-summary.csv','scheduled-looks.json','instrumental-sweep.json','uncertainty-power.pdf','uncertainty-power.csv'):
         if not (folder/required).exists():raise FileNotFoundError(folder/required)
-    shapes=json.loads((folder/(CENTRAL+'-combined-coherent-shapes.json')).read_text())
+    shapes=json.loads((folder/(central+'-combined-coherent-shapes.json')).read_text())
     for crossing in shapes['robust_crossings']:
         if abs(crossing['checked_power']-crossing['target'])>max(.018,5*crossing['power_mc_se']):
             raise ValueError('Coherent shape power check failed')
@@ -66,34 +77,47 @@ def verify(folder):
         for t in r['conditional_sufficient']:
             if t['achieved_power']<t['target_power']-1e-7:
                 raise ValueError('Numerical conditional power below target')
-    print(f'{len(commands(folder))} calibrated searches and their background-control products verified.')
+    print(f'{len(commands(folder,central))} calibrated searches and their background-control products verified.')
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output',type=Path,default=HERE/'prefix-200k')
+    p.add_argument('--output',type=Path)
+    coverage=p.add_mutually_exclusive_group()
+    coverage.add_argument('--weighted-ew',action='store_true',help='Full quark and eight prompt sources using the validated three electroweak importance samples')
+    coverage.add_argument('--full-quarks',action='store_true',help='Use the full three quark continua with the same five frozen rare prompt sources')
     p.add_argument('--jobs',type=int,default=2)
     p.add_argument('--verify',action='store_true')
-    a=p.parse_args();folder=a.output.resolve();os.environ['SSC_AUDITED_PREFIX']='1'
+    a=p.parse_args()
+    central='simulated_ew_weighted' if a.weighted_ew else ('simulated_full_qq' if a.full_quarks else CENTRAL)
+    stage={'simulated_prefix':'prefix-200k','simulated_full_qq':'full-qq-five-prompt','simulated_ew_weighted':'full-qq-weighted-ew'}
+    folder=(a.output or HERE/stage[central]).resolve()
+    os.environ['SSC_AUDITED_PREFIX']='1' if central==CENTRAL else '0'
+    os.environ['SSC_FIVE_PROMPT']='0' if a.weighted_ew else '1'
+    os.environ['SSC_WEIGHTED_EW']='1' if a.weighted_ew else '0'
     if a.verify:
-        verify(folder);return
+        verify(folder,central);return
     folder.mkdir(parents=True,exist_ok=True)
-    parallel=[[exe,'--scenario',scenario,'--channel',channel,'--output',out] for exe,scenario,channel,out in commands(folder)]
-    parallel.extend([['profile.py','--scenario',CENTRAL,'--output',folder/'joint-profile.json'],
-                     ['simultaneous.py','--scenario',CENTRAL,'--output',folder/'simultaneous.json'],
-                     ['auxiliary_power.py','--scenario',CENTRAL,'--output',folder/'auxiliary.json'],
-                     ['sideband_shape.py','--channel','combined','--scenario',CENTRAL,'--output',folder/'combined-shape-and-HF.json']])
+    parallel=[[exe,'--scenario',scenario,'--channel',channel,'--output',out] for exe,scenario,channel,out in commands(folder,central)]
+    parallel.extend([['profile.py','--scenario',central,'--output',folder/'joint-profile.json'],
+                     ['simultaneous.py','--scenario',central,'--output',folder/'simultaneous.json'],
+                     ['auxiliary_power.py','--scenario',central,'--output',folder/'auxiliary.json'],
+                     ['sideband_shape.py','--channel','combined','--scenario',central,'--output',folder/'combined-shape-and-HF.json']])
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(run,parallel))
-    nominal=folder/(CENTRAL+'-combined-sideband-scan.json')
-    second=[['shape_scan.py','--channel','combined','--scenario',CENTRAL,'--nominal-result',nominal,
-             '--output',folder/(CENTRAL+'-combined-coherent-shapes.json')],
-            ['excursion.py',*[f for _,s,_,f in commands(folder) if s==CENTRAL],'--output',folder/'independent-tail.json'],
-            ['instrumental_sweep.py','--scenario',CENTRAL,'--joint',folder/'simultaneous.json','--output',folder/'instrumental-sweep.json'],
-            ['scheduled_looks.py','--scenario',CENTRAL,'--joint',folder/'simultaneous.json','--output',folder/'scheduled-looks.json'],
-            ['summary.py','--scenario',CENTRAL,'--results',folder,'--output',folder]]
+    nominal=folder/(central+'-combined-sideband-scan.json')
+    second=[['tracker_power.py','--joint',folder/'simultaneous.json','--output',folder/'tracker-power.json'],
+            ['shape_scan.py','--channel','combined','--scenario',central,'--jobs',str(min(a.jobs,2)),'--nominal-result',nominal,
+             '--output',folder/(central+'-combined-coherent-shapes.json')],
+            ['excursion.py',*[f for _,s,_,f in commands(folder,central) if s==central],'--output',folder/'independent-tail.json'],
+            ['instrumental_sweep.py','--scenario',central,'--joint',folder/'simultaneous.json','--output',folder/'instrumental-sweep.json'],
+            ['scheduled_looks.py','--scenario',central,'--joint',folder/'simultaneous.json','--output',folder/'scheduled-looks.json']]
+    if a.weighted_ew:second.append(['ew_profile.py','--output',folder/'ew-profile.json'])
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(run,second))
-    run(['uncertainty_plot.py','--scenario',CENTRAL,'--joint',folder/'simultaneous.json','--power-table',folder/'sideband-discovery-power.csv','--output',folder/'uncertainty-power.pdf'])
-    run(['report.py','--results',folder,'--output',folder]);verify(folder)
+    run(['summary.py','--scenario',central,'--results',folder,'--output',folder])
+    run(['uncertainty_plot.py','--scenario',central,'--joint',folder/'simultaneous.json','--power-table',folder/'sideband-discovery-power.csv','--output',folder/'uncertainty-power.pdf'])
+    run(['report.py','--results',folder,'--output',folder])
+    if central!=CENTRAL:run(['release_note.py','--results',folder,'--scenario',central,'--output',folder/'README.md'])
+    verify(folder,central)
 
 
 if __name__=='__main__':main()

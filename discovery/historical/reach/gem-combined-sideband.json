@@ -1,0 +1,45 @@
+{
+  "conditional_on_shape": true,
+  "scenario": "gem",
+  "channel": "combined",
+  "signal_on_side_fb": [
+    93.63209718324117,
+    0.05218517676094546
+  ],
+  "background_on_side_fb": [
+    668.711189898478,
+    5428.801041580181
+  ],
+  "fourlepton_signal_fb": 1.6482099580198917,
+  "fourlepton_background_fb": 0.1376012770766498,
+  "tests": [
+    {
+      "target_power": 0.5,
+      "luminosity_fb_inv": 1.4836179563125746,
+      "design_months": 1.7803415475750894,
+      "achieved_power": 0.5000053688436669,
+      "mass_hypotheses": 1
+    },
+    {
+      "target_power": 0.9,
+      "luminosity_fb_inv": 2.491558140139732,
+      "design_months": 2.9898697681676785,
+      "achieved_power": 0.900027321323067,
+      "mass_hypotheses": 1
+    },
+    {
+      "target_power": 0.5,
+      "luminosity_fb_inv": 2.0643538348401202,
+      "design_months": 2.4772246018081443,
+      "achieved_power": 0.500204430383725,
+      "mass_hypotheses": 161
+    },
+    {
+      "target_power": 0.9,
+      "luminosity_fb_inv": 3.2315578456759724,
+      "design_months": 3.8778694148111668,
+      "achieved_power": 0.9000019679149058,
+      "mass_hypotheses": 161
+    }
+  ]
+}

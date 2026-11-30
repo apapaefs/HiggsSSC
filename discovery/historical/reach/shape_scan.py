@@ -1,6 +1,7 @@
 """Calibrate the same sideband score under coherent alternatives to the full continuum spectrum."""
 import argparse
 import csv
+from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 
@@ -181,6 +182,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--channel",choices=("diphoton","combined"),required=True)
     p.add_argument("--nominal-result",type=Path);p.add_argument("--toys",type=int,default=16000);p.add_argument("--output",type=Path)
     p.add_argument("--scenario",default="simulated")
+    p.add_argument("--jobs",type=int,choices=(1,2),default=1)
     p.add_argument("--universal-only",action="store_true")
     a=p.parse_args()
     m=SidebandScan(a.channel,a.scenario)
@@ -202,8 +204,15 @@ def main():
     generic.write_text(json.dumps(dict(scenario=a.scenario,channel=a.channel,scope="Uniform familywise size bound for all per-mass photon sideband fractions within the declared envelope; specified lepton rates; nominal injected signal.",guard_at_125=envelope[m.anchor],
                          robust_crossings=sufficient),indent=2)+"\n")
     if a.universal_only:return
-    crossings=[solve(m,r["power_requested"],variants,r["global_luminosity_fb_inv"],a.toys,994901+1000*i)
-               for i,r in enumerate(original["crossings"])]
+    args=[(m,r["power_requested"],variants,r["global_luminosity_fb_inv"],a.toys,994901+1000*i)
+          for i,r in enumerate(original["crossings"])]
+    if a.jobs==1:
+        crossings=[solve(*case) for case in args]
+    else:
+        # The median and 90% targets have disjoint seeds and no shared draws.
+        with ProcessPoolExecutor(max_workers=a.jobs) as pool:
+            pending=[pool.submit(solve,*case) for case in args]
+            crossings=[task.result() for task in pending]
     output.write_text(json.dumps(dict(scenario=a.scenario,channel=a.channel,scope="Common sideband statistic with mass-dependent transfer envelope calibrated on the enumerated coherent full-spectrum null models; nominal signal-plus-background power.",toy_count=a.toys,
                nominal_threshold_audit=preliminary,model_definitions=notes,guard_at_125=envelope[m.anchor],uniform_sufficient=sufficient,robust_crossings=crossings),indent=2,allow_nan=False)+"\n")
 

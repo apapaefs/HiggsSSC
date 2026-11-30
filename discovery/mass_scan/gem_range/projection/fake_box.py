@@ -29,13 +29,13 @@ def verified(path, expected):
     return data
 
 
-def project(masses, ids, weights):
+def project(masses, ids, weights, edges=EDGES):
     if not (np.isfinite(masses).all() and np.isfinite(weights).all()):
         raise ValueError("Nonfinite response")
-    keep = (masses >= EDGES[0]) & (masses < EDGES[-1])
-    bins = np.searchsorted(EDGES, masses[keep], side="right") - 1
+    keep = (masses >= edges[0]) & (masses < edges[-1])
+    bins = np.searchsorted(edges, masses[keep], side="right") - 1
     sources, rows = np.unique(ids[keep], return_inverse=True)
-    response = coo_matrix((weights[keep], (rows, bins)), shape=(len(sources), NBINS)).tocsr()
+    response = coo_matrix((weights[keep], (rows, bins)), shape=(len(sources), len(edges)-1)).tocsr()
     return np.asarray(response.sum(axis=0)).ravel(), (response.T @ response).toarray()
 
 
@@ -112,7 +112,7 @@ def broad_mask(packet, summary, ids, by_digest, repository):
     return ~saved[ids]
 
 
-def project_box(packet, by_digest, repository, gem_angular=False):
+def project_box(packet, by_digest, repository, gem_angular=False, angle_edges=None):
     response_sha = packet["response_root_sha256"]
     path = by_digest[response_sha][0]
     with uproot.open(io.BytesIO(verified(path, response_sha))) as root:
@@ -130,13 +130,16 @@ def project_box(packet, by_digest, repository, gem_angular=False):
         raise ValueError("Unexpected box phase-space stratum")
     weights = weights * (packet["native_cross_section_pb"] * 1000 / packet["generated_events"])
     if gem_angular:
-        keep &= (values[:,0] >= EDGES[0]) & (values[:,0] < EDGES[-1])
+        low,high=(EDGES[0],EDGES[-1]) if angle_edges is None else (80.,160.)
+        keep &= (values[:,0] >= low) & (values[:,0] < high)
         v = values[keep]
         cosine = 2*v[:,1]*v[:,3]*np.sinh(v[:,2]-v[:,4]) / (v[:,0]*np.hypot(v[:,0],v[:,7]))
         if not np.isfinite(cosine).all() or np.any(np.abs(cosine)>1.000001):
             raise ValueError("Invalid gluon-box photon angle")
         keep[keep] = np.abs(cosine)<.7
         weights = .988*weights
+        if angle_edges is not None:
+            return project(np.abs(cosine[np.abs(cosine)<.7]),ids[keep],weights[keep],angle_edges)
     return project(values[keep, 0], ids[keep], weights[keep])
 
 

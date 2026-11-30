@@ -14,7 +14,7 @@ MASSES=np.arange(80.,160.01,.5)
 MODES=("gg_h","vbf_h","wp_h","wm_h","z_h","gg_z_h","tt_h")
 PROMPT4L=('ttz','wwz','wzz','zzz','zzz_invisible','ew4ljj_4e','ew4ljj_mixed','ew4ljj_4mu')
 SCENARIOS=("gem","gem_fake_stress","gem_signal_response","gem_direct_response","gem_4e_response",
-           "gem_pointing","gem_vertex","gem_legacy_photon_rate","simulated","simulated_fake_stress","simulated_born_mixture","simulated_native_ggf","simulated_ggf_only","simulated_cone","simulated_bbh","simulated_sdc_background","simulated_electron_fakes","simulated_correlated_fakes","simulated_continuum4l","simulated_theory_low","simulated_theory_high","simulated_lhc_response","simulated_lhc_penalty","simulated_mixed_zz","simulated_prefix","simulated_modern_templates")
+           "gem_pointing","gem_vertex","gem_legacy_photon_rate","simulated","simulated_fake_stress","simulated_born_mixture","simulated_native_ggf","simulated_ggf_only","simulated_cone","simulated_bbh","simulated_sdc_background","simulated_electron_fakes","simulated_correlated_fakes","simulated_continuum4l","simulated_theory_low","simulated_theory_high","simulated_lhc_response","simulated_lhc_penalty","simulated_mixed_zz","simulated_prefix","simulated_full_qq","simulated_ew_weighted","simulated_ew_peak_up","simulated_ew_peak_down","simulated_ew_tail_up","simulated_ew_tail_down","simulated_modern_templates")
 
 
 def table(path):
@@ -190,10 +190,26 @@ def audited_prefix(scenario):
     return scenario=="simulated_prefix" or os.environ.get("SSC_AUDITED_PREFIX")=="1"
 
 
+def five_prompt(scenario):
+    return audited_prefix(scenario) or scenario=='simulated_full_qq' or os.environ.get('SSC_FIVE_PROMPT')=='1'
+
+
+def weighted_ew(scenario):
+    return scenario.startswith('simulated_ew_') or os.environ.get('SSC_WEIGHTED_EW')=='1'
+
+
+def lepton_release(scenario):
+    if weighted_ew(scenario):return 'full quark archive and eight rare prompt sources, three full-matrix-element importance samples'
+    if audited_prefix(scenario):return '200k quark prefix and five non-EW rare prompt sources'
+    if five_prompt(scenario):return 'full quark archive and five non-EW rare prompt sources'
+    return 'full source release'
+
+
 def fourlepton_files(scenario):
     partial=audited_prefix(scenario)
     archive=HIST/("fourlepton/archive-prefix200k.json" if partial else "fourlepton/archive-spectra.json")
-    prompt=HERE/'prefix-200k/prompt.json' if partial else HIST/'fourlepton_controls/spectra.json'
+    prompt=HERE/'prefix-200k/prompt.json' if five_prompt(scenario) else HIST/'fourlepton_controls/spectra.json'
+    if weighted_ew(scenario):prompt=HIST/'fourlepton_controls/spectra-importance.json'
     return Path(os.environ.get("SSC_FOURLEPTON_SPECTRA",archive)),prompt
 
 
@@ -213,15 +229,35 @@ def fourlepton(masses,scenario):
             factor=signal_scale(mode,scenario)
         for i,v in item["rates_fb"]: rates[cat].flat[i]+=v*factor
     if scenario.startswith('simulated') and scenario!='simulated_continuum4l':
-        partial=audited_prefix(scenario)
+        partial=five_prompt(scenario)
         pack=read_json(prompt_file)
         np.testing.assert_array_equal(pack['mass_edges_gev'],edges)
         names=[s['generation']['name'] for s in pack['prompt_samples']]
+        if weighted_ew(scenario):
+            ew=[r for r in pack['prompt_samples'] if r['generation']['name'].startswith('ew4ljj')]
+            if (pack.get('scope')!='full_madgraph_ew_importance' or pack.get('pending_samples') or
+                    len(ew)!=3 or any(r.get('estimator')!='full_matrix_element_importance' for r in ew)):
+                raise ValueError('Incomplete importance-weighted electroweak release')
         expected=[name for name in PROMPT4L if not name.startswith('ew4ljj')] if partial else PROMPT4L
         if sorted(names)!=sorted(expected) or list(pack['flavours'])!=list(arc['flavours']):
             raise ValueError('Incomplete prompt four-lepton production or flavour mismatch')
         for rare in pack['prompt_samples']:
             for i,v in rare['rates_fb']:rates['irreducible'].flat[i]+=v
+        if scenario in ('simulated_ew_peak_up','simulated_ew_peak_down','simulated_ew_tail_up','simulated_ew_tail_down'):
+            from ew_covariance import components,direction
+            ew,event,hard,_=components(pack)
+            if '_peak_' in scenario:
+                mask=[]
+                for fl in arc['flavours']:
+                    w=next(r for r in shapes if r['mass_gev']==125)['selected'][fl]['central68_halfwidth_gev']
+                    left,right=windows(edges,np.array([w]),np.array([125.]))[:,0]
+                    mask.append((np.arange(nb)>=left)&(np.arange(nb)<right))
+            else:
+                center=.5*(edges[:-1]+edges[1:])
+                mask=[((center>=110)&(center<120))|((center>=130)&(center<160))]*nf
+            shift=direction(arc['flavours'],edges,mask,event+hard)
+            sign=1 if scenario.endswith('up') else -1
+            rates['irreducible']+=(np.maximum(0.,ew+sign*shift)-ew).reshape(nf,nb)
         if scenario in ('simulated_electron_fakes','simulated_correlated_fakes'):
             fake=read_json(HIST/'fourlepton_controls/fake-shapes.json')
             np.testing.assert_array_equal(edges,fake['mass_edges_gev'])

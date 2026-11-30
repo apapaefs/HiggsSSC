@@ -13,7 +13,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import gammaincinv, logsumexp
 from scipy.stats import norm, poisson
-from inputs import HERE,HIST,MASSES,SCENARIOS,audited_prefix,calendar,fourlepton,photon,write_result
+from inputs import HERE,HIST,MASSES,SCENARIOS,lepton_release,calendar,fourlepton,photon,write_result
 sys.path.insert(0,str(HIST.parent))
 from likelihood import ALPHA,fourlepton_counting_reach
 
@@ -253,7 +253,7 @@ def main():
     results=[model.crossing(q,a.toys,a.seed+100*i) for i,q in enumerate((.5,.9))]
     path=a.output or HERE/(a.scenario+"-"+a.channel+".json")
     record=dict(conditional=True,scenario=a.scenario,channel=a.channel,range_gev=[model.mass[0],model.mass[-1]],
-                fourlepton_release=(('200k quark prefix and five non-EW rare prompt sources' if audited_prefix(a.scenario) else 'full source release') if a.channel!='diphoton' else None),
+                fourlepton_release=(lepton_release(a.scenario) if a.channel!='diphoton' else None),
                 toys=a.toys,seed=a.seed,scan_input_sha256=model.fingerprint(),reference_signal_fb=model.true[model.anchor].tolist(),
                 reference_background_fb=model.b[model.anchor].tolist(),
                 components=[dict(name=c["name"],window_gev=c["edges"][[c["lo"][model.anchor],c["hi"][model.anchor]]].tolist(),

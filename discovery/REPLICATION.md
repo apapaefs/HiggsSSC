@@ -14,6 +14,10 @@ sha256sum --quiet --check SHA256SUMS
 sha256sum SHA256SUMS
 ```
 
+The four-lepton benchmark uses the neighbouring `fourlepton` directory. Its `SHA256SUMS-200k-v1` manifest has SHA-256 `17f327293736932655a26cef742a408cd611f915bc6f9af9910bb3cde234a4b9` and covers 481 files (2.16 GB). These include seven ggF and four VBF LHE inputs with cards, eight rare or reducible process inputs, validation showers, reconstructed spectra and the records identifying each continuum and heavy-flavour source. From that directory run `sha256sum --quiet -c SHA256SUMS-200k-v1` to verify this version, including after later productions have been added.
+
+The complete quark-continuum projection is in `fourlepton/products/full-nominal/`. Verify the seven new inputs and outputs from the same `fourlepton` directory using `sha256sum --quiet -c SHA256SUMS-full-nominal-v2`. The manifest digest is `bff78e6aae9b25d261290e3811ab16b5a022117a7a38e3083a82a96b23fb9e41`. These files include the full candidate sample, mass projection, two selected observables and heavy-flavour isolation controls. Repeating the extraction sequentially from the original 27 event streams produced identical candidate CSVs (1,922,899 bytes) and exactly the same mass bins and covariance entries as the disjoint-shard calculation.
+
 ## Refit from a clone
 
 From the repository root, `python student_events.py discovery` reproduces the discovery calculation in a few seconds to a minute on an analysis workstation. Install the three packages in [requirements.txt](requirements.txt) first. The same command runs on Timur. The commands below verify the distributed inputs and write a new results directory.

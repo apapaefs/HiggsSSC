@@ -20,7 +20,7 @@ SCHEDULES={
 
 def plot(record, calendar, out):
     run=json.loads(record.read_text())
-    if run["scenario"] not in ("simulated","simulated_prefix") or (run["channel"],run["treatment"])!=("combined","photon_on_off_scan"):
+    if run["scenario"] not in ("simulated","simulated_prefix","simulated_full_qq","simulated_ew_weighted") or (run["channel"],run["treatment"])!=("combined","photon_on_off_scan"):
         raise ValueError("Expected the historical, combined mass scan with fitted photon normalization")
     with calendar.open() as f:
         days=list(csv.DictReader(f))
@@ -66,6 +66,10 @@ def plot(record, calendar, out):
     title=r"One SSC experiment, combined global $5\sigma$ search at $m_H=125$ GeV"
     if run["scenario"]=="simulated_prefix":
         title+="\n"+r"First 200,000 $q\bar q$ showers per flavour, three EW $4\ell jj$ modes omitted"
+    if run["scenario"]=="simulated_full_qq":
+        title+="\n"+r"Full $q\bar q$ samples, three EW $4\ell jj$ modes excluded"
+    if run["scenario"]=="simulated_ew_weighted":
+        title+="\n"+r"Full $q\bar q$ samples and eight rare prompt processes, including EW $4\ell jj$"
     fig.suptitle(title,fontsize=12)
     out.mkdir(parents=True,exist_ok=True)
     fig.savefig(out/"historical-calendar.pdf",metadata={"CreationDate":None,"ModDate":None})

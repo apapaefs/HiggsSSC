@@ -6,11 +6,13 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import binom
 
 from auxiliary_power import effective_exposure
 from inputs import HERE,HIST
 from scan import ALPHA
 from simultaneous import ConditionalJoint
+from sideband_power import OnOff
 
 
 def luminosities():
@@ -48,16 +50,19 @@ def cumulative_power(model,series,toys,seed):
         means=np.r_[model.bb+model.sb,model.b4+model.s4]*delta
         counts+=rng.poisson(means[:,None],size=(3,toys))
         on,off,k=counts;total=on+off
-        pn,_,score,size=model.lepton_laws(lumi,alpha)
         totals,indices=np.unique(total,return_inverse=True)
-        # Restrict the numerical grid to N realized by injected experiments.
-        # Every conditional N has its own independently size-controlled boundary.
-        new=np.zeros(toys,dtype=bool)
-        for start in range(0,len(totals),128):
-            n=totals[start:start+128]
-            use=(indices>=start)&(indices<start+len(n))&(k<len(score))
-            cut=model.critical(n,alpha,pn,score,size)
-            new[use]=on[use]>=cut[indices[use]-start,k[use]]
+        if model.b4==0:
+            new=on>binom.isf(alpha,totals,model.p0)[indices]
+        else:
+            pn,_,score,size=model.lepton_laws(lumi,alpha)
+            # Restrict the numerical grid to N realized by injected experiments.
+            # Every conditional N has its own independently size-controlled boundary.
+            new=np.zeros(toys,dtype=bool)
+            for start in range(0,len(totals),128):
+                n=totals[start:start+128]
+                use=(indices>=start)&(indices<start+len(n))&(k<len(score))
+                cut=model.critical(n,alpha,pn,score,size)
+                new[use]=on[use]>=cut[indices[use]-start,k[use]]
         first=new&~hit;hit|=new
         prob=float(hit.mean())
         results.append(dict(**entry,first_crossing=int(first.sum()),single_look_power=float(new.mean()),
@@ -81,7 +86,10 @@ def main():
         for history,series in luminosities().items():
             rows=cumulative_power(model,series,a.toys,a.seed)
             result.append(dict(instrumental=stress['instrumental'],schedule=history,opportunities=rows))
-    a.output.write_text(json.dumps(dict(scenario=a.scenario,toys=a.toys,seed=a.seed,results=result,
+    photon=OnOff('diphoton',a.scenario);photon.p0=model.p0
+    photon_only=[dict(schedule=history,opportunities=cumulative_power(photon,series,a.toys,a.seed))
+                 for history,series in luminosities().items()]
+    a.output.write_text(json.dumps(dict(photon_only=photon_only,scenario=a.scenario,toys=a.toys,seed=a.seed,results=result,
         family='161 tested masses and exactly eight seminar dates 2003–2006, with equal alpha allocation across all 1,288 opportunities. Every look uses its cumulative collision data, the same observed zero heavy-flavour controls and data frozen 16 days before the seminar.',
         scope='Global false-positive probability bounded across all announced masses and looks in a single startup history. The probabilities of reaching the true 125 GeV rejection region are conservative lower bounds on discovery by each date. Each schedule is a distinct counterfactual. The instrumental null permits the listed envelope; injected signal and prompt collision background are nominal and heavy-flavour and instrumental truth are zero.'),indent=2)+'\n')
 
