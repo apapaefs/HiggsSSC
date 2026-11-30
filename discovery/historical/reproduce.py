@@ -295,7 +295,7 @@ def reproduce(target, scratch, require_complete):
                 out_control,FOUR/"observables.json",out_control.with_name("spectra-importance.json"),
                 target/"fourlepton/observables-importance.json")
             completed("Event-level weighted electroweak projection in mass, subleading Z mass and softest-lepton momentum")
-            for name in ("ew-proposal-check.json","ew-truth-check.json"):
+            for name in ("ew-proposal-check.json","ew-truth-check.json","ew-gauge-check.json"):
                 publish_input(CONTROL/name,"fourlepton_controls/"+name)
             proposal=json.loads((out_control.parent/"ew-proposal-check.json").read_text())
             truth=json.loads((out_control.parent/"ew-truth-check.json").read_text())
@@ -312,6 +312,18 @@ def reproduce(target, scratch, require_complete):
                 raise ValueError("Signed electroweak hard source IDs differ from the proposal check")
             np.testing.assert_allclose([signed[k] for k in reference],list(reference.values()),rtol=2e-12)
             completed("Verified negative source weights and the independently recorded 116–134 GeV electroweak truth yield")
+            gauge=json.loads((out_control.parent/"ew-gauge-check.json").read_text())
+            sources={"packet":"importance-candidates.npz","spectra":"spectra-importance.json","matrix_evaluator":"ew_matrix.py"}
+            if gauge["input_sha256"]!={name:digest(CONTROL/file) for name,file in sources.items()}:
+                raise ValueError("Gauge comparison uses different electroweak simulation inputs")
+            if sum(r["selected_sources"] for r in gauge["proposals"])!=gauge["selected_sources"]:
+                raise ValueError("Gauge comparison has an inconsistent source count")
+            replay=json.loads(out_control.with_name("spectra-importance.json").read_text())
+            for window,thresholds in replay["both_hard_jets_pt_thresholds_gev"]["all_ew"].items():
+                row=gauge["windows"][window]
+                np.testing.assert_allclose(row["unitary_fb"],thresholds["10"]["selected_fb"],rtol=2e-12,atol=0.)
+                np.testing.assert_allclose(row["fractional_change"],row["feynman_fb"]/row["unitary_fb"]-1,atol=1e-14)
+            completed("Checked the electroweak gauge comparison against the reconstructed mass windows")
         else:
             publish_input(CONTROL/"spectra-importance.json","fourlepton_controls/spectra-importance.json")
             if weighted_observables:

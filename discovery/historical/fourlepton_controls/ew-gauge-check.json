@@ -1,0 +1,200 @@
+{
+  "model": "Full non-Higgs QCD=0 MadGraph Standard Model EW continuum with light quarks. Both gauges use the native fixed-width cards.",
+  "definition": "Feynman-to-unitary ratios of spin- and colour-summed squared amplitudes on the same hard sources. Weights use unchanged detector response, event signs, source IDs, hard rates and primary proposal fractions.",
+  "input_sha256": {
+    "packet": "8599fb0c49ee8f669d65f808c7330f4bb9d7096495008de88d52cc2800c94c32",
+    "spectra": "1207098480f1302f8aa4607239284dc046c51e9dc0ce6849072beda58394e9b0",
+    "matrix_evaluator": "c667c23bcad13b60cab7100c4947782022fa1c562739cb113b8ff5db9d9c80ef"
+  },
+  "proposals": [
+    {
+      "proposal": "4e-115-135-0",
+      "lhe_sha256": "3d5a798c2565a3a396e0bd42432403f863afc33d56f99d475f62a0f07a562dc0",
+      "parameter_card_sha256": "79f91af410bdc0dc1ee66d939150d475fad0fcd5942847cff6d5043bcbab403b",
+      "selected_sources": 1269
+    },
+    {
+      "proposal": "4e-115-135-151",
+      "lhe_sha256": "2fabae7ed1f5d2a7565ffc787b475116ffff5a74884bfd41dc4a818ca04b7cdd",
+      "parameter_card_sha256": "79f91af410bdc0dc1ee66d939150d475fad0fcd5942847cff6d5043bcbab403b",
+      "selected_sources": 1251
+    },
+    {
+      "proposal": "4e-135-160-0",
+      "lhe_sha256": "d0f65cbbd9681c94275a4a87430354b24d8c6bcfcb087b2f4c8e1f07955861f8",
+      "parameter_card_sha256": "94984698a94d4910283cf95f4b7098975f213f405123b83b27a434500d9124f3",
+      "selected_sources": 87
+    },
+    {
+      "proposal": "4e-135-160-303",
+      "lhe_sha256": "f32b712bd8248ccaa37a9df563a4368b92b4d5c25dc4bd5c764f203b8f5473d5",
+      "parameter_card_sha256": "94984698a94d4910283cf95f4b7098975f213f405123b83b27a434500d9124f3",
+      "selected_sources": 1033
+    },
+    {
+      "proposal": "4e-160-185-0",
+      "lhe_sha256": "9569139c5ea05de60721c52fe50ad625540677ebdf28a877218a07f1d058d541",
+      "parameter_card_sha256": "2a9a1ec75e5e1ffbe90869028ead2c8cc650a905d275059a5addda5a8befef8c",
+      "selected_sources": 163
+    },
+    {
+      "proposal": "4e-185-425-0",
+      "lhe_sha256": "68c85495d25acca1aad7f735947a07a86d9cdcf4c108dcb8a6078e8bc502db27",
+      "parameter_card_sha256": "65ff8a7f0eaee1fa6368346c42cc102591aa6c20563d46172b6a96308a4f5a90",
+      "selected_sources": 0
+    },
+    {
+      "proposal": "4e-65-90-0",
+      "lhe_sha256": "8d3b2a03aecc6d665375dbf6e9e3dc06f6cf118d971a9f8222358652587bb7a8",
+      "parameter_card_sha256": "1a08c92ec1d5442d2cd7e5fc393bf762bfcbd5121a6710aa7c6063b289de1a22",
+      "selected_sources": 0
+    },
+    {
+      "proposal": "4e-90-115-0",
+      "lhe_sha256": "faa8b2e0fadc1ec918631fc3fe78dfd9b3047d95b96f424a1c87e5f3d02b5d3a",
+      "parameter_card_sha256": "eb6bdab8ab498a5db1934a7466d4786ac2c90612c282462f430770861d6a7cfe",
+      "selected_sources": 78
+    },
+    {
+      "proposal": "mixed-115-135-0",
+      "lhe_sha256": "81c92b1eb3d222edb0772c751788d328684f7cff8293b3eeb08ba247af67e200",
+      "parameter_card_sha256": "79f91af410bdc0dc1ee66d939150d475fad0fcd5942847cff6d5043bcbab403b",
+      "selected_sources": 1148
+    },
+    {
+      "proposal": "mixed-115-135-151",
+      "lhe_sha256": "0c686e646946bd6a9439a8e19d8b136302f3cc235b1d2760f58700d37a818112",
+      "parameter_card_sha256": "79f91af410bdc0dc1ee66d939150d475fad0fcd5942847cff6d5043bcbab403b",
+      "selected_sources": 1224
+    },
+    {
+      "proposal": "mixed-135-160-0",
+      "lhe_sha256": "7e75c46fcf5f10444e968c041a3fcf52113a11de69675df71c50e97e511035bd",
+      "parameter_card_sha256": "94984698a94d4910283cf95f4b7098975f213f405123b83b27a434500d9124f3",
+      "selected_sources": 1454
+    },
+    {
+      "proposal": "mixed-160-185-0",
+      "lhe_sha256": "e1f8e79301c04df1f31afb7c87f805afad916c2c09718ea74a44c0e380596853",
+      "parameter_card_sha256": "2a9a1ec75e5e1ffbe90869028ead2c8cc650a905d275059a5addda5a8befef8c",
+      "selected_sources": 125
+    },
+    {
+      "proposal": "mixed-185-425-0",
+      "lhe_sha256": "7327f2c19c775c1476663b344957c0e8793c74e2e35a77ed97ad33760b917d07",
+      "parameter_card_sha256": "65ff8a7f0eaee1fa6368346c42cc102591aa6c20563d46172b6a96308a4f5a90",
+      "selected_sources": 1
+    },
+    {
+      "proposal": "mixed-65-90-0",
+      "lhe_sha256": "1115319995813ccd738a8d5573af4d55914ca6d44af02bbca1f7dd1956107138",
+      "parameter_card_sha256": "1a08c92ec1d5442d2cd7e5fc393bf762bfcbd5121a6710aa7c6063b289de1a22",
+      "selected_sources": 0
+    },
+    {
+      "proposal": "mixed-90-115-0",
+      "lhe_sha256": "70da4b52f92ececf1408a0338bbce7fe2a1052e3387bb6eab57ac74f47efcb44",
+      "parameter_card_sha256": "eb6bdab8ab498a5db1934a7466d4786ac2c90612c282462f430770861d6a7cfe",
+      "selected_sources": 67
+    }
+  ],
+  "selected_sources": 7900,
+  "mass_rows": 7902,
+  "windows": {
+    "120-130": {
+      "unitary_fb": 0.0011586991730086814,
+      "feynman_fb": 0.0011585305499601788,
+      "fractional_change": -0.00014552789233868157,
+      "largest_absolute_bin_change": {
+        "flavour": "2e2mu",
+        "bin_lower_gev": 128.5,
+        "change_fb": -4.7972643053630775e-08,
+        "change_over_source_mc_se": -0.0041372069378505716
+      },
+      "largest_change_over_bin_source_mc_se": {
+        "flavour": "4mu",
+        "bin_lower_gev": 121.0,
+        "change_fb": -1.0522601932925851e-08,
+        "change_over_source_mc_se": -0.009134407747005881
+      },
+      "largest_abs_source_relative_change": 0.14050967323952568
+    },
+    "110-160": {
+      "unitary_fb": 0.031341835795129315,
+      "feynman_fb": 0.03134238511342492,
+      "fractional_change": 1.752667901144811e-05,
+      "largest_absolute_bin_change": {
+        "flavour": "4mu",
+        "bin_lower_gev": 156.5,
+        "change_fb": 4.238310626777571e-07,
+        "change_over_source_mc_se": 2.2817901540237712e-05
+      },
+      "largest_change_over_bin_source_mc_se": {
+        "flavour": "2e2mu",
+        "bin_lower_gev": 113.5,
+        "change_fb": -7.843991774473636e-10,
+        "change_over_source_mc_se": -0.0203723810758748
+      },
+      "largest_abs_source_relative_change": 0.14654154011368148
+    },
+    "100-170": {
+      "unitary_fb": 0.032999491275973764,
+      "feynman_fb": 0.03299995504626653,
+      "fractional_change": 1.405386188801927e-05,
+      "largest_absolute_bin_change": {
+        "flavour": "4mu",
+        "bin_lower_gev": 156.5,
+        "change_fb": 4.238310626777571e-07,
+        "change_over_source_mc_se": 2.2817901540237712e-05
+      },
+      "largest_change_over_bin_source_mc_se": {
+        "flavour": "2e2mu",
+        "bin_lower_gev": 113.5,
+        "change_fb": -7.843991774473636e-10,
+        "change_over_source_mc_se": -0.0203723810758748
+      },
+      "largest_abs_source_relative_change": 0.15067419096385049
+    }
+  },
+  "percentile_abs_source_change": {
+    "50": 0.00039608059558732256,
+    "68": 0.0011323188351524394,
+    "95": 0.008778361475164118,
+    "99": 0.02577843503988703,
+    "100": 0.15067419096385049
+  },
+  "highest_changes": [
+    {
+      "proposal": "4e-90-115-0",
+      "source": 712,
+      "ratio": 1.1506741909638505
+    },
+    {
+      "proposal": "4e-135-160-303",
+      "source": 2240,
+      "ratio": 0.8534584598863185
+    },
+    {
+      "proposal": "mixed-115-135-0",
+      "source": 4430,
+      "ratio": 1.1405096732395257
+    },
+    {
+      "proposal": "mixed-115-135-151",
+      "source": 4140,
+      "ratio": 1.1332313421196583
+    },
+    {
+      "proposal": "4e-115-135-151",
+      "source": 4729,
+      "ratio": 0.8735651235301058
+    }
+  ],
+  "dominant_157gev": {
+    "proposal": "4e-135-160-303",
+    "source": 1211,
+    "ratio": 1.0000228179015402
+  },
+  "build_seconds": 0.003039457995328121,
+  "total_seconds": 19.302522457990563
+}
