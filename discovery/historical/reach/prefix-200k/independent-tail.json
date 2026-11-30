@@ -1,0 +1,116 @@
+{
+  "toys_per_check": 15000,
+  "seed": 359012,
+  "results": [
+    {
+      "file": "simulated_prefix-fourlepton.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.747601704200594e-07,
+      "difference_in_standard_errors": 1.3101280401970694,
+      "probability": 2.8155379896831233e-07,
+      "mc_se": 1.116171460517428e-09,
+      "sum_local_probabilities": 4.380951707062966e-07,
+      "max_local_probability": 1.380304237199913e-08,
+      "mean_multiplicity_reciprocal": 0.6426772486772487
+    },
+    {
+      "file": "simulated_prefix-fourlepton.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.804382789704005e-07,
+      "difference_in_standard_errors": 1.6128270084260468,
+      "probability": 2.8842828778698475e-07,
+      "mc_se": 1.0781331908133353e-09,
+      "sum_local_probabilities": 4.2667547672783747e-07,
+      "max_local_probability": 1.1450443386320443e-08,
+      "mean_multiplicity_reciprocal": 0.6759898412698414
+    },
+    {
+      "file": "simulated_prefix-diphoton.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.89357422518038e-07,
+      "difference_in_standard_errors": -0.9367222865472696,
+      "probability": 2.853323365403469e-07,
+      "mc_se": 4.882996193571255e-10,
+      "sum_local_probabilities": 3.1102206821473214e-07,
+      "max_local_probability": 2.0557646796756866e-09,
+      "mean_multiplicity_reciprocal": 0.9174022222222225
+    },
+    {
+      "file": "simulated_prefix-diphoton.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.99056034404432e-07,
+      "difference_in_standard_errors": -2.605571134525168,
+      "probability": 2.8756865607531734e-07,
+      "mc_se": 4.889447188508818e-10,
+      "sum_local_probabilities": 3.129563724685735e-07,
+      "max_local_probability": 2.059901889328685e-09,
+      "mean_multiplicity_reciprocal": 0.9188777777777779
+    },
+    {
+      "file": "simulated_prefix-combined.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.841028665107995e-07,
+      "difference_in_standard_errors": 0.37329075249292876,
+      "probability": 2.8582081696373354e-07,
+      "mc_se": 6.599220109991567e-10,
+      "sum_local_probabilities": 3.3078515142182696e-07,
+      "max_local_probability": 2.4413243268220573e-09,
+      "mean_multiplicity_reciprocal": 0.8640678571428572
+    },
+    {
+      "file": "simulated_prefix-combined.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.8421326804188e-07,
+      "difference_in_standard_errors": 0.1660607112252281,
+      "probability": 2.849632743289979e-07,
+      "mc_se": 6.21434138315986e-10,
+      "sum_local_probabilities": 3.254339866247045e-07,
+      "max_local_probability": 2.3171590934920622e-09,
+      "mean_multiplicity_reciprocal": 0.8756407936507933
+    },
+    {
+      "file": "simulated_prefix-combined-sideband-scan.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.815521016625629e-07,
+      "difference_in_standard_errors": 1.1140257081913356,
+      "probability": 2.861215194219471e-07,
+      "mc_se": 7.058720405338635e-10,
+      "sum_local_probabilities": 3.3815888468812563e-07,
+      "max_local_probability": 2.4143892448001745e-09,
+      "mean_multiplicity_reciprocal": 0.8461156349206347
+    },
+    {
+      "file": "simulated_prefix-combined-sideband-scan.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.9389657520219314e-07,
+      "difference_in_standard_errors": -1.5074335427426295,
+      "probability": 2.877037924011051e-07,
+      "mc_se": 6.665350448019446e-10,
+      "sum_local_probabilities": 3.3378000250941924e-07,
+      "max_local_probability": 2.3194117977252356e-09,
+      "mean_multiplicity_reciprocal": 0.8619563492063492
+    },
+    {
+      "file": "simulated_prefix-diphoton-sideband-scan.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.919959913763756e-07,
+      "difference_in_standard_errors": -1.5543109444102619,
+      "probability": 2.8595933986229647e-07,
+      "mc_se": 5.459834228715355e-10,
+      "sum_local_probabilities": 3.178789811556022e-07,
+      "max_local_probability": 1.9881604858089168e-09,
+      "mean_multiplicity_reciprocal": 0.8995855555555557
+    },
+    {
+      "file": "simulated_prefix-diphoton-sideband-scan.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.786625631735387e-07,
+      "difference_in_standard_errors": 1.4799387542057427,
+      "probability": 2.842253652175361e-07,
+      "mc_se": 5.458172340941164e-10,
+      "sum_local_probabilities": 3.1657982314272223e-07,
+      "max_local_probability": 1.9774181792163292e-09,
+      "mean_multiplicity_reciprocal": 0.8978000000000002
+    }
+  ]
+}

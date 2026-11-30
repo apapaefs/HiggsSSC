@@ -7,20 +7,14 @@ higher order (HO) or the four-lepton channel.
 
 ## How much SSC luminosity would a Higgs discovery have needed?
 
-At 40 TeV, the combined diphoton and four-lepton median local 5σ reach for a
-125 GeV SM Higgs is **1.83 fb⁻¹ (2.20 design months)**, or **2.56 fb⁻¹
-(3.07 months)** at the four-lepton heavy-flavour upper bound. Students can
-refit the full background campaign and redraw the figures from a clean checkout.
+The historical search uses GEM-era selections, modern Higgs rates and an unknown mass. It scans 80–160 GeV in diphotons and 110–160 GeV in four leptons. The separate modern classifier analysis gives a median combined global 5σ exposure of **2.38 fb⁻¹** (2.86 months at design luminosity).
 
-```bash
+~~~bash
 python3 -m pip install -r discovery/requirements.txt
-python3 student_events.py discovery
-```
+python3 student_events.py historical
+~~~
 
-[Results, plots and the comparison with GEM](discovery/README.md) ·
-[GEM search ranges and 80–160 GeV diphoton discovery reach](discovery/mass_scan/gem_range/README.md) ·
-[Inclusive and lepton-tagged diphoton combination](discovery/mass_scan/gem_range/lepton_tag/README.md) ·
-[Inputs, checksums and replication on Timur](discovery/REPLICATION.md)
+[Historical results, spectra and benchmark comparisons](discovery/historical/README.md) · [Statistical models and discovery power](discovery/historical/reach/README.md) · [Earlier fixed-mass analyses](discovery/README.md) · [Inputs and replication on Timur](discovery/REPLICATION.md)
 
 ## Analyze the prepared 40 TeV events on Timur
 

@@ -1,0 +1,5 @@
+scenario,channel,treatment,discovery_probability,local_fb_inverse,global_fb_inverse,global_design_months,lhc_like_announcement_opportunity,ssc_plan_announcement_opportunity,achieved_global_power,achieved_power_mc_se,independent_null_probability,null_mc_se,source
+simulated,diphoton,photon_on_off_scan,0.5,2.8184774838484024,3.4030512921329,4.08366155055948,2005-07-04,2005-12-13,0.495925,0.0024999169704962203,2.919959913763756e-07,3.845243533963475e-09,simulated-diphoton-sideband-scan.json
+simulated,diphoton,photon_on_off_scan,0.9,4.462415876529798,5.124322793603307,6.149187352323968,2005-07-04,2005-12-13,0.90045,0.0014969953030988443,2.786625631735387e-07,3.7189653020819476e-09,simulated-diphoton-sideband-scan.json
+gem,diphoton,photon_on_off_scan,0.5,2.2657362690288805,2.7413733893458785,3.289648067215054,2005-07-04,2005-12-13,0.50345,0.0024999404867916356,2.8143111728478405e-07,3.768088398786305e-09,gem-diphoton-sideband-scan.json
+gem,diphoton,photon_on_off_scan,0.9,3.5895624743989916,4.122125009475683,4.946550011370819,2005-07-04,2005-12-13,0.898675,0.00150879293124504,2.85672941332422e-07,3.778901935595629e-09,gem-diphoton-sideband-scan.json

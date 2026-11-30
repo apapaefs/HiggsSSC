@@ -1,5 +1,7 @@
 # Replication and production records
 
+The [historical two-channel search](historical/README.md) has a separate student command, physics benchmarks, spectra and global significance calibration.
+
 ## Refit from a clone
 
 From the repository root, `python student_events.py discovery` reproduces the discovery calculation in a few seconds to a minute on an analysis workstation. Install the three packages in [requirements.txt](requirements.txt) first. The same command runs on Timur. The commands below verify the distributed inputs and write a new results directory.

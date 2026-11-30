@@ -1,10 +1,12 @@
-# When could the SSC have discovered a 125 GeV Higgs?
+# Earlier fixed-mass and classifier estimates
 
-At a 40 TeV proton–proton SSC, the median local 5σ threshold for the Standard Model Higgs is **1.83 fb⁻¹ in diphotons and four leptons combined**, or **2.20 months** at the design delivery of 10 fb⁻¹ per year. With the four-lepton heavy-flavour background at its joint 95% simulation upper bound, the combined threshold is **2.56 fb⁻¹**, or **3.07 months**. The diphoton-only estimate is **3.61 fb⁻¹**, or **4.33 months**.
+The [historical two-channel search](historical/README.md) has a separate student command, physics benchmarks, spectra and global significance calibration.
+
+For the earlier fixed-mass analysis at a 40 TeV proton–proton SSC, the median local 5σ threshold for the Standard Model Higgs is **1.83 fb⁻¹ in diphotons and four leptons combined**, or **2.20 months** at the design delivery of 10 fb⁻¹ per year. With the four-lepton heavy-flavour background at its joint 95% simulation upper bound, the combined threshold is **2.56 fb⁻¹**, or **3.07 months**. The diphoton-only estimate is **3.61 fb⁻¹**, or **4.33 months**.
 
 These are expected first crossings at a fixed Higgs mass. At the quoted luminosity, the modeled signal has a 50% chance of passing a one-sided local 5σ test. Months assume design delivery from the start. A search across unknown masses, detector commissioning or a different luminosity history would change the interpretation.
 
-The **global three-channel search** combines untagged diphotons over 80–160 GeV, lepton-tagged diphotons over 80–140 GeV and four leptons over 110–135 GeV. For a true 125 GeV Higgs it reaches global 5σ with **50% probability at 2.30 fb⁻¹ (2.77 design months)** and **90% probability at 3.86 fb⁻¹ (4.64 months)**. GEM’s 1993 luminosity curves at 125 GeV give about 2.7 and 1.5 fb⁻¹ under its two bottom-quark mass assumptions and its historical peak significance criterion. [Three-channel calculation, plot and comparison with GEM](mass_scan/gem_range/three_channel/README.md)
+The earlier **global three-channel study** combines untagged diphotons over 80–160 GeV, lepton-tagged diphotons over 80–140 GeV and four leptons over 110–135 GeV. For a true 125 GeV Higgs it reaches global 5σ with **50% probability at 2.30 fb⁻¹ (2.77 design months)** and **90% probability at 3.86 fb⁻¹ (4.64 months)**. GEM’s 1993 luminosity curves at 125 GeV give about 2.7 and 1.5 fb⁻¹ under its two bottom-quark mass assumptions and its historical peak significance criterion. [Three-channel calculation, plot and comparison with GEM](mass_scan/gem_range/three_channel/README.md)
 
 ## What one experiment would see
 

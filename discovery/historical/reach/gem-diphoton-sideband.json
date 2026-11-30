@@ -1,0 +1,45 @@
+{
+  "conditional_on_shape": true,
+  "scenario": "gem",
+  "channel": "diphoton",
+  "signal_on_side_fb": [
+    93.63209718324117,
+    0.05218517676094546
+  ],
+  "background_on_side_fb": [
+    668.711189898478,
+    5428.801041580181
+  ],
+  "fourlepton_signal_fb": 0.0,
+  "fourlepton_background_fb": 0.0,
+  "tests": [
+    {
+      "target_power": 0.5,
+      "luminosity_fb_inv": 2.2657362690288805,
+      "design_months": 2.7188835228346564,
+      "achieved_power": 0.5012947062225757,
+      "mass_hypotheses": 1
+    },
+    {
+      "target_power": 0.9,
+      "luminosity_fb_inv": 3.5895624743989916,
+      "design_months": 4.30747496927879,
+      "achieved_power": 0.9000537630903224,
+      "mass_hypotheses": 1
+    },
+    {
+      "target_power": 0.5,
+      "luminosity_fb_inv": 3.1527512927104864,
+      "design_months": 3.7833015512525834,
+      "achieved_power": 0.5011075388272771,
+      "mass_hypotheses": 161
+    },
+    {
+      "target_power": 0.9,
+      "luminosity_fb_inv": 4.69115419103175,
+      "design_months": 5.629385029238099,
+      "achieved_power": 0.9003975796229533,
+      "mass_hypotheses": 161
+    }
+  ]
+}

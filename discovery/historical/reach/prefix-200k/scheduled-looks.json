@@ -1,0 +1,353 @@
+{
+  "scenario": "simulated_prefix",
+  "toys": 90000,
+  "seed": 20261130,
+  "results": [
+    {
+      "instrumental": "zero",
+      "schedule": "lhc_like",
+      "opportunities": [
+        {
+          "seminar": "2003-07-04",
+          "data_cutoff": "2003-06-18",
+          "luminosity_fb_inv": 2.499315e-06,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2003-12-13",
+          "data_cutoff": "2003-11-27",
+          "luminosity_fb_inv": 0.017750057584,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-07-04",
+          "data_cutoff": "2004-06-18",
+          "luminosity_fb_inv": 0.49749773951,
+          "design_extension": false,
+          "first_crossing": 7,
+          "single_look_power": 7.777777777777778e-05,
+          "probability_discovery_by_seminar": 7.777777777777778e-05,
+          "mc_se": 2.9396093541501155e-05
+        },
+        {
+          "seminar": "2004-12-13",
+          "data_cutoff": "2004-11-27",
+          "luminosity_fb_inv": 2.580226128367,
+          "design_extension": false,
+          "first_crossing": 2407,
+          "single_look_power": 0.02678888888888889,
+          "probability_discovery_by_seminar": 0.026822222222222223,
+          "mc_se": 0.0005385452690895266
+        },
+        {
+          "seminar": "2005-07-04",
+          "data_cutoff": "2005-06-18",
+          "luminosity_fb_inv": 5.262552153236,
+          "design_extension": false,
+          "first_crossing": 28206,
+          "single_look_power": 0.3388333333333333,
+          "probability_discovery_by_seminar": 0.3402222222222222,
+          "mc_se": 0.001579279236896781
+        },
+        {
+          "seminar": "2005-12-13",
+          "data_cutoff": "2005-11-27",
+          "luminosity_fb_inv": 12.146764892959,
+          "design_extension": false,
+          "first_crossing": 58063,
+          "single_look_power": 0.9853333333333333,
+          "probability_discovery_by_seminar": 0.9853666666666666,
+          "mc_se": 0.00040026656241516715
+        },
+        {
+          "seminar": "2006-07-04",
+          "data_cutoff": "2006-06-18",
+          "luminosity_fb_inv": 15.26255215323527,
+          "design_extension": true,
+          "first_crossing": 1237,
+          "single_look_power": 0.9990444444444444,
+          "probability_discovery_by_seminar": 0.9991111111111111,
+          "mc_se": 9.933661993624108e-05
+        },
+        {
+          "seminar": "2006-12-13",
+          "data_cutoff": "2006-11-27",
+          "luminosity_fb_inv": 22.146764892958956,
+          "design_extension": true,
+          "first_crossing": 80,
+          "single_look_power": 1.0,
+          "probability_discovery_by_seminar": 1.0,
+          "mc_se": 0.0
+        }
+      ]
+    },
+    {
+      "instrumental": "zero",
+      "schedule": "ssc_plan",
+      "opportunities": [
+        {
+          "seminar": "2003-07-04",
+          "data_cutoff": "2003-06-18",
+          "luminosity_fb_inv": 7.040301e-06,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2003-12-13",
+          "data_cutoff": "2003-11-27",
+          "luminosity_fb_inv": 0.05,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-07-04",
+          "data_cutoff": "2004-06-18",
+          "luminosity_fb_inv": 0.152971195738,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-12-13",
+          "data_cutoff": "2004-11-27",
+          "luminosity_fb_inv": 0.6,
+          "design_extension": false,
+          "first_crossing": 5,
+          "single_look_power": 5.555555555555556e-05,
+          "probability_discovery_by_seminar": 5.555555555555556e-05,
+          "mc_se": 2.4844509595974557e-05
+        },
+        {
+          "seminar": "2005-07-04",
+          "data_cutoff": "2005-06-18",
+          "luminosity_fb_inv": 2.075279313678,
+          "design_extension": false,
+          "first_crossing": 1009,
+          "single_look_power": 0.011244444444444444,
+          "probability_discovery_by_seminar": 0.011266666666666666,
+          "mc_se": 0.0003518163802782622
+        },
+        {
+          "seminar": "2005-12-13",
+          "data_cutoff": "2005-11-27",
+          "luminosity_fb_inv": 5.861596320526,
+          "design_extension": false,
+          "first_crossing": 39226,
+          "single_look_power": 0.4466777777777778,
+          "probability_discovery_by_seminar": 0.4471111111111111,
+          "mc_se": 0.001657316322760983
+        },
+        {
+          "seminar": "2006-07-04",
+          "data_cutoff": "2006-06-18",
+          "luminosity_fb_inv": 8.782326024868269,
+          "design_extension": true,
+          "first_crossing": 36717,
+          "single_look_power": 0.8527888888888889,
+          "probability_discovery_by_seminar": 0.8550777777777778,
+          "mc_se": 0.0011734080077013802
+        },
+        {
+          "seminar": "2006-12-13",
+          "data_cutoff": "2006-11-27",
+          "luminosity_fb_inv": 15.666538764591955,
+          "design_extension": true,
+          "first_crossing": 12980,
+          "single_look_power": 0.9993,
+          "probability_discovery_by_seminar": 0.9993,
+          "mc_se": 8.816083786655903e-05
+        }
+      ]
+    },
+    {
+      "instrumental": "GEM electron transfer and maximal pair correlation",
+      "schedule": "lhc_like",
+      "opportunities": [
+        {
+          "seminar": "2003-07-04",
+          "data_cutoff": "2003-06-18",
+          "luminosity_fb_inv": 2.499315e-06,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2003-12-13",
+          "data_cutoff": "2003-11-27",
+          "luminosity_fb_inv": 0.017750057584,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-07-04",
+          "data_cutoff": "2004-06-18",
+          "luminosity_fb_inv": 0.49749773951,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-12-13",
+          "data_cutoff": "2004-11-27",
+          "luminosity_fb_inv": 2.580226128367,
+          "design_extension": false,
+          "first_crossing": 271,
+          "single_look_power": 0.003011111111111111,
+          "probability_discovery_by_seminar": 0.003011111111111111,
+          "mc_se": 0.00018263638194777605
+        },
+        {
+          "seminar": "2005-07-04",
+          "data_cutoff": "2005-06-18",
+          "luminosity_fb_inv": 5.262552153236,
+          "design_extension": false,
+          "first_crossing": 8829,
+          "single_look_power": 0.1007,
+          "probability_discovery_by_seminar": 0.10111111111111111,
+          "mc_se": 0.0010049193130738168
+        },
+        {
+          "seminar": "2005-12-13",
+          "data_cutoff": "2005-11-27",
+          "luminosity_fb_inv": 12.146764892959,
+          "design_extension": false,
+          "first_crossing": 71492,
+          "single_look_power": 0.8953666666666666,
+          "probability_discovery_by_seminar": 0.8954666666666666,
+          "mc_se": 0.0010198372177054945
+        },
+        {
+          "seminar": "2006-07-04",
+          "data_cutoff": "2006-06-18",
+          "luminosity_fb_inv": 15.26255215323527,
+          "design_extension": true,
+          "first_crossing": 8003,
+          "single_look_power": 0.9839555555555556,
+          "probability_discovery_by_seminar": 0.9843888888888889,
+          "mc_se": 0.000413217783862049
+        },
+        {
+          "seminar": "2006-12-13",
+          "data_cutoff": "2006-11-27",
+          "luminosity_fb_inv": 22.146764892958956,
+          "design_extension": true,
+          "first_crossing": 1400,
+          "single_look_power": 0.9999444444444444,
+          "probability_discovery_by_seminar": 0.9999444444444444,
+          "mc_se": 2.4844509595981466e-05
+        }
+      ]
+    },
+    {
+      "instrumental": "GEM electron transfer and maximal pair correlation",
+      "schedule": "ssc_plan",
+      "opportunities": [
+        {
+          "seminar": "2003-07-04",
+          "data_cutoff": "2003-06-18",
+          "luminosity_fb_inv": 7.040301e-06,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2003-12-13",
+          "data_cutoff": "2003-11-27",
+          "luminosity_fb_inv": 0.05,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-07-04",
+          "data_cutoff": "2004-06-18",
+          "luminosity_fb_inv": 0.152971195738,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-12-13",
+          "data_cutoff": "2004-11-27",
+          "luminosity_fb_inv": 0.6,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2005-07-04",
+          "data_cutoff": "2005-06-18",
+          "luminosity_fb_inv": 2.075279313678,
+          "design_extension": false,
+          "first_crossing": 76,
+          "single_look_power": 0.0008444444444444444,
+          "probability_discovery_by_seminar": 0.0008444444444444444,
+          "mc_se": 9.682351401876e-05
+        },
+        {
+          "seminar": "2005-12-13",
+          "data_cutoff": "2005-11-27",
+          "luminosity_fb_inv": 5.861596320526,
+          "design_extension": false,
+          "first_crossing": 14161,
+          "single_look_power": 0.15805555555555556,
+          "probability_discovery_by_seminar": 0.15818888888888888,
+          "mc_se": 0.001216393413702928
+        },
+        {
+          "seminar": "2006-07-04",
+          "data_cutoff": "2006-06-18",
+          "luminosity_fb_inv": 8.782326024868269,
+          "design_extension": true,
+          "first_crossing": 36243,
+          "single_look_power": 0.5584333333333333,
+          "probability_discovery_by_seminar": 0.5608888888888889,
+          "mc_se": 0.001654262316999052
+        },
+        {
+          "seminar": "2006-12-13",
+          "data_cutoff": "2006-11-27",
+          "luminosity_fb_inv": 15.666538764591955,
+          "design_extension": true,
+          "first_crossing": 38456,
+          "single_look_power": 0.9881444444444445,
+          "probability_discovery_by_seminar": 0.9881777777777778,
+          "mc_se": 0.0003602847220363142
+        }
+      ]
+    }
+  ],
+  "family": "161 tested masses and exactly eight seminar dates 2003\u20132006, with equal alpha allocation across all 1,288 opportunities. Every look uses its cumulative collision data, the same observed zero heavy-flavour controls and data frozen 16 days before the seminar.",
+  "scope": "Global false-positive probability bounded across all announced masses and looks in a single startup history. The probabilities of reaching the true 125 GeV rejection region are conservative lower bounds on discovery by each date. Each schedule is a distinct counterfactual. The instrumental null permits the listed envelope; injected signal and prompt collision background are nominal and heavy-flavour and instrumental truth are zero."
+}

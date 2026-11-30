@@ -1,0 +1,44 @@
+{
+  "channel": "diphoton",
+  "scope": "Uniform familywise size bound for all per-mass photon sideband fractions within the declared envelope; specified lepton rates; nominal injected signal.",
+  "guard_at_125": {
+    "mass_gev": 125.0,
+    "nominal_fraction": 0.1096992838150308,
+    "upper_fraction": 0.11278395784213112,
+    "nominal_test_signal_fraction": 0.12043815516920867,
+    "largest_closure": 0.3363572804145465,
+    "limiting_fraction_model": "born_mixture"
+  },
+  "robust_crossings": [
+    {
+      "target": 0.5,
+      "sufficient_global_fb_inv": 8.069207693908814,
+      "design_months": 9.683049232690577,
+      "threshold": 20.146402758973192,
+      "checked_power": 0.5048333333333334,
+      "mc_se": 0.002282070692051085,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-09-01",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      }
+    },
+    {
+      "target": 0.9,
+      "sufficient_global_fb_inv": 11.665014967911647,
+      "design_months": 13.998017961493977,
+      "threshold": 20.146402758973192,
+      "checked_power": 0.8973541666666667,
+      "mc_se": 0.0013852622061713239,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-11-17",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      }
+    }
+  ]
+}

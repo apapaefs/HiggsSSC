@@ -1,0 +1,217 @@
+{
+  "variants": [
+    {
+      "variant": "nominal",
+      "on_fb": 841.2075067945956,
+      "side_fb": 6827.096948255443,
+      "p_on": 0.10969928381503032,
+      "mc_se": 0.0006534790695619041,
+      "transfer_se": 1.056396006411291e-05,
+      "plus_one_se": 0.11036332684465634,
+      "closure_amplitude": 0.14557113301422778,
+      "shape_closure": 0.11127884290136678
+    },
+    {
+      "variant": "born_mixture",
+      "on_fb": 739.3955023718493,
+      "side_fb": 5950.593921498348,
+      "p_on": 0.11052267134140022,
+      "mc_se": 0.0006895337631306726,
+      "transfer_se": 4.762754779158855e-06,
+      "plus_one_se": 0.11121696785931005,
+      "closure_amplitude": 0.18212000579069454,
+      "shape_closure": 0.11278395784213113
+    },
+    {
+      "variant": "all_gluon",
+      "on_fb": 726.5201218354335,
+      "side_fb": 5848.5052892743515,
+      "p_on": 0.11049692988377449,
+      "mc_se": 0.0006999310826554341,
+      "transfer_se": 4.986156004207244e-06,
+      "plus_one_se": 0.11120184712243414,
+      "closure_amplitude": 0.14557113301422778,
+      "shape_closure": 0.11233693949434052
+    },
+    {
+      "variant": "positive_correlation",
+      "on_fb": 964.6300754910424,
+      "side_fb": 7881.763678423418,
+      "p_on": 0.10904218174374174,
+      "mc_se": 0.0006873654444072923,
+      "transfer_se": 1.4468925990447092e-05,
+      "plus_one_se": 0.10974401611413948,
+      "closure_amplitude": 0.14557113301422778,
+      "shape_closure": 0.11041272348270698
+    },
+    {
+      "variant": "jet_veto",
+      "on_fb": 1149.872492696371,
+      "side_fb": 9305.552114317969,
+      "p_on": 0.10997855523963553,
+      "mc_se": 0.0006298103743973212,
+      "transfer_se": 0.0,
+      "plus_one_se": 0.11060836561403285,
+      "closure_amplitude": 0.21101364114192658,
+      "shape_closure": 0.11165714201780465
+    },
+    {
+      "variant": "gem_fake_stress",
+      "on_fb": 1385.9384337778654,
+      "side_fb": 11405.30589570172,
+      "p_on": 0.10835055590203496,
+      "mc_se": 0.0008425918731277114,
+      "transfer_se": 1.5099358012513753e-05,
+      "plus_one_se": 0.10920824713317519,
+      "closure_amplitude": 0.3363572804145465,
+      "shape_closure": 0.11054037855099079
+    },
+    {
+      "variant": "all_quark",
+      "on_fb": 841.2075067945956,
+      "side_fb": 6827.096948255443,
+      "p_on": 0.10969928381503032,
+      "mc_se": 0.0006534790695619041,
+      "transfer_se": 1.056396006411291e-05,
+      "plus_one_se": 0.11036332684465634,
+      "closure_amplitude": 0.14557113301422778,
+      "shape_closure": 0.11127884290136678
+    },
+    {
+      "variant": "fixed_cone_prompt",
+      "on_fb": 932.3779274752038,
+      "side_fb": 7558.177755266775,
+      "p_on": 0.10981353427436653,
+      "mc_se": 0.0006327547723367161,
+      "transfer_se": 3.140274042582964e-05,
+      "plus_one_se": 0.11047769178712909,
+      "closure_amplitude": 0.14557113301422778,
+      "shape_closure": 0.11124018614753546
+    },
+    {
+      "variant": "mass_dependent_isolation",
+      "on_fb": 830.9988525520168,
+      "side_fb": 6772.030338668987,
+      "p_on": 0.10929839037203054,
+      "mc_se": 0.000648345172542497,
+      "transfer_se": 0.0002130065215519239,
+      "plus_one_se": 0.11015974206612497,
+      "closure_amplitude": 0.13174716273604292,
+      "shape_closure": 0.11074109505951481
+    }
+  ],
+  "true_p_on_nominal": 0.12043815516920867,
+  "channel": "diphoton",
+  "scenario": "simulated",
+  "scope": "Upper absolute on/total ratio across discrete variants; optional one MC plus transfer standard error. Conditional on the envelope and the injected nominal alternative.",
+  "envelopes": [
+    {
+      "field": "p_on",
+      "limiting_variant": "born_mixture",
+      "p0_ceiling": 0.11052267134140022,
+      "photon_signal_identifiable": true,
+      "tests": [
+        {
+          "target_power": 0.5,
+          "luminosity_fb_inv": 3.3162776837366903,
+          "design_months": 3.9795332204840284,
+          "achieved_power": 0.500087531541749,
+          "mass_hypotheses": 1
+        },
+        {
+          "target_power": 0.9,
+          "luminosity_fb_inv": 5.253193940505568,
+          "design_months": 6.3038327286066815,
+          "achieved_power": 0.9000108289290994,
+          "mass_hypotheses": 1
+        },
+        {
+          "target_power": 0.5,
+          "luminosity_fb_inv": 4.6203716555607866,
+          "design_months": 5.544445986672944,
+          "achieved_power": 0.5007373932395941,
+          "mass_hypotheses": 161
+        },
+        {
+          "target_power": 0.9,
+          "luminosity_fb_inv": 6.86733331050682,
+          "design_months": 8.240799972608183,
+          "achieved_power": 0.9002652838902916,
+          "mass_hypotheses": 161
+        }
+      ]
+    },
+    {
+      "field": "plus_one_se",
+      "limiting_variant": "born_mixture",
+      "p0_ceiling": 0.11121696785931005,
+      "photon_signal_identifiable": true,
+      "tests": [
+        {
+          "target_power": 0.5,
+          "luminosity_fb_inv": 3.847028320085341,
+          "design_months": 4.616433984102409,
+          "achieved_power": 0.5000460973169525,
+          "mass_hypotheses": 1
+        },
+        {
+          "target_power": 0.9,
+          "luminosity_fb_inv": 6.092710029988042,
+          "design_months": 7.31125203598565,
+          "achieved_power": 0.9000232011429807,
+          "mass_hypotheses": 1
+        },
+        {
+          "target_power": 0.5,
+          "luminosity_fb_inv": 5.357202783864736,
+          "design_months": 6.428643340637683,
+          "achieved_power": 0.5000120169908349,
+          "mass_hypotheses": 161
+        },
+        {
+          "target_power": 0.9,
+          "luminosity_fb_inv": 7.964637523230146,
+          "design_months": 9.557565027876175,
+          "achieved_power": 0.9002186935479471,
+          "mass_hypotheses": 161
+        }
+      ]
+    },
+    {
+      "field": "shape_closure",
+      "limiting_variant": "born_mixture",
+      "p0_ceiling": 0.11278395784213113,
+      "photon_signal_identifiable": true,
+      "tests": [
+        {
+          "target_power": 0.5,
+          "luminosity_fb_inv": 5.624926334906416,
+          "design_months": 6.749911601887699,
+          "achieved_power": 0.5000375160981748,
+          "mass_hypotheses": 1
+        },
+        {
+          "target_power": 0.9,
+          "luminosity_fb_inv": 8.902839642562483,
+          "design_months": 10.68340757107498,
+          "achieved_power": 0.9000148898784762,
+          "mass_hypotheses": 1
+        },
+        {
+          "target_power": 0.5,
+          "luminosity_fb_inv": 7.834525404596156,
+          "design_months": 9.401430485515387,
+          "achieved_power": 0.5000376273107724,
+          "mass_hypotheses": 161
+        },
+        {
+          "target_power": 0.9,
+          "luminosity_fb_inv": 11.639164980338714,
+          "design_months": 13.966997976406457,
+          "achieved_power": 0.9001424449582519,
+          "mass_hypotheses": 161
+        }
+      ]
+    }
+  ]
+}

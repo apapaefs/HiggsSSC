@@ -1,0 +1,13 @@
+{
+  "diphoton": {
+    "our_local_z": 3.127546395790854,
+    "published_local_z": 2.8,
+    "relative_signal_for_equal_z": 0.8934410915366272
+  },
+  "fourlepton": {
+    "our_local_z": 2.9801528449220256,
+    "published_local_z": 3.8,
+    "relative_signal_for_equal_z": 1.3428749889617957
+  },
+  "interpretation": "Effective channel signal scaling that matches the 125.5 GeV CMS local projection with the 125 GeV open-data reconstruction. Hypothetical SSC transfer of the method discrepancy."
+}

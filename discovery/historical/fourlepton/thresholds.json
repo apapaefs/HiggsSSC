@@ -1,0 +1,74 @@
+[
+  {
+    "mass_gev": 120,
+    "minimum_lepton_pt_gev": 5,
+    "ratio_to_10gev": 2.5022828921361784,
+    "paired_mc_se": 0.07212385436758291
+  },
+  {
+    "mass_gev": 120,
+    "minimum_lepton_pt_gev": 8,
+    "ratio_to_10gev": 1.6091512324375083,
+    "paired_mc_se": 0.03678718871440256
+  },
+  {
+    "mass_gev": 120,
+    "minimum_lepton_pt_gev": 12,
+    "ratio_to_10gev": 0.5622273059689149,
+    "paired_mc_se": 0.018474089087347642
+  },
+  {
+    "mass_gev": 120,
+    "minimum_lepton_pt_gev": 15,
+    "ratio_to_10gev": 0.19515464154589737,
+    "paired_mc_se": 0.014846324433673768
+  },
+  {
+    "mass_gev": 125,
+    "minimum_lepton_pt_gev": 5,
+    "ratio_to_10gev": 1.9740875381604008,
+    "paired_mc_se": 0.04229903446337028
+  },
+  {
+    "mass_gev": 125,
+    "minimum_lepton_pt_gev": 8,
+    "ratio_to_10gev": 1.4312215382077325,
+    "paired_mc_se": 0.024030094729878226
+  },
+  {
+    "mass_gev": 125,
+    "minimum_lepton_pt_gev": 12,
+    "ratio_to_10gev": 0.6347002590098377,
+    "paired_mc_se": 0.014684944675996224
+  },
+  {
+    "mass_gev": 125,
+    "minimum_lepton_pt_gev": 15,
+    "ratio_to_10gev": 0.25890337490743487,
+    "paired_mc_se": 0.013352249763039763
+  },
+  {
+    "mass_gev": 140,
+    "minimum_lepton_pt_gev": 5,
+    "ratio_to_10gev": 1.367134387885229,
+    "paired_mc_se": 0.015931259227812657
+  },
+  {
+    "mass_gev": 140,
+    "minimum_lepton_pt_gev": 8,
+    "ratio_to_10gev": 1.1630967507254188,
+    "paired_mc_se": 0.009749191719520984
+  },
+  {
+    "mass_gev": 140,
+    "minimum_lepton_pt_gev": 12,
+    "ratio_to_10gev": 0.8040396761981659,
+    "paired_mc_se": 0.008891284234294005
+  },
+  {
+    "mass_gev": 140,
+    "minimum_lepton_pt_gev": 15,
+    "ratio_to_10gev": 0.5152314797202009,
+    "paired_mc_se": 0.011220028643560831
+  }
+]

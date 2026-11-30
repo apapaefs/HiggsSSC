@@ -1,0 +1,61 @@
+"""Check discrete local calibration, sideband conditioning and shared-bin covariance."""
+import unittest
+
+import numpy as np
+from scipy.stats import binom,poisson
+
+from scan import Search
+from sideband_power import OnOff
+
+
+class CountTests(unittest.TestCase):
+    def test_two_channel_poisson_power(self):
+        model=object.__new__(Search)
+        model.anchor=0;model.b=np.array([[1.2,.7]]);model.true=np.array([[2.7,1.5]])
+        model.llr=np.log1p(model.true/model.b)
+        k=np.arange(45)
+        score=(model.llr[0,0]*k[:,None]+model.llr[0,1]*k).ravel()
+        order=np.argsort(-score,kind='stable')
+        p0=np.outer(poisson.pmf(k,1.2),poisson.pmf(k,.7)).ravel()[order]
+        p1=np.outer(poisson.pmf(k,3.9),poisson.pmf(k,2.2)).ravel()[order]
+        ref=p1[np.cumsum(p0)<=.01].sum()
+        self.assertAlmostEqual(model.unit_power(1.,.01),ref,places=10)
+
+    def test_unknown_normalization(self):
+        model=object.__new__(OnOff)
+        model.bb=np.array([1.,4.]);model.sb=np.array([2.,0.]);model.b4=0.
+        model.p0=.2;model.p1=3/7
+        self.assertAlmostEqual(model.power(1.,.1),sum(poisson.pmf(n,7)*binom.sf(
+            binom.isf(.1,n,.2),n,3/7) for n in range(80)),places=9)
+        for multiplier in (.5,1.,3.):
+            size=sum(poisson.pmf(n,5*multiplier)*binom.sf(binom.isf(.1,n,.2),n,.2) for n in range(100))
+            self.assertLessEqual(size,.1)
+
+    def test_empty_auxiliary_maximum(self):
+        from auxiliary_power import Auxiliary
+        m=object.__new__(Auxiliary);m.b4=.2;m.s4=1.;m.tau=7.;m.channel="fourlepton"
+        null,_,_,_=m.lepton_laws(2.,.05)
+        for fake in (0.,.2,3.):
+            model=poisson.pmf(np.arange(len(null)),2*(m.b4+fake))*np.exp(-m.tau*fake)
+            self.assertTrue(np.all(model<=null+1e-13))
+        self.assertIsNone(m.exposure(.5,1e-8)["luminosity_fb_inv"])
+
+    def test_sideband_local_null(self):
+        from sideband_scan import SidebandScan
+        b=np.array([1.4,2.2,.4]);w=np.array([.8,-.3,.95])
+        k=np.arange(30);ph=poisson.pmf(k,b[0]);off=poisson.pmf(k,b[1]);leps=poisson.pmf(k,b[2])
+        indicator=w[0]*k[:,None,None]+w[1]*k[None,:,None]+w[2]*k[None,None,:]>3.124
+        reference=np.sum(indicator*ph[:,None,None]*off[None,:,None]*leps[None,None,:])
+        self.assertAlmostEqual(SidebandScan.tail(b,3.124,w,0.),reference,places=12)
+
+    def test_scan_overlaps(self):
+        m=Search('diphoton','gem')
+        c=m.comp[0];i=m.anchor
+        # A common random Poisson mass spectrum gives this covariance between
+        # adjacent window counts. It must lie strictly between 0 and Var(N0).
+        shared=np.sum(c['b'][c['mask'][i]&c['mask'][i+1]])
+        self.assertGreater(shared,0.)
+        self.assertLess(shared,c['bw'][i])
+
+
+if __name__=='__main__':unittest.main()

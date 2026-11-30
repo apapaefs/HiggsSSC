@@ -1,0 +1,106 @@
+{
+  "scenario": "simulated_prefix",
+  "control_exposure_fb_inv": {
+    "bkg_zbb_ee": 6.216458322066002,
+    "bkg_zbb_mumu": 6.22120747415866,
+    "bkg_ttbar": 5.490958668626991
+  },
+  "power_truth": "zero heavy-flavour contribution; other specified backgrounds at nominal prediction",
+  "size_scope": "uniform in three nonnegative heavy-flavour rates and their shapes on the grid; rejection requires the three empty simulation controls",
+  "minimum_auxiliary_exposure": [
+    {
+      "mass_hypotheses": 1,
+      "requested_power": 0.5,
+      "necessary_simulation_exposure_fb_inv": 8.719672602084433,
+      "factor_over_current_least_exposure": 1.588005506562077
+    },
+    {
+      "mass_hypotheses": 1,
+      "requested_power": 0.9,
+      "necessary_simulation_exposure_fb_inv": 9.076293833525279,
+      "factor_over_current_least_exposure": 1.6529524954145753
+    },
+    {
+      "mass_hypotheses": 101,
+      "requested_power": 0.5,
+      "necessary_simulation_exposure_fb_inv": 11.519753073862265,
+      "factor_over_current_least_exposure": 2.097949332542102
+    },
+    {
+      "mass_hypotheses": 101,
+      "requested_power": 0.9,
+      "necessary_simulation_exposure_fb_inv": 11.876374305303111,
+      "factor_over_current_least_exposure": 2.1628963213946
+    }
+  ],
+  "tests": [
+    {
+      "channel": "fourlepton",
+      "mass_hypotheses": 1,
+      "target_power": 0.5,
+      "luminosity_fb_inv": null,
+      "design_months": null,
+      "empty_control_power_ceiling": 0.0024424695587388526,
+      "reason": "A signal-shaped heavy-flavour rate fits the unknown null"
+    },
+    {
+      "channel": "fourlepton",
+      "mass_hypotheses": 1,
+      "target_power": 0.9,
+      "luminosity_fb_inv": null,
+      "design_months": null,
+      "empty_control_power_ceiling": 0.0024424695587388526,
+      "reason": "A signal-shaped heavy-flavour rate fits the unknown null"
+    },
+    {
+      "channel": "fourlepton",
+      "mass_hypotheses": 101,
+      "target_power": 0.5,
+      "luminosity_fb_inv": null,
+      "design_months": null,
+      "empty_control_power_ceiling": 2.4182866918206475e-05,
+      "reason": "A signal-shaped heavy-flavour rate fits the unknown null"
+    },
+    {
+      "channel": "fourlepton",
+      "mass_hypotheses": 101,
+      "target_power": 0.9,
+      "luminosity_fb_inv": null,
+      "design_months": null,
+      "empty_control_power_ceiling": 2.4182866918206475e-05,
+      "reason": "A signal-shaped heavy-flavour rate fits the unknown null"
+    },
+    {
+      "channel": "combined",
+      "mass_hypotheses": 1,
+      "target_power": 0.5,
+      "luminosity_fb_inv": 2.0217697848538907,
+      "design_months": 2.426123741824669,
+      "achieved_power": 0.5000154723972189
+    },
+    {
+      "channel": "combined",
+      "mass_hypotheses": 1,
+      "target_power": 0.9,
+      "luminosity_fb_inv": 3.3674210356961227,
+      "design_months": 4.040905242835347,
+      "achieved_power": 0.9004422811399806
+    },
+    {
+      "channel": "combined",
+      "mass_hypotheses": 161,
+      "target_power": 0.5,
+      "luminosity_fb_inv": 2.9531370219375073,
+      "design_months": 3.5437644263250085,
+      "achieved_power": 0.500023217865596
+    },
+    {
+      "channel": "combined",
+      "mass_hypotheses": 161,
+      "target_power": 0.9,
+      "luminosity_fb_inv": 4.564493057346439,
+      "design_months": 5.477391668815727,
+      "achieved_power": 0.9003729218662133
+    }
+  ]
+}

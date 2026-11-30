@@ -1,0 +1,128 @@
+detector,channel,production,mass_gev,stage,acceptance,acceptance_mc_se,rate_fb,rate_mc_se_fb,denominator
+GEM,diphoton,gg_h,125,generated,1.0,0.0,514.8836191146205,0.0,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_h,125,fiducial,0.4592818114740943,0.009447253570152815,236.47668128530051,4.864236108893801,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_h,125,isolated,0.30477928358815637,0.006412012848553943,156.9258605650312,3.301440381272901,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_h,125,photon_id,0.22265414566224617,0.004695805693094741,114.64097232945119,2.4177934299196595,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_h,125,angular,0.1807569575042353,0.003925795449892691,93.06879645992832,2.0213277691444587,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_h,125,trigger,0.17858787401418508,0.003878685904493981,91.9519709024095,1.9970718359147261,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_h,125,window,0.17121108456417355,0.003742345466314708,88.15378285294102,1.926872377673309,inclusive production times physical diphoton branching fraction
+GEM,diphoton,vbf_h,125,generated,1.0,0.0,50.611011999999995,0.0,inclusive production times physical diphoton branching fraction
+GEM,diphoton,vbf_h,125,fiducial,0.46823133608717016,0.0038140120504170268,23.697661769483805,0.19303100965180073,inclusive production times physical diphoton branching fraction
+GEM,diphoton,vbf_h,125,isolated,0.3420983337373446,0.0031145518482659307,17.313942873960755,0.15763062096720917,inclusive production times physical diphoton branching fraction
+GEM,diphoton,vbf_h,125,photon_id,0.2503133849476652,0.002323912885121016,12.668613729346903,0.11761558291581435,inclusive production times physical diphoton branching fraction
+GEM,diphoton,vbf_h,125,angular,0.19652821968381684,0.0022014693725186446,9.94649208475629,0.11141859283017358,inclusive production times physical diphoton branching fraction
+GEM,diphoton,vbf_h,125,trigger,0.19416988104761157,0.002175051740048434,9.827134179739241,0.11008156971621215,inclusive production times physical diphoton branching fraction
+GEM,diphoton,vbf_h,125,window,0.18663515681831366,0.002150704041127448,9.445794161353556,0.10884930803394977,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wp_h,125,generated,1.0,0.0,7.424040221,0.0,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wp_h,125,fiducial,0.37576633801406545,0.004744671642155826,2.789704407114303,0.03522463310680297,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wp_h,125,isolated,0.23177071149481226,0.0035886476342097493,1.7206750841872733,0.026642264375369675,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wp_h,125,photon_id,0.16808269436580234,0.0026659207266425265,1.2478526834257666,0.019791902700591665,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wp_h,125,angular,0.1321632242575304,0.0024538143055048353,0.9811850926249487,0.01821721609893308,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wp_h,125,trigger,0.13057726556643984,0.0024243685338387754,0.9694108715134477,0.017998609505745868,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wp_h,125,window,0.12463221834975936,0.002382308676328306,0.9252746018610678,0.017686355431898615,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wm_h,125,generated,1.0,0.0,5.423264264,0.0,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wm_h,125,fiducial,0.43815054410863624,0.004889312150944079,2.3762061881165226,0.026516031863756,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wm_h,125,isolated,0.2692268545240748,0.003759842366596577,1.4600883790495416,0.020390618745036403,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wm_h,125,photon_id,0.19562622685547923,0.0027952400485808044,1.0609327252064775,0.015159325464769901,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wm_h,125,angular,0.15049629528388075,0.002585256012706005,0.8161811800774622,0.014020526546999607,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wm_h,125,trigger,0.14869033974047427,0.0025542329405535288,0.8063870059165331,0.01385228022843559,inclusive production times physical diphoton branching fraction
+GEM,diphoton,wm_h,125,window,0.14186396105437254,0.0025123420982112645,0.7693657503356665,0.01362509512017193,inclusive production times physical diphoton branching fraction
+GEM,diphoton,z_h,125,generated,1.0,0.0,7.275109606999999,0.0,inclusive production times physical diphoton branching fraction
+GEM,diphoton,z_h,125,fiducial,0.4156213845823733,0.004824207014444151,3.0236911278498657,0.035096634796939426,inclusive production times physical diphoton branching fraction
+GEM,diphoton,z_h,125,isolated,0.25947872266676103,0.003690409333120488,1.8877361480850419,0.026848132393147324,inclusive production times physical diphoton branching fraction
+GEM,diphoton,z_h,125,photon_id,0.18949617054857015,0.002745007783895621,1.3786054108476131,0.01997023249990881,inclusive production times physical diphoton branching fraction
+GEM,diphoton,z_h,125,angular,0.14849577947337933,0.0025359788301021558,1.0803230718457353,0.01844952395002481,inclusive production times physical diphoton branching fraction
+GEM,diphoton,z_h,125,trigger,0.14671383011969857,0.0025055470841409302,1.067359194983585,0.018228129662624517,inclusive production times physical diphoton branching fraction
+GEM,diphoton,z_h,125,window,0.14147076867438835,0.002474106625960386,1.0292153482927173,0.01799939688326676,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_z_h,125,generated,1.0,0.0,1.0425202,0.0,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_z_h,125,fiducial,0.5363333333333299,0.004071682480526299,0.5591383339333298,0.004244811233934774,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_z_h,125,isolated,0.3360346265720735,0.0032528936800098264,0.3503228861008434,0.00339120736986258,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_z_h,125,photon_id,0.2451646751600391,0.002426938266316774,0.255589126180779,0.0025301321667882165,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_z_h,125,angular,0.18064566072576255,0.0022593510833948706,0.18832675034895413,0.0023554191433310372,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_z_h,125,trigger,0.17847791279705233,0.002232238870394136,0.18606682934476557,0.002327154113611069,inclusive production times physical diphoton branching fraction
+GEM,diphoton,gg_z_h,125,window,0.17204100121087024,0.002208415833491057,0.17935621899055668,0.0023023181164142635,inclusive production times physical diphoton branching fraction
+GEM,diphoton,tt_h,125,generated,1.0,0.0,12.414115164,0.0,inclusive production times physical diphoton branching fraction
+GEM,diphoton,tt_h,125,fiducial,0.5615163956029294,0.008097907825793348,6.9707292014889495,0.10052836033685547,inclusive production times physical diphoton branching fraction
+GEM,diphoton,tt_h,125,isolated,0.2320528247301218,0.00582978683056856,2.880730490331239,0.07237164509624866,inclusive production times physical diphoton branching fraction
+GEM,diphoton,tt_h,125,photon_id,0.16869000915177496,0.004332376397816498,2.0941372006263483,0.05378261953628949,inclusive production times physical diphoton branching fraction
+GEM,diphoton,tt_h,125,angular,0.12173842828549392,0.0038668945074439545,1.5112748686204764,0.048004073742448305,inclusive production times physical diphoton branching fraction
+GEM,diphoton,tt_h,125,trigger,0.12027756714606797,0.0038204917733546282,1.4931395701970305,0.04742802485753894,inclusive production times physical diphoton branching fraction
+GEM,diphoton,tt_h,125,window,0.11570086048299788,0.0037574184582152507,1.4363238066098323,0.04664502545962344,inclusive production times physical diphoton branching fraction
+GEM,diphoton,combined,125,generated,1.0,0.0,599.0736805706205,0.0,sum of seven inclusive production rates times diphoton branching fraction
+GEM,diphoton,combined,125,fiducial,0.460534023211464,0.008128266472055019,275.8938123132873,4.869430512072772,sum of seven inclusive production rates times diphoton branching fraction
+GEM,diphoton,combined,125,isolated,0.30470268073348894,0.0055189781871088734,182.5393564267459,3.306274575540283,sum of seven inclusive production rates times diphoton branching fraction
+GEM,diphoton,combined,125,photon_id,0.22258815155770442,0.004042010177820933,133.34670320508508,2.4214619141310942,sum of seven inclusive production rates times diphoton branching fraction
+GEM,diphoton,combined,125,angular,0.17959824141451142,0.003380521040276684,107.59257950820219,2.025181181844976,sum of seven inclusive production rates times diphoton branching fraction
+GEM,diphoton,combined,125,trigger,0.17744306251753786,0.0033399547877933653,106.3014685541041,2.000879007662837,sum of seven inclusive production rates times diphoton branching fraction
+GEM,diphoton,combined,125,window,0.17016122731896174,0.0032228462366486773,101.93911274038443,1.930722356902296,sum of seven inclusive production rates times diphoton branching fraction
+GEM,fourlepton,gg_h,110,four_pt_eta,0.1736,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,110,four_outside_crack,0.1532,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,110,four_isolated,0.1052,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,110,ossf_windows,0.0233,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,110,lepton_id_and_trigger,0.011991738257768775,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,120,four_pt_eta,0.2012,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,120,four_outside_crack,0.1749,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,120,four_isolated,0.117,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,120,ossf_windows,0.0739,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,120,lepton_id_and_trigger,0.03847046790385078,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,125,four_pt_eta,0.2396,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,125,four_outside_crack,0.2089,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,125,four_isolated,0.1418,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,125,ossf_windows,0.11,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,125,lepton_id_and_trigger,0.05746357477431833,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,130,four_pt_eta,0.2832,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,130,four_outside_crack,0.2463,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,130,four_isolated,0.1666,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,130,ossf_windows,0.1417,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,130,lepton_id_and_trigger,0.07342591768986705,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,140,four_pt_eta,0.3602,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,140,four_outside_crack,0.3162,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,140,four_isolated,0.2193,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,140,ossf_windows,0.2029,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,140,lepton_id_and_trigger,0.10494778382958575,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,150,four_pt_eta,0.4092,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,150,four_outside_crack,0.3542,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,150,four_isolated,0.2395,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,150,ossf_windows,0.2301,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,150,lepton_id_and_trigger,0.11978162230641781,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,160,four_pt_eta,0.4454,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,160,four_outside_crack,0.387,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,160,four_isolated,0.2653,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,160,ossf_windows,0.2585,,,,unweighted direct four-lepton ggF sample with shower and detector response
+GEM,fourlepton,gg_h,160,lepton_id_and_trigger,0.13399761434085333,,,,unweighted direct four-lepton ggF sample with shower and detector response
+SDC,fourlepton,gg_h,110,all,1.0,0.0,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,110,two_trigger_leptons,0.5528000000000821,0.004972043443093533,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,110,four_fiducial_leptons,0.14190000000001224,0.003489475462014544,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,110,dilepton_windows,0.0033000000000001912,0.0005735076285456348,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,120,all,1.0,0.0,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,120,two_trigger_leptons,0.5759000000000721,0.004942056151037697,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,120,four_fiducial_leptons,0.1821000000000235,0.003859269231344797,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,120,dilepton_windows,0.06610000000000972,0.002484568171735647,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,125,all,1.0,0.0,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,125,two_trigger_leptons,0.596599999999918,0.004905796979083843,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,125,four_fiducial_leptons,0.21789999999998166,0.0041281907659403054,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,125,dilepton_windows,0.11269999999998889,0.0031622572634113053,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,130,all,1.0,0.0,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,130,two_trigger_leptons,0.6338000000000085,0.004817650464697848,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,130,four_fiducial_leptons,0.261000000000017,0.004391799175737007,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,130,dilepton_windows,0.16740000000001914,0.003733326130945917,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,140,all,1.0,0.0,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,140,two_trigger_leptons,0.6908999999999536,0.004621224837637547,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,140,four_fiducial_leptons,0.34380000000000016,0.004749753256749235,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,140,dilepton_windows,0.263100000000011,0.004403162386285676,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,150,all,1.0,0.0,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,150,two_trigger_leptons,0.7288999999998841,0.004445276031924722,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,150,four_fiducial_leptons,0.3965999999999564,0.004891916188979619,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,150,dilepton_windows,0.33469999999996985,0.004718854839894951,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,160,all,1.0,0.0,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,160,two_trigger_leptons,0.7604999999998568,0.004267783382506455,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,160,four_fiducial_leptons,0.4418999999999058,0.004966129176732616,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,gg_h,160,dilepton_windows,0.3962999999999158,0.004891281120523991,,,generated direct four-electron/muon ggF hard decays
+SDC,fourlepton,vbf_h,120,four_fiducial_leptons,0.26059999999999645,,,,inclusive VBF production with direct four-lepton decay
+SDC,fourlepton,vbf_h,120,dilepton_windows,0.08540000000000102,0.0039523876328113735,,,inclusive VBF production with direct four-lepton decay
+SDC,fourlepton,vbf_h,130,four_fiducial_leptons,0.32760000000000605,,,,inclusive VBF production with direct four-lepton decay
+SDC,fourlepton,vbf_h,130,dilepton_windows,0.2044000000000072,0.005702992898470347,,,inclusive VBF production with direct four-lepton decay
+SDC,fourlepton,vbf_h,140,four_fiducial_leptons,0.38419999999999055,,,,inclusive VBF production with direct four-lepton decay
+SDC,fourlepton,vbf_h,140,dilepton_windows,0.29079999999999806,0.00642238834079658,,,inclusive VBF production with direct four-lepton decay
+SDC,fourlepton,vbf_h,160,four_fiducial_leptons,0.47979999999996303,,,,inclusive VBF production with direct four-lepton decay
+SDC,fourlepton,vbf_h,160,dilepton_windows,0.4321999999999596,0.007005757061159742,,,inclusive VBF production with direct four-lepton decay

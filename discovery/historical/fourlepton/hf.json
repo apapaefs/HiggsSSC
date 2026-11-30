@@ -1,0 +1,88 @@
+{
+  "processes": {
+    "bkg_zbb_ee": {
+      "parent_lhe_sha256": "f4256602c47d4adba222e4f585e6be7dc9b5a1274a5994f8cb5a47231b309763",
+      "generated": 1000000,
+      "saved": 999942,
+      "effective_cross_section_fb_range": [
+        160863.30000000002,
+        160863.30000000002
+      ],
+      "windows_gev": {
+        "(120, 130)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        },
+        "(110, 160)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        },
+        "(100, 170)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        }
+      }
+    },
+    "bkg_zbb_mumu": {
+      "parent_lhe_sha256": "e81ce813e137a582940ab1680bf0b62c401ed1ea2b226577f74ab6c660eaa06a",
+      "generated": 1000000,
+      "saved": 999937,
+      "effective_cross_section_fb_range": [
+        160740.5,
+        160740.5
+      ],
+      "windows_gev": {
+        "(120, 130)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        },
+        "(110, 160)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        },
+        "(100, 170)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        }
+      }
+    },
+    "bkg_ttbar": {
+      "parent_lhe_sha256": "0a0a64253d205856382c1bd4b4df8d34a24454ae9d2143137e8f8e5ea92e577b",
+      "generated": 1000000,
+      "saved": 999883,
+      "effective_cross_section_fb_range": [
+        182117.56094861464,
+        182117.56094861464
+      ],
+      "windows_gev": {
+        "(120, 130)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        },
+        "(110, 160)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        },
+        "(100, 170)": {
+          "candidate_sources": 0,
+          "selected_fb": 0.0,
+          "source_mc_se_fb": 0.0
+        }
+      }
+    }
+  },
+  "joint_95_upper_fb": {
+    "(120, 130)": 0.5455754549147009,
+    "(110, 160)": 0.5455754549147009,
+    "(100, 170)": 0.5455754549147009
+  },
+  "bound": "One-sided Poisson on any possible accepted source, largest per-event rate over processes. Failed showers have zero response."
+}

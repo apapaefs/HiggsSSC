@@ -13,7 +13,7 @@ HERE=Path(__file__).resolve().parent
 CENTRES=(EDGES[:-1]+EDGES[1:])/2
 
 
-def scan_one(mass,degree,train,test,signal,width_ratio):
+def scan_one(mass,degree,train,test,signal,width_ratio,efficiency=None):
     lo=max(70.,mass-20.)
     hi=min(170.,mass+35.)
     central=np.abs(CENTRES-mass)<5.
@@ -22,7 +22,10 @@ def scan_one(mass,degree,train,test,signal,width_ratio):
     y,train_cov,_=train
     x=(CENTRES-mass)/25.
     z=np.diff(np.clip(EDGES,91.1876-10.,91.1876+10.))
-    basis=np.column_stack([*[x**k for k in range(degree+1)],z])
+    terms=[x**k for k in range(degree+1)]
+    if efficiency is None:
+        terms.append(z)
+    basis=np.column_stack(terms)
     # The independent same-sign MC weights can lead to correlated neighbouring
     # bins. Whiten the fit by the exported source-collision covariance.
     iss=np.ix_(side,side)
@@ -35,7 +38,8 @@ def scan_one(mass,degree,train,test,signal,width_ratio):
     X=B[side]
     pars=np.linalg.lstsq(X,np.log(np.maximum(y[side],1.e-3)),rcond=None)[0]
     def curve(b):
-        return np.exp(np.clip(B@b,-50,50))
+        smooth=np.exp(np.clip(B@b,-50,50))
+        return smooth if efficiency is None else smooth*efficiency
     def solve(obs,b):
         return least_squares(lambda a: W@(curve(a)[side]-obs),b,
             jac=lambda a: W@(curve(a)[side,None]*X),max_nfev=250,ftol=1.e-11,xtol=1.e-11,gtol=1.e-11).x

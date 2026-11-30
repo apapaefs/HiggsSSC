@@ -1,0 +1,37 @@
+experiment,mass_gev,quantity,model,reference,calculated,ratio,mc_se
+SDC,120,four-lepton fiducial acceptance,ggF+VBF hard events,0.17,0.19356299717087855,1.1386058657110503,
+SDC,160,four-lepton fiducial acceptance,ggF+VBF hard events,0.42,0.44848778908509285,1.0678280692502211,
+SDC,120,signal events / 10 fb^-1,"ggF+VBF, parametrized ID, isolation and Gaussian window",3.6,2.950660565639058,0.8196279348997383,0.11585989063172535
+SDC,120,background events / 10 fb^-1,prompt qq/gg continuum vs historical total,1.75,0.6234909479183778,0.35628054166764445,0.03287706821251064
+SDC,120,reducible-background component / 10 fb^-1,Zbb and dileptonic tt,,0.20223384544252787,,0.11815112383491498
+SDC,120,reducible-background component / 10 fb^-1,ttZ,,0.0,,0.0
+SDC,120,total background events / 10 fb^-1,"qq and gg neutral-current, Zbb, dileptonic tt and ttZ, SDC isolation factors",1.75,0.8257247933609057,0.47184273906337465,0.12264008185623285
+SDC,130,signal events / 10 fb^-1,"ggF+VBF, parametrized ID, isolation and Gaussian window",18,16.13089726648776,0.89616095924932,0.37792961399092523
+SDC,130,background events / 10 fb^-1,prompt qq/gg continuum vs historical total,3.5,1.4577795978861554,0.41650845653890156,0.0498347357808783
+SDC,130,reducible-background component / 10 fb^-1,Zbb and dileptonic tt,,0.2895550006420796,,0.1462245340850063
+SDC,130,reducible-background component / 10 fb^-1,ttZ,,0.003474364827816376,,0.0034742788558050214
+SDC,130,total background events / 10 fb^-1,"qq and gg neutral-current, Zbb, dileptonic tt and ttZ, SDC isolation factors",3.5,1.7508089633560515,0.5002311323874433,0.15452244455837155
+GEM,140,four-lepton significance / 10 fb^-1,"Table 22 rounded rates, Poisson tail interpolated by Eq. 10, product over flavours",11.0,10.966973730641092,0.9969976118764629,
+GEM,150,four-lepton significance / 10 fb^-1,"Table 22 rounded rates, Poisson tail interpolated by Eq. 10, product over flavours",13.0,13.729466472251213,1.0561128055577855,
+GEM,160,four-lepton significance / 10 fb^-1,"Table 22 rounded rates, Poisson tail interpolated by Eq. 10, product over flavours",8.1,8.434058587527465,1.0412418009293167,
+GEM,140,4e mass width [GeV],central 68% of ggF MC vs reported resolution,1.05,1.1528291089586986,1.09793248472257,0.05827303509599785
+GEM,140,4e accepted signal [fb],Born ggF shower vs historical signal,1.2,0.7653004849154501,0.6377504040962084,0.03686322723980134
+GEM,140,4mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.59,1.4144523218056406,0.8895926552236733,0.05970816364764694
+GEM,140,4mu accepted signal [fb],Born ggF shower vs historical signal,0.81,0.7207018104025471,0.889755321484626,0.028944081224517967
+GEM,140,2e2mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.36,1.2562963893507373,0.9237473451108362,0.048913007939829424
+GEM,140,2e2mu accepted signal [fb],Born ggF shower vs historical signal,1.9,1.4122212273634172,0.7432743301912722,0.04515785531603818
+GEM,150,4e mass width [GeV],central 68% of ggF MC vs reported resolution,1.06,1.1705322907510265,1.1042757459915344,0.06136349555526381
+GEM,150,4e accepted signal [fb],Born ggF shower vs historical signal,1.7,1.0072191944484727,0.592481879087337,0.04366849025011594
+GEM,150,4mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.62,1.4924437790854626,0.9212615920280632,0.06271484105435289
+GEM,150,4mu accepted signal [fb],Born ggF shower vs historical signal,1.1,0.8415721221019735,0.7650655655472486,0.032296573880021606
+GEM,150,2e2mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.46,1.4365556440398564,0.9839422219451072,0.05064397242067069
+GEM,150,2e2mu accepted signal [fb],Born ggF shower vs historical signal,2.6,1.6782166331245538,0.645467935817136,0.05083171613135516
+GEM,160,4e mass width [GeV],central 68% of ggF MC vs reported resolution,1.13,1.2203112656697783,1.0799214740440517,0.06128057153131215
+GEM,160,4e accepted signal [fb],Born ggF shower vs historical signal,0.86,0.49786731824694364,0.5789154863336554,0.020744471593622492
+GEM,160,4mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.73,1.5747990303817403,0.910288456868058,0.06242691743221555
+GEM,160,4mu accepted signal [fb],Born ggF shower vs historical signal,0.56,0.44871803757042394,0.8012822099471856,0.015934444724471877
+GEM,160,2e2mu mass width [GeV],central 68% of ggF MC vs reported resolution,1.56,1.4634024434672313,0.9380784894020713,0.04692933220825598
+GEM,160,2e2mu accepted signal [fb],Born ggF shower vs historical signal,1.4,0.8547396923095643,0.6105283516496888,0.024511341722437283
+GEM,140,4e continuum density [fb/GeV],Pending archive projection,0.025,,,
+GEM,140,4mu continuum density [fb/GeV],Pending archive projection,0.016,,,
+GEM,140,2e2mu continuum density [fb/GeV],Pending archive projection,0.038,,,

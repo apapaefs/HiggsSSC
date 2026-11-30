@@ -1,0 +1,368 @@
+[
+  {
+    "sample": "bkg_qq_4e",
+    "hard_events": 1000000,
+    "lhe_sha256_from_archive": "fb2dda8b454aac8719f2c06e79bc3b94e55eab046eadc64a376aaf100320e7bd",
+    "selected_at_10fb": [
+      {
+        "mass_gev": 120,
+        "resolution_scale": 0.8,
+        "expected_events": 0.12052613904579497,
+        "mc_error_events": 0.012311439780747516
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.0,
+        "expected_events": 0.1515759271046761,
+        "mc_error_events": 0.013813872552456636
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.2,
+        "expected_events": 0.18186756761391243,
+        "mc_error_events": 0.015113540306528707
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 0.8,
+        "expected_events": 0.2965684456182943,
+        "mc_error_events": 0.018439894809339233
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.0,
+        "expected_events": 0.3692264157248886,
+        "mc_error_events": 0.020595181491703477
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.2,
+        "expected_events": 0.4418575366920846,
+        "mc_error_events": 0.022564424512703535
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 0.8,
+        "expected_events": 0.42386316459755136,
+        "mc_error_events": 0.022120239742483595
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.0,
+        "expected_events": 0.5254518115024198,
+        "mc_error_events": 0.024622655595603955
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.2,
+        "expected_events": 0.6249798280542982,
+        "mc_error_events": 0.02687199493371533
+      }
+    ]
+  },
+  {
+    "sample": "bkg_qq_4mu",
+    "hard_events": 1000000,
+    "lhe_sha256_from_archive": "792f5e593bc58dc73eea652d49b42eda2c3112fc0642e20f2bf39ecc7e55b84d",
+    "selected_at_10fb": [
+      {
+        "mass_gev": 120,
+        "resolution_scale": 0.8,
+        "expected_events": 0.14308403123023536,
+        "mc_error_events": 0.012898236427964317
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.0,
+        "expected_events": 0.1765132765463727,
+        "mc_error_events": 0.014298898308225406
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.2,
+        "expected_events": 0.20952501659224115,
+        "mc_error_events": 0.015538783580316955
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 0.8,
+        "expected_events": 0.29615971207504616,
+        "mc_error_events": 0.018347993723466835
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.0,
+        "expected_events": 0.36395945534733226,
+        "mc_error_events": 0.020412464067807726
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.2,
+        "expected_events": 0.4319387266760299,
+        "mc_error_events": 0.02229492314490394
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 0.8,
+        "expected_events": 0.38911204930409765,
+        "mc_error_events": 0.020981885497356342
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.0,
+        "expected_events": 0.4884956388109711,
+        "mc_error_events": 0.023504449304520975
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.2,
+        "expected_events": 0.5863176013060253,
+        "mc_error_events": 0.025824286568937708
+      }
+    ]
+  },
+  {
+    "sample": "bkg_qq_2e2mu",
+    "hard_events": 1000000,
+    "lhe_sha256_from_archive": "3c5f05df8b8d7e661480eb8d31c07cea532f508aaf8014a73a65a103677b9498",
+    "selected_at_10fb": [
+      {
+        "mass_gev": 120,
+        "resolution_scale": 0.8,
+        "expected_events": 0.21880695109673212,
+        "mc_error_events": 0.021976193549098234
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.0,
+        "expected_events": 0.26962365506041064,
+        "mc_error_events": 0.02465339288219182
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.2,
+        "expected_events": 0.31859354915873045,
+        "mc_error_events": 0.02704791916931647
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 0.8,
+        "expected_events": 0.5532326814860615,
+        "mc_error_events": 0.03462906506614392
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.0,
+        "expected_events": 0.6821159706746722,
+        "mc_error_events": 0.038695862427027605
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.2,
+        "expected_events": 0.8065575786690706,
+        "mc_error_events": 0.04237162211902952
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 0.8,
+        "expected_events": 0.6598515337868363,
+        "mc_error_events": 0.03773060950468486
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.0,
+        "expected_events": 0.8272846915373808,
+        "mc_error_events": 0.04226576247412484
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.2,
+        "expected_events": 0.9946330084550419,
+        "mc_error_events": 0.04638233315036048
+      }
+    ]
+  },
+  {
+    "sample": "bkg_gg_4e",
+    "hard_events": 2000,
+    "lhe_sha256_from_archive": "118ffffbd3667aa653a30215e242556e3b90aa5f0d2f16de22b9ee658cf754f3",
+    "selected_at_10fb": [
+      {
+        "mass_gev": 120,
+        "resolution_scale": 0.8,
+        "expected_events": 0.008166756835508365,
+        "mc_error_events": 0.004623909728481921
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.0,
+        "expected_events": 0.009832895996198066,
+        "mc_error_events": 0.004938085537963502
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.2,
+        "expected_events": 0.011889036155335084,
+        "mc_error_events": 0.00528721956141014
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 0.8,
+        "expected_events": 0.007986095843292249,
+        "mc_error_events": 0.004308517685562927
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.0,
+        "expected_events": 0.01035635167885548,
+        "mc_error_events": 0.00481979574968653
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.2,
+        "expected_events": 0.01331815383683618,
+        "mc_error_events": 0.005324463541610084
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 0.8,
+        "expected_events": 0.021101020502461064,
+        "mc_error_events": 0.007029555481340604
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.0,
+        "expected_events": 0.026545626448260688,
+        "mc_error_events": 0.007834174234505416
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.2,
+        "expected_events": 0.031684443886788316,
+        "mc_error_events": 0.00860269190177469
+      }
+    ]
+  },
+  {
+    "sample": "bkg_gg_4mu",
+    "hard_events": 2000,
+    "lhe_sha256_from_archive": "3999e79d1b6c45b46840474909c6d564305919d4b796e2266f8c1bd5da8b04d1",
+    "selected_at_10fb": [
+      {
+        "mass_gev": 120,
+        "resolution_scale": 0.8,
+        "expected_events": 0.004914683990476549,
+        "mc_error_events": 0.002952794003063372
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.0,
+        "expected_events": 0.006657592427129159,
+        "mc_error_events": 0.003708540241881985
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.2,
+        "expected_events": 0.008004853824808287,
+        "mc_error_events": 0.004252756309937319
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 0.8,
+        "expected_events": 0.0118151133344008,
+        "mc_error_events": 0.00541155103505318
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.0,
+        "expected_events": 0.014069046474132686,
+        "mc_error_events": 0.005891446195279513
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.2,
+        "expected_events": 0.01618668532416867,
+        "mc_error_events": 0.006328708435048309
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 0.8,
+        "expected_events": 0.023131490157828827,
+        "mc_error_events": 0.007643235936222822
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.0,
+        "expected_events": 0.02751320147531788,
+        "mc_error_events": 0.008255812612767515
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.2,
+        "expected_events": 0.03206953345397539,
+        "mc_error_events": 0.008840334282459492
+      }
+    ]
+  },
+  {
+    "sample": "bkg_gg_2e2mu",
+    "hard_events": 2000,
+    "lhe_sha256_from_archive": "fe09e054d5c703b6c01e7b3ba1231fdbfe903b25d1a14a9ea78787cb69328ea3",
+    "selected_at_10fb": [
+      {
+        "mass_gev": 120,
+        "resolution_scale": 0.8,
+        "expected_events": 0.006710355395684658,
+        "mc_error_events": 0.005818918488231709
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.0,
+        "expected_events": 0.009287600783591157,
+        "mc_error_events": 0.00630018304622833
+      },
+      {
+        "mass_gev": 120,
+        "resolution_scale": 1.2,
+        "expected_events": 0.012323900429181977,
+        "mc_error_events": 0.007097612291954586
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 0.8,
+        "expected_events": 0.014724736712184895,
+        "mc_error_events": 0.00833438330320346
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.0,
+        "expected_events": 0.01805235798627415,
+        "mc_error_events": 0.009346730018685022
+      },
+      {
+        "mass_gev": 130,
+        "resolution_scale": 1.2,
+        "expected_events": 0.02127746882291413,
+        "mc_error_events": 0.010185097884637425
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 0.8,
+        "expected_events": 0.04205661521821876,
+        "mc_error_events": 0.0142119473895294
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.0,
+        "expected_events": 0.05030748398739744,
+        "mc_error_events": 0.015795732322882727
+      },
+      {
+        "mass_gev": 140,
+        "resolution_scale": 1.2,
+        "expected_events": 0.05844896527770697,
+        "mc_error_events": 0.01702058609319926
+      }
+    ]
+  }
+]

@@ -16,6 +16,7 @@ def main():
     p.add_argument("plugin",type=Path)
     p.add_argument("binary",type=Path)
     p.add_argument("--workers",type=int,default=10)
+    p.add_argument("--keep-all-roots",action="store_true",help="Write complete particle-level ROOT trees for all response shards")
     p.add_argument("--modes",nargs="+",choices=MODES,default=MODES)
     args=p.parse_args()
     jobs=[]
@@ -31,7 +32,7 @@ def main():
                  "--hard",str(source),"--out",str(target),"--plugin",str(args.plugin),
                  "--response",str(args.binary),"--repo",str(GEN.parents[5]),"--events",str(count),
                  "--start",str(start),"--seed",str(6300000+10000*MODES.index(mode)+start//1000)]
-        if start==0:
+        if start==0 or args.keep_all_roots:
             command.append("--keep-root")
         subprocess.run(command,check=True)
     with ThreadPoolExecutor(args.workers) as pool:

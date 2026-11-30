@@ -1,0 +1,254 @@
+[
+  {
+    "mass_gev": 110,
+    "events": 10000,
+    "flavours": {
+      "4e": 2753,
+      "4mu": 2758,
+      "2e2mu": 4489
+    },
+    "lhe_sha256": "39c89de0c1391c1a0b7081552b427af3fea21f48db45620e2b48a572009bf34b",
+    "efficiencies": {
+      "all": {
+        "value": 1.0,
+        "mc_error": 0.0
+      },
+      "two_trigger_leptons": {
+        "value": 0.5528000000000821,
+        "mc_error": 0.004972043443093533
+      },
+      "four_fiducial_leptons": {
+        "value": 0.14190000000001224,
+        "mc_error": 0.003489475462014544
+      },
+      "dilepton_windows": {
+        "value": 0.0033000000000001912,
+        "mc_error": 0.0005735076285456348
+      }
+    },
+    "generated_xsec_pb": 0.0019324099999999999,
+    "generated_xsec_error_pb": 5.229378166545904e-06,
+    "width_corrected_born_ggf_4l_fb": 2.7410070921985814,
+    "sdc_prompt_efficiency_and_window": 0.4343609734720747,
+    "sdc_ggf_signal_events_10fb": 0.039289354792423084,
+    "sdc_ggf_signal_mc_error": 0.006828932194512476,
+    "sdc_historical_signal_events_10fb": null,
+    "sdc_historical_background_events_10fb": null
+  },
+  {
+    "mass_gev": 120,
+    "events": 10000,
+    "flavours": {
+      "4e": 2667,
+      "4mu": 2657,
+      "2e2mu": 4676
+    },
+    "lhe_sha256": "a1b0e448608ae90ac63acf8750f15322699c782fbfb8fc8a3b362268690fd2b0",
+    "efficiencies": {
+      "all": {
+        "value": 1.0,
+        "mc_error": 0.0
+      },
+      "two_trigger_leptons": {
+        "value": 0.5759000000000721,
+        "mc_error": 0.004942056151037697
+      },
+      "four_fiducial_leptons": {
+        "value": 0.1821000000000235,
+        "mc_error": 0.003859269231344797
+      },
+      "dilepton_windows": {
+        "value": 0.06610000000000972,
+        "mc_error": 0.002484568171735647
+      }
+    },
+    "generated_xsec_pb": 0.0073021100000000005,
+    "generated_xsec_error_pb": 1.8953547630164675e-05,
+    "width_corrected_born_ggf_4l_fb": 8.417417867435159,
+    "sdc_prompt_efficiency_and_window": 0.4343609734720747,
+    "sdc_ggf_signal_events_10fb": 2.4167467583728204,
+    "sdc_ggf_signal_mc_error": 0.09105705850590977,
+    "sdc_historical_signal_events_10fb": 3.6,
+    "sdc_historical_background_events_10fb": 1.75
+  },
+  {
+    "mass_gev": 125,
+    "events": 10000,
+    "flavours": {
+      "4e": 2641,
+      "4mu": 2630,
+      "2e2mu": 4729
+    },
+    "lhe_sha256": "1bac9ab19b7432a996500575c50c195f269f15b9dce224a539a5a57589e16967",
+    "efficiencies": {
+      "all": {
+        "value": 1.0,
+        "mc_error": 0.0
+      },
+      "two_trigger_leptons": {
+        "value": 0.596599999999918,
+        "mc_error": 0.004905796979083843
+      },
+      "four_fiducial_leptons": {
+        "value": 0.21789999999998166,
+        "mc_error": 0.0041281907659403054
+      },
+      "dilepton_windows": {
+        "value": 0.11269999999998889,
+        "mc_error": 0.0031622572634113053
+      }
+    },
+    "generated_xsec_pb": 0.01305804,
+    "generated_xsec_error_pb": 2.8811908172415447e-05,
+    "width_corrected_born_ggf_4l_fb": 12.960833746898265,
+    "sdc_prompt_efficiency_and_window": 0.4343609734720747,
+    "sdc_ggf_signal_events_10fb": 6.344649769452502,
+    "sdc_ggf_signal_mc_error": 0.178574545674349,
+    "sdc_historical_signal_events_10fb": null,
+    "sdc_historical_background_events_10fb": null
+  },
+  {
+    "mass_gev": 130,
+    "events": 10000,
+    "flavours": {
+      "4e": 2605,
+      "4mu": 2592,
+      "2e2mu": 4803
+    },
+    "lhe_sha256": "f5af0170428531d5ac1a44bb38ec9bfa44362b52dccf3f9673f220b16d446785",
+    "efficiencies": {
+      "all": {
+        "value": 1.0,
+        "mc_error": 0.0
+      },
+      "two_trigger_leptons": {
+        "value": 0.6338000000000085,
+        "mc_error": 0.004817650464697848
+      },
+      "four_fiducial_leptons": {
+        "value": 0.261000000000017,
+        "mc_error": 0.004391799175737007
+      },
+      "dilepton_windows": {
+        "value": 0.16740000000001914,
+        "mc_error": 0.003733326130945917
+      }
+    },
+    "generated_xsec_pb": 0.0220947,
+    "generated_xsec_error_pb": 4.420412705037506e-05,
+    "width_corrected_born_ggf_4l_fb": 18.147597535934292,
+    "sdc_prompt_efficiency_and_window": 0.4343609734720747,
+    "sdc_ggf_signal_events_10fb": 13.195486012781757,
+    "sdc_ggf_signal_mc_error": 0.2954652398415671,
+    "sdc_historical_signal_events_10fb": 18,
+    "sdc_historical_background_events_10fb": 3.5
+  },
+  {
+    "mass_gev": 140,
+    "events": 10000,
+    "flavours": {
+      "4e": 2553,
+      "4mu": 2591,
+      "2e2mu": 4856
+    },
+    "lhe_sha256": "08987e7fb306450e46321fc2d03b5bdf3a5a1951c0a880449ac511b411aa7d3e",
+    "efficiencies": {
+      "all": {
+        "value": 1.0,
+        "mc_error": 0.0
+      },
+      "two_trigger_leptons": {
+        "value": 0.6908999999999536,
+        "mc_error": 0.004621224837637547
+      },
+      "four_fiducial_leptons": {
+        "value": 0.34380000000000016,
+        "mc_error": 0.004749753256749235
+      },
+      "dilepton_windows": {
+        "value": 0.263100000000011,
+        "mc_error": 0.004403162386285676
+      }
+    },
+    "generated_xsec_pb": 0.0560602,
+    "generated_xsec_error_pb": 0.00012759196627117595,
+    "width_corrected_born_ggf_4l_fb": 27.615862068965516,
+    "sdc_prompt_efficiency_and_window": 0.4343609734720747,
+    "sdc_ggf_signal_events_10fb": 31.559509936699907,
+    "sdc_ggf_signal_mc_error": 0.5330322835563305,
+    "sdc_historical_signal_events_10fb": null,
+    "sdc_historical_background_events_10fb": null
+  },
+  {
+    "mass_gev": 150,
+    "events": 10000,
+    "flavours": {
+      "4e": 2585,
+      "4mu": 2534,
+      "2e2mu": 4881
+    },
+    "lhe_sha256": "8c9b21fd40e7e37261be6a2abe5e5b1ef6f3ef8d8ce2eb1fd3c51ad272e275f9",
+    "efficiencies": {
+      "all": {
+        "value": 1.0,
+        "mc_error": 0.0
+      },
+      "two_trigger_leptons": {
+        "value": 0.7288999999998841,
+        "mc_error": 0.004445276031924722
+      },
+      "four_fiducial_leptons": {
+        "value": 0.3965999999999564,
+        "mc_error": 0.004891916188979619
+      },
+      "dilepton_windows": {
+        "value": 0.33469999999996985,
+        "mc_error": 0.004718854839894951
+      }
+    },
+    "generated_xsec_pb": 0.127351,
+    "generated_xsec_error_pb": 0.00031479512898051646,
+    "width_corrected_born_ggf_4l_fb": 29.445317919075144,
+    "sdc_prompt_efficiency_and_window": 0.4343609734720747,
+    "sdc_ggf_signal_events_10fb": 42.807785110135654,
+    "sdc_ggf_signal_mc_error": 0.6127425137701485,
+    "sdc_historical_signal_events_10fb": null,
+    "sdc_historical_background_events_10fb": null
+  },
+  {
+    "mass_gev": 160,
+    "events": 10000,
+    "flavours": {
+      "4e": 2574,
+      "4mu": 2553,
+      "2e2mu": 4873
+    },
+    "lhe_sha256": "638ac815540f301ccc74aafccd2c98ec1b3e9d18e0d8f25c2d869b1098e14f8f",
+    "efficiencies": {
+      "all": {
+        "value": 1.0,
+        "mc_error": 0.0
+      },
+      "two_trigger_leptons": {
+        "value": 0.7604999999998568,
+        "mc_error": 0.004267783382506455
+      },
+      "four_fiducial_leptons": {
+        "value": 0.4418999999999058,
+        "mc_error": 0.004966129176732616
+      },
+      "dilepton_windows": {
+        "value": 0.3962999999999158,
+        "mc_error": 0.004891281120523991
+      }
+    },
+    "generated_xsec_pb": 0.27860542,
+    "generated_xsec_error_pb": 0.0006578079633227998,
+    "width_corrected_born_ggf_4l_fb": 13.442963570566947,
+    "sdc_prompt_efficiency_and_window": 0.4343609734720747,
+    "sdc_ggf_signal_events_10fb": 23.14034831795361,
+    "sdc_ggf_signal_mc_error": 0.2907856718548507,
+    "sdc_historical_signal_events_10fb": null,
+    "sdc_historical_background_events_10fb": null
+  }
+]

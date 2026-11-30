@@ -1,0 +1,58 @@
+[
+  {
+    "mass_gev": 120,
+    "events": 5000,
+    "br_4l": 7.66e-05,
+    "vbf_lo_pb": 18.7903,
+    "vbf_integration_error_pb": 0.07545041,
+    "ggf_decay_lhe_sha256": "a1b0e448608ae90ac63acf8750f15322699c782fbfb8fc8a3b362268690fd2b0",
+    "vbf_lhe_sha256": "1e1862673133cd9a7d96ad581598e5107f67e8b87a1b8e68fa9a1210d2566ca2",
+    "fiducial_acceptance": 0.26059999999999645,
+    "pair_selection_acceptance": 0.08540000000000102,
+    "pair_selection_mc_se": 0.0039523876328113735,
+    "sdc_vbf_signal_events_10fb": 0.5339138072662376,
+    "sdc_vbf_signal_mc_error": 0.02480283212581558
+  },
+  {
+    "mass_gev": 130,
+    "events": 5000,
+    "br_4l": 0.000188,
+    "vbf_lo_pb": 17.5865,
+    "vbf_integration_error_pb": 0.05763571,
+    "ggf_decay_lhe_sha256": "f5af0170428531d5ac1a44bb38ec9bfa44362b52dccf3f9673f220b16d446785",
+    "vbf_lhe_sha256": "b81a80d0ad3785a22fd401fbc5501adf8acfb6d23dc5eea01afd735dd00eb786",
+    "fiducial_acceptance": 0.32760000000000605,
+    "pair_selection_acceptance": 0.2044000000000072,
+    "pair_selection_mc_se": 0.005702992898470347,
+    "sdc_vbf_signal_events_10fb": 2.9354112537060044,
+    "sdc_vbf_signal_mc_error": 0.08246437414935814
+  },
+  {
+    "mass_gev": 140,
+    "events": 5000,
+    "br_4l": 0.000321,
+    "vbf_lo_pb": 16.6223,
+    "vbf_integration_error_pb": 0.07074891,
+    "ggf_decay_lhe_sha256": "08987e7fb306450e46321fc2d03b5bdf3a5a1951c0a880449ac511b411aa7d3e",
+    "vbf_lhe_sha256": "c8f326320deb52ac77377f63921bb61e56ef0c7e9e08de28b2f957dc3407b842",
+    "fiducial_acceptance": 0.38419999999999055,
+    "pair_selection_acceptance": 0.29079999999999806,
+    "pair_selection_mc_se": 0.00642238834079658,
+    "sdc_vbf_signal_events_10fb": 6.739712152614289,
+    "sdc_vbf_signal_mc_error": 0.15158715384630156
+  },
+  {
+    "mass_gev": 160,
+    "events": 5000,
+    "br_4l": 0.000191,
+    "vbf_lo_pb": 14.8077,
+    "vbf_integration_error_pb": 0.04522723,
+    "ggf_decay_lhe_sha256": "638ac815540f301ccc74aafccd2c98ec1b3e9d18e0d8f25c2d869b1098e14f8f",
+    "vbf_lhe_sha256": "79b1314bb75f570953731c09d469c583dea0f43ca1179b75736bf6be69cdc03d",
+    "fiducial_acceptance": 0.47979999999996303,
+    "pair_selection_acceptance": 0.4321999999999596,
+    "pair_selection_mc_se": 0.007005757061159742,
+    "sdc_vbf_signal_events_10fb": 5.309535571444933,
+    "sdc_vbf_signal_mc_error": 0.08757957903992217
+  }
+]

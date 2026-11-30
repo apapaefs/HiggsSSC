@@ -1,0 +1,26 @@
+[
+  {
+    "sample": "ttz",
+    "mass_gev": 120,
+    "events_10fb": 0.0,
+    "source_mc_error": 0.0,
+    "source_sha256": "5a3033619195a4c08bbd119233b9cecea1785d821cf5a39c0bf95a1b6901da68",
+    "generated": 2500
+  },
+  {
+    "sample": "ttz",
+    "mass_gev": 130,
+    "events_10fb": 0.003474364827816376,
+    "source_mc_error": 0.0034742788558050214,
+    "source_sha256": "5a3033619195a4c08bbd119233b9cecea1785d821cf5a39c0bf95a1b6901da68",
+    "generated": 2500
+  },
+  {
+    "sample": "ttz",
+    "mass_gev": 140,
+    "events_10fb": 0.14994980924719792,
+    "source_mc_error": 0.07795249458475642,
+    "source_sha256": "5a3033619195a4c08bbd119233b9cecea1785d821cf5a39c0bf95a1b6901da68",
+    "generated": 2500
+  }
+]

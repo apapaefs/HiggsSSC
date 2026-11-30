@@ -1,0 +1,89 @@
+{
+  "inputs": {
+    "gg_signal_fb": [
+      93.63209718324117,
+      0.05218517676094546
+    ],
+    "gg_background_fb": [
+      841.2075067945989,
+      6827.096948255436
+    ],
+    "gg_logit_transfer_se": 0.006799166983965182,
+    "spurious_absolute_plus_se": 0.14557113301422778,
+    "fourlepton_flavours": [
+      "4e",
+      "4mu",
+      "2e2mu"
+    ],
+    "fourlepton_background_fb": [
+      0.04385229723799777,
+      0.04528517906998587,
+      0.058968564365933465
+    ],
+    "fourlepton_signal_fb": [
+      0.4751848109614938,
+      0.40639759422535787,
+      0.76662755283304
+    ],
+    "fourlepton_source_covariance_fb2": [
+      [
+        4.7179905698706574e-05,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.2657508095759953e-05,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.00012104633923575481
+      ]
+    ],
+    "control_exposures_fb_inv": {
+      "bkg_zbb_ee": 6.216458322066002,
+      "bkg_zbb_mumu": 6.22120747415866,
+      "bkg_ttbar": 5.490958668626991
+    }
+  },
+  "results": [
+    {
+      "channel": "diphoton",
+      "allow_observed_closure_bias": false,
+      "q0_at_3fb": 24.131326546121915,
+      "asimov_local_fb_inv": 3.120199018909708,
+      "design_months": 3.744238822691649
+    },
+    {
+      "channel": "diphoton",
+      "allow_observed_closure_bias": true,
+      "q0_at_3fb": 17.509194950638513,
+      "asimov_local_fb_inv": 4.48798995972917,
+      "design_months": 5.385587951675004
+    },
+    {
+      "channel": "fourlepton",
+      "allow_observed_closure_bias": false,
+      "q0_at_3fb": 9.580611921515413,
+      "asimov_local_fb_inv": null,
+      "design_months": null
+    },
+    {
+      "channel": "combined",
+      "allow_observed_closure_bias": false,
+      "q0_at_3fb": 33.71193846970834,
+      "asimov_local_fb_inv": 2.052270263135058,
+      "design_months": 2.462724315762069
+    },
+    {
+      "channel": "combined",
+      "allow_observed_closure_bias": true,
+      "q0_at_3fb": 27.089806961329746,
+      "asimov_local_fb_inv": 2.6937273722323294,
+      "design_months": 3.232472846678795
+    }
+  ],
+  "scope": "Fixed-mass Asimov q0=25 diagnostic; exact sparse-count discovery power and the global null use separate calibrated tests."
+}

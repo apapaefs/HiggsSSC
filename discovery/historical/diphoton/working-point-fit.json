@@ -1,0 +1,89 @@
+{
+  "born_mixture": {
+    "near_z": {
+      "scenario": "born_mixture",
+      "training": "a",
+      "mass_gev": 81.0,
+      "bias": -0.6698475007896989,
+      "mc_se": 0.45566629831783756,
+      "absolute_plus_se": 1.1255137991075364,
+      "injected_response": 1.0000000000971674
+    },
+    "at_125": {
+      "scenario": "born_mixture",
+      "training": "a",
+      "mass_gev": 125.0,
+      "bias": 0.07777758091374937,
+      "mc_se": 0.08082023943460193,
+      "absolute_plus_se": 0.1585978203483513,
+      "injected_response": 1.0000000001367353
+    },
+    "full_scan": {
+      "scenario": "born_mixture",
+      "training": "a",
+      "mass_gev": 81.0,
+      "bias": -0.6698475007896989,
+      "mc_se": 0.45566629831783756,
+      "absolute_plus_se": 1.1255137991075364,
+      "injected_response": 1.0000000000971674
+    }
+  },
+  "gem_fake_stress": {
+    "near_z": {
+      "scenario": "gem_fake_stress",
+      "training": "b",
+      "mass_gev": 85.5,
+      "bias": 1.2734706672619835,
+      "mc_se": 0.629959150120967,
+      "absolute_plus_se": 1.9034298173829507,
+      "injected_response": 0.9999999987587125
+    },
+    "at_125": {
+      "scenario": "gem_fake_stress",
+      "training": "b",
+      "mass_gev": 125.0,
+      "bias": 0.11426891474672204,
+      "mc_se": 0.18569128176075156,
+      "absolute_plus_se": 0.29996019650747363,
+      "injected_response": 0.9999999915556289
+    },
+    "full_scan": {
+      "scenario": "gem_fake_stress",
+      "training": "b",
+      "mass_gev": 85.5,
+      "bias": 1.2734706672619835,
+      "mc_se": 0.629959150120967,
+      "absolute_plus_se": 1.9034298173829507,
+      "injected_response": 0.9999999987587125
+    }
+  },
+  "nominal": {
+    "near_z": {
+      "scenario": "nominal",
+      "training": "b",
+      "mass_gev": 85.5,
+      "bias": 0.6849511944350495,
+      "mc_se": 0.435239705153936,
+      "absolute_plus_se": 1.1201908995889855,
+      "injected_response": 0.99999999812449
+    },
+    "at_125": {
+      "scenario": "nominal",
+      "training": "a",
+      "mass_gev": 125.0,
+      "bias": 0.03721696091972482,
+      "mc_se": 0.08638342849681512,
+      "absolute_plus_se": 0.12360038941653993,
+      "injected_response": 1.0
+    },
+    "full_scan": {
+      "scenario": "nominal",
+      "training": "b",
+      "mass_gev": 85.5,
+      "bias": 0.6849511944350495,
+      "mc_se": 0.435239705153936,
+      "absolute_plus_se": 1.1201908995889855,
+      "injected_response": 0.99999999812449
+    }
+  }
+}
