@@ -1,0 +1,2 @@
+import model sm-lepton_masses
+generate p p > t t~ a a QCD=2 QED=2

@@ -22,7 +22,7 @@ OVERLAP = slice(35, 90)
 SAMPLES = ("bkg_prompt_aa", "bkg_gamma_j")
 
 
-def project_tree(path, cross_section_pb, parent_events, denominator, shard_events):
+def project_tree(path, cross_section_pb, parent_events, denominator, shard_events, gem_angular=False):
     ids, masses, weights = [], [], []
     with uproot.open(path) as source:
         for arrays in source["Data2"].iterate(["variables", "sourceevent", "eventweight"],
@@ -32,6 +32,13 @@ def project_tree(path, cross_section_pb, parent_events, denominator, shard_event
             if not (np.isfinite(v[eligible, 0]).all() and np.isfinite(arrays["eventweight"]).all()):
                 raise ValueError(f"Nonfinite mass or weight in {path}")
             keep = eligible & (v[:, 0] >= EDGES[0]) & (v[:, 0] < EDGES[-1])
+            if gem_angular:
+                selected = v[keep]
+                m, p1, eta1, p2, eta2 = selected[:, :5].T
+                cosine = 2*p1*p2*np.sinh(eta1-eta2)/(m*np.hypot(m, selected[:,7]))
+                if np.any(~np.isfinite(cosine)) or np.any(np.abs(cosine)>1.000001):
+                    raise ValueError(f"Unphysical photon angles at {path}")
+                keep[keep] = np.abs(cosine)<.7
             masses.append(v[keep, 0])
             ids.append(arrays["sourceevent"].reshape(-1)[keep])
             weights.append(arrays["eventweight"].reshape(-1)[keep])
@@ -49,7 +56,8 @@ def project_tree(path, cross_section_pb, parent_events, denominator, shard_event
 
 
 def project_packet(task):
-    sources, name, packet = task
+    sources, name, packet, *options = task
+    gem_angular = bool(options and options[0])
     sample, n = packet["sample"], packet["generated_events"]
     origin = packet["provenance"]
     if "shard_directory" not in origin:
@@ -65,7 +73,7 @@ def project_packet(task):
         if hasher.hexdigest() != digest:
             raise ValueError(f"Tree hash failed for {name}")
         rate, cov = project_tree(tree, packet["cross_section_pb"], n,
-                                 packet["normalization_sum_weight"], None)
+                                 packet["normalization_sum_weight"], None, gem_angular)
         ntrees = 1
     else:
         suffix = Path(origin["shard_directory"]).name
@@ -85,7 +93,7 @@ def project_packet(task):
                     or receipt["parent_events"] != n or receipt["global_denominator"] != denom):
                 raise ValueError(f"Inconsistent source coverage in {receipt_path}")
             tree = receipt_path.with_name("ssc-side_var.root")
-            shard_rate, shard_cov = project_tree(tree, origin["native_cross_section_pb"], n, denom, size)
+            shard_rate, shard_cov = project_tree(tree, origin["native_cross_section_pb"], n, denom, size, gem_angular)
             rate += shard_rate * (size / n)
             cov += shard_cov * (size / n) ** 2
             covered += size
@@ -93,6 +101,9 @@ def project_packet(task):
         if covered != n or signed != denom:
             raise ValueError(f"Wrong generated or signed event count for {name}")
     np.testing.assert_array_equal(EDGES[35:91], packet["edges_gev"])
+    if gem_angular:
+        return sample, n, .988*rate, .988**2*cov, dict(packet=name, trees=ntrees,
+            generated_events=n, independent_id=packet["independent_id"])
     dr = rate[OVERLAP] - packet["rate_fb"]
     dc = cov[OVERLAP, OVERLAP] - packet["covariance_fb2"]
     for derived, published in ((rate[OVERLAP], packet["rate_fb"]),

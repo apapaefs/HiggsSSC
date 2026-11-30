@@ -1,0 +1,2 @@
+import model sm-lepton_masses
+generate p p > z a a QCD=0

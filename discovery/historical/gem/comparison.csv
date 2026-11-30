@@ -1,0 +1,29 @@
+mass_gev,observable,unit,reference,calculated,mc_se,ratio,method
+120,signal_lo,fb,211.0,209.27265476666665,0.7852465647332716,0.9918135296998419,native signal MC
+120,signal_inclusive,fb,291.0,292.1427492913717,1.015092577573443,1.0039269735098684,native signal MC
+120,signal_identified,fb,96.0,79.10739534464778,0.8739088633558768,0.8240353681734144,native signal MC
+120,signal_angular,fb,74.0,64.4913718487251,0.716952217165822,0.8715050249827716,native signal MC
+120,angular_signal_no_extra_cone_noise,fb,74.0,73.71400638612297,0.8851171280290451,0.9961352214340943,detector variation
+120,core_width_gev,GeV,0.84,0.795634770067784,0.008104419089944295,0.9471842500806953,MC central 68.27 percent half-width
+120,pointing_width_gev,GeV,0.84,1.0052977202827809,0.007889752877679406,1.196783000336644,MC central 68.27 percent half-width
+120,direct_isolated_pTmin12,fb/GeV,600.0,438.5467539683526,9.856232773371723,0.730911256613921,native Born and box MC times GEM Fig. 12 ratio
+120,direct_isolated_pTmin8,fb/GeV,600.0,455.3527251354981,13.507958365211657,0.7589212085591635,native Born and box MC times GEM Fig. 12 ratio
+120,direct_identified_pTmin12,fb/GeV,330.0,327.37339765035676,7.357638340390617,0.992040598940475,native Born and box MC times GEM Fig. 12 ratio
+120,direct_identified_pTmin8,fb/GeV,330.0,339.9189879027472,10.083636887796878,1.030057539099234,native Born and box MC times GEM Fig. 12 ratio
+120,direct_angular_pTmin12,fb/GeV,170.0,209.1481262708885,6.812057022929455,1.2302830957111088,native Born and box MC times GEM Fig. 12 ratio
+120,direct_angular_pTmin8,fb/GeV,170.0,220.2490920842265,8.340802293056836,1.2955828946130972,native Born and box MC times GEM Fig. 12 ratio
+120,total_background_density,fb/GeV,250.0,290.94812627088845,6.812057022929455,1.1637925050835538,native corrected direct MC plus GEM Table 14 jet fakes
+140,signal_lo,fb,180.0,180.86105529999998,0.6931219702991092,1.0047836405555555,native signal MC
+140,signal_inclusive,fb,255.0,253.01068769704,0.9111828800183784,0.9921987752825098,native signal MC
+140,signal_identified,fb,88.0,70.30913944454795,0.2548689775501042,0.7989674936880449,native signal MC
+140,signal_angular,fb,66.0,56.70085810373553,0.28920472351698384,0.8591039106626595,native signal MC
+140,angular_signal_no_extra_cone_noise,fb,66.0,64.6759065610033,0.28992704877542885,0.9799379781970198,detector variation
+140,core_width_gev,GeV,0.91,0.8652659227554006,0.010185629649344276,0.9508416733575831,MC central 68.27 percent half-width
+140,pointing_width_gev,GeV,0.91,1.0776094256335422,0.013490997572036144,1.1841861820148816,MC central 68.27 percent half-width
+140,direct_isolated_pTmin12,fb/GeV,370.0,280.3655899391645,7.543227625589513,0.7577448376734176,native Born and box MC times GEM Fig. 12 ratio
+140,direct_isolated_pTmin8,fb/GeV,370.0,276.8693016047913,5.568345805100109,0.7482954097426792,native Born and box MC times GEM Fig. 12 ratio
+140,direct_identified_pTmin12,fb/GeV,210.0,209.2917914272237,5.630989249589943,0.9966275782248748,native Born and box MC times GEM Fig. 12 ratio
+140,direct_identified_pTmin8,fb/GeV,210.0,206.681826170771,4.156747870123669,0.9841991722417666,native Born and box MC times GEM Fig. 12 ratio
+140,direct_angular_pTmin12,fb/GeV,100.0,126.75784149563727,3.7314703775577547,1.2675784149563727,native Born and box MC times GEM Fig. 12 ratio
+140,direct_angular_pTmin8,fb/GeV,100.0,131.12045399082746,4.158922391507048,1.3112045399082746,native Born and box MC times GEM Fig. 12 ratio
+140,total_background_density,fb/GeV,140.0,165.9578414956373,3.731470377557756,1.1854131535402663,native corrected direct MC plus GEM Table 14 jet fakes

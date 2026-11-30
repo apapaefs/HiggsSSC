@@ -112,7 +112,7 @@ def broad_mask(packet, summary, ids, by_digest, repository):
     return ~saved[ids]
 
 
-def project_box(packet, by_digest, repository):
+def project_box(packet, by_digest, repository, gem_angular=False):
     response_sha = packet["response_root_sha256"]
     path = by_digest[response_sha][0]
     with uproot.open(io.BytesIO(verified(path, response_sha))) as root:
@@ -129,6 +129,14 @@ def project_box(packet, by_digest, repository):
     elif packet["stratum"] != "focused_inside":
         raise ValueError("Unexpected box phase-space stratum")
     weights = weights * (packet["native_cross_section_pb"] * 1000 / packet["generated_events"])
+    if gem_angular:
+        keep &= (values[:,0] >= EDGES[0]) & (values[:,0] < EDGES[-1])
+        v = values[keep]
+        cosine = 2*v[:,1]*v[:,3]*np.sinh(v[:,2]-v[:,4]) / (v[:,0]*np.hypot(v[:,0],v[:,7]))
+        if not np.isfinite(cosine).all() or np.any(np.abs(cosine)>1.000001):
+            raise ValueError("Invalid gluon-box photon angle")
+        keep[keep] = np.abs(cosine)<.7
+        weights = .988*weights
     return project(values[keep, 0], ids[keep], weights[keep])
 
 

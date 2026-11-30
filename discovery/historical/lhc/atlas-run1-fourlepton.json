@@ -1,0 +1,149 @@
+{
+  "cms_120_130_rows": [
+    {
+      "energy_tev": 7,
+      "flavour": "4mu",
+      "process": "HZZ",
+      "window_count": 11879,
+      "weight_fb": 1.9020097903451314e-05
+    },
+    {
+      "energy_tev": 7,
+      "flavour": "4mu",
+      "process": "ZZ4mu",
+      "window_count": 1999,
+      "weight_fb": 6.416950445569732e-05
+    },
+    {
+      "energy_tev": 7,
+      "flavour": "mixed",
+      "process": "HZZ",
+      "window_count": 15651,
+      "weight_fb": 1.9020097903451314e-05
+    },
+    {
+      "energy_tev": 7,
+      "flavour": "mixed",
+      "process": "ZZ2mu2e",
+      "window_count": 1164,
+      "weight_fb": 0.00014048445852667682
+    },
+    {
+      "energy_tev": 7,
+      "flavour": "4e",
+      "process": "HZZ",
+      "window_count": 6445,
+      "weight_fb": 1.9020097903451314e-05
+    },
+    {
+      "energy_tev": 7,
+      "flavour": "4e",
+      "process": "ZZ4e",
+      "window_count": 979,
+      "weight_fb": 6.218542993140062e-05
+    },
+    {
+      "energy_tev": 8,
+      "flavour": "4mu",
+      "process": "HZZ",
+      "window_count": 10028,
+      "weight_fb": 2.1668616842182462e-05
+    },
+    {
+      "energy_tev": 8,
+      "flavour": "4mu",
+      "process": "ZZ4mu",
+      "window_count": 1721,
+      "weight_fb": 7.119242407262132e-05
+    },
+    {
+      "energy_tev": 8,
+      "flavour": "mixed",
+      "process": "HZZ",
+      "window_count": 12748,
+      "weight_fb": 2.1668616842182462e-05
+    },
+    {
+      "energy_tev": 8,
+      "flavour": "mixed",
+      "process": "ZZ2mu2e",
+      "window_count": 972,
+      "weight_fb": 0.00016660378177495668
+    },
+    {
+      "energy_tev": 8,
+      "flavour": "4e",
+      "process": "HZZ",
+      "window_count": 5105,
+      "weight_fb": 2.1668616842182462e-05
+    },
+    {
+      "energy_tev": 8,
+      "flavour": "4e",
+      "process": "ZZ4e",
+      "window_count": 786,
+      "weight_fb": 7.119104685299711e-05
+    }
+  ],
+  "atlas_lumi_fb_inv": {
+    "4mu": [
+      4.8,
+      5.8
+    ],
+    "mixed": [
+      4.8,
+      5.8
+    ],
+    "4e": [
+      4.8,
+      5.8
+    ]
+  },
+  "atlas_table2_all_mass_reducible": {
+    "4mu": [
+      0.32,
+      0.54
+    ],
+    "mixed": [
+      2.82,
+      5.34
+    ],
+    "4e": [
+      3.1,
+      3.9
+    ]
+  },
+  "calibrated_4mu_window_fraction": 0.1511627906976744,
+  "window_results": {
+    "4mu": {
+      "zz_events": 1.182214078873583,
+      "zz_mc_se": 0.021194920764771884,
+      "zz_from_atlas_signal_normalization_se": 0.16969580079525115,
+      "atlas_zz_events": 1.12,
+      "zz_ratio": 1.0555482847085562,
+      "reducible_events": 0.13,
+      "atlas_reducible_events": 0.13,
+      "reducible_ratio": 1.0
+    },
+    "mixed": {
+      "zz_events": 1.3026380133546531,
+      "zz_mc_se": 0.02968961226336911,
+      "zz_from_atlas_signal_normalization_se": 0.1877163949375701,
+      "atlas_zz_events": 0.8,
+      "zz_ratio": 1.6282975166933162,
+      "reducible_events": 1.2334883720930232,
+      "atlas_reducible_events": 1.27,
+      "reducible_ratio": 0.9712506866874199
+    },
+    "4e": {
+      "zz_events": 0.4512963044571429,
+      "zz_mc_se": 0.011684845511703415,
+      "zz_from_atlas_signal_normalization_se": 0.07020164736000002,
+      "atlas_zz_events": 0.44,
+      "zz_ratio": 1.0256734192207793,
+      "reducible_events": 1.0581395348837208,
+      "atlas_reducible_events": 1.09,
+      "reducible_ratio": 0.970770215489652
+    }
+  }
+}

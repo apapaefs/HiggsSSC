@@ -1,0 +1,124 @@
+{
+  "bkg_prompt_aa": {
+    "parents": 4,
+    "attempted": 80000,
+    "estimates": [
+      {
+        "range_gev": [
+          70,
+          170
+        ],
+        "candidates": 1279,
+        "jet_veto_fb": 40990.95133968658,
+        "calorimeter_fb": 27334.31535362483,
+        "ratio": 0.6668377888356135,
+        "paired_mc_se": 0.009365754489337193
+      },
+      {
+        "range_gev": [
+          70,
+          100
+        ],
+        "candidates": 828,
+        "jet_veto_fb": 25870.421827322876,
+        "calorimeter_fb": 17348.081908504624,
+        "ratio": 0.6705759196466816,
+        "paired_mc_se": 0.011523017575695666
+      },
+      {
+        "range_gev": [
+          100,
+          130
+        ],
+        "candidates": 314,
+        "jet_veto_fb": 10571.565293012562,
+        "calorimeter_fb": 7112.433612719312,
+        "ratio": 0.672789072912446,
+        "paired_mc_se": 0.01905127838292109
+      },
+      {
+        "range_gev": [
+          130,
+          170
+        ],
+        "candidates": 137,
+        "jet_veto_fb": 4548.964219351136,
+        "calorimeter_fb": 2873.7998324008886,
+        "ratio": 0.6317481725127324,
+        "paired_mc_se": 0.02922055168949249
+      },
+      {
+        "range_gev": [
+          120,
+          130
+        ],
+        "candidates": 70,
+        "jet_veto_fb": 2162.349105749825,
+        "calorimeter_fb": 1470.1877305685878,
+        "ratio": 0.679903040012949,
+        "paired_mc_se": 0.04249112128020201
+      }
+    ]
+  },
+  "bkg_gamma_j": {
+    "parents": 4,
+    "attempted": 80000,
+    "estimates": [
+      {
+        "range_gev": [
+          70,
+          170
+        ],
+        "candidates": 721,
+        "jet_veto_fb": 17771.91425094352,
+        "calorimeter_fb": 14588.275409631433,
+        "ratio": 0.8208612310211285,
+        "paired_mc_se": 0.014962061482294243
+      },
+      {
+        "range_gev": [
+          70,
+          100
+        ],
+        "candidates": 472,
+        "jet_veto_fb": 12176.79903366544,
+        "calorimeter_fb": 10145.172162261773,
+        "ratio": 0.8331559167736293,
+        "paired_mc_se": 0.01767578413693714
+      },
+      {
+        "range_gev": [
+          100,
+          130
+        ],
+        "candidates": 163,
+        "jet_veto_fb": 3956.709088711471,
+        "calorimeter_fb": 3246.0831706216377,
+        "ratio": 0.8203997559190652,
+        "paired_mc_se": 0.03151128073191319
+      },
+      {
+        "range_gev": [
+          130,
+          170
+        ],
+        "candidates": 86,
+        "jet_veto_fb": 1638.4061285666103,
+        "calorimeter_fb": 1197.0200767480196,
+        "ratio": 0.7306003413178481,
+        "paired_mc_se": 0.05860524609485234
+      },
+      {
+        "range_gev": [
+          120,
+          130
+        ],
+        "candidates": 33,
+        "jet_veto_fb": 306.6538779820843,
+        "calorimeter_fb": 135.600561661948,
+        "ratio": 0.44219418503447144,
+        "paired_mc_se": 0.26972651462219266
+      }
+    ]
+  }
+}

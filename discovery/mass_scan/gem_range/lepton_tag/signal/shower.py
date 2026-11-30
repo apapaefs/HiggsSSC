@@ -1,4 +1,4 @@
-"""Reshower independent 125 GeV WH and ttH hard events with H -> gamma gamma."""
+"""Reshower independent stable 125 GeV Higgs hard events with H -> gamma gamma."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gzip
@@ -10,6 +10,8 @@ import subprocess
 import sys
 
 MODES = ("wp_h", "wm_h", "tt_h")
+SOURCE_EVENTS = {"wp_h": 5000, "wm_h": 5000, "tt_h": 5000, "vbf_h": 10000,
+                 "z_h": 5000, "gg_z_h": 5000, "gg_h": 20000}
 FLAVOURS = ("4e", "4mu", "2e2mu")
 BR_GAMMAGAMMA = .00227
 
@@ -18,20 +20,23 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def write_job(events, plugin, out, name, parent, header, block, seed):
+def write_job(events, plugin, out, name, parent, header, block, seed, source_card=None):
     directory = out / name
     directory.mkdir(parents=True, exist_ok=False)
     (directory / "events").mkdir()
     data = directory / "hard.lhe.gz"
     with gzip.open(data, "wt") as stream:
         stream.write(header + "".join(block) + "</LesHouchesEvents>\n")
-    card_path = events / parent / "herwig" / (parent + ".in")
+    card_path = source_card or (events / parent / "herwig" / (parent + ".in"))
     card = card_path.read_text()
     card = re.sub(r"(?m)^set LesHouchesReader:FileName .+$", "set LesHouchesReader:FileName " + str(data), card)
     card = re.sub(r"(?m)^set EventGenerator:RandomNumberGenerator:Seed \d+$", f"set EventGenerator:RandomNumberGenerator:Seed {seed}", card)
-    card = card.replace("set /Herwig/Particles/h0:NominalMass 125.0*GeV", """set /Herwig/Particles/h0:NominalMass 125.0*GeV
+    if source_card is None:
+        card = card.replace("set /Herwig/Particles/h0:NominalMass 125.0*GeV", """set /Herwig/Particles/h0:NominalMass 125.0*GeV
 do /Herwig/Particles/h0:SelectDecayModes h0->gamma,gamma;
 set /Herwig/Particles/h0/h0->gamma,gamma;:BranchingRatio 1.0""")
+    else:
+        card = card.replace("set /Herwig/Analysis/HwSim:SaveObjects No", "set /Herwig/Analysis/HwSim:SaveObjects Yes")
     card = card.replace("library HwSim.so", "library " + str(plugin))
     card = card.replace("set /Herwig/Analysis/HwSim:SaveObjects Yes", "set /Herwig/Analysis/HwSim:SaveObjects Yes\nset /Herwig/Analysis/HwSim:SaveAncestry Yes")
     card = card.replace("saverun " + parent, "saverun tagged")
@@ -70,12 +75,17 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--pilot", type=int, default=0, help="Use this many collisions per mode from the first source only")
     parser.add_argument("--workers", type=int, default=18)
+    parser.add_argument("--modes", nargs="+", choices=SOURCE_EVENTS, default=MODES,
+                        help="Stable Higgs parents to decay, with inclusive associated-particle decays")
     args = parser.parse_args()
     sys.path.insert(0, str(args.repo.resolve()))
     events, plugin, out = [p.resolve() for p in (args.events, args.plugin, args.output)]
     out.mkdir(parents=True, exist_ok=False)
     jobs, inputs = [], []
-    for i, mode in enumerate(MODES):
+    if len(set(args.modes)) != len(args.modes):
+        parser.error("Each production mode must appear once")
+    for mode in args.modes:
+        i = list(SOURCE_EVENTS).index(mode)
         for j, flavour in enumerate(FLAVOURS[:1] if args.pilot else FLAVOURS):
             parent = f"signal_{mode}_{flavour}"
             path = events / parent / f"hard-{flavour}.lhe.gz"
@@ -83,7 +93,7 @@ def main():
                 raw = stream.read()
             head = raw.index("<event>")
             blocks = re.findall(r"<event>.*?</event>\s*", raw[head:], flags=re.S)
-            if len(blocks) != 5000:
+            if len(blocks) != SOURCE_EVENTS[mode]:
                 raise ValueError("Unexpected number of hard events at " + str(path))
             inputs.append(dict(relative_path=str(path.relative_to(events)), sha256=digest(path), generated=len(blocks)))
             if args.pilot:

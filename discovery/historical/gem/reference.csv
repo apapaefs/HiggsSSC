@@ -1,0 +1,8 @@
+mass_gev,lo_signal_fb,inclusive_signal_fb,identified_signal_fb,angular_signal_fb,direct_isolated_fb_per_gev,direct_identified_fb_per_gev,direct_angular_fb_per_gev,photon_quark_fb_per_gev,photon_gluon_fb_per_gev,dijet_fb_per_gev
+80,124,169,47,38,1840,1010,650,260,3.2,95
+90,144,199,45,35,1360,560,330,140,1.7,46
+100,169,233,74,57,1020,560,310,130,1.6,39
+120,211,291,96,74,600,330,170,65,0.8,16
+140,180,255,88,66,370,210,100,32,0.4,6.8
+150,128,182,64,48,300,160,77,23,0.3,4.4
+160,52.6,71.2,25,19,240,130,63,16,0.2,2.9

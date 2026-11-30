@@ -1,0 +1,331 @@
+{
+  "samples": [
+    {
+      "mass": 120,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 762001,
+      "accepted": 2607
+    },
+    {
+      "mass": 120,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 762002,
+      "accepted": 2655
+    },
+    {
+      "mass": 120,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 762003,
+      "accepted": 2711
+    },
+    {
+      "mass": 120,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 762101,
+      "accepted": 2761
+    },
+    {
+      "mass": 120,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 762102,
+      "accepted": 2737
+    },
+    {
+      "mass": 120,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 762103,
+      "accepted": 2722
+    },
+    {
+      "mass": 120,
+      "process": "VH",
+      "events": 5000,
+      "seed": 762201,
+      "accepted": 2440
+    },
+    {
+      "mass": 120,
+      "process": "VH",
+      "events": 5000,
+      "seed": 762202,
+      "accepted": 2396
+    },
+    {
+      "mass": 120,
+      "process": "VH",
+      "events": 5000,
+      "seed": 762203,
+      "accepted": 2421
+    },
+    {
+      "mass": 120,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 762301,
+      "accepted": 3284
+    },
+    {
+      "mass": 120,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 762302,
+      "accepted": 3161
+    },
+    {
+      "mass": 120,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 762303,
+      "accepted": 3185
+    },
+    {
+      "mass": 130,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 772001,
+      "accepted": 2694
+    },
+    {
+      "mass": 130,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 772002,
+      "accepted": 2791
+    },
+    {
+      "mass": 130,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 772003,
+      "accepted": 2749
+    },
+    {
+      "mass": 130,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 772101,
+      "accepted": 2926
+    },
+    {
+      "mass": 130,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 772102,
+      "accepted": 2942
+    },
+    {
+      "mass": 130,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 772103,
+      "accepted": 2923
+    },
+    {
+      "mass": 130,
+      "process": "VH",
+      "events": 5000,
+      "seed": 772201,
+      "accepted": 2532
+    },
+    {
+      "mass": 130,
+      "process": "VH",
+      "events": 5000,
+      "seed": 772202,
+      "accepted": 2506
+    },
+    {
+      "mass": 130,
+      "process": "VH",
+      "events": 5000,
+      "seed": 772203,
+      "accepted": 2536
+    },
+    {
+      "mass": 130,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 772301,
+      "accepted": 3304
+    },
+    {
+      "mass": 130,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 772302,
+      "accepted": 3268
+    },
+    {
+      "mass": 130,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 772303,
+      "accepted": 3296
+    },
+    {
+      "mass": 140,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 782001,
+      "accepted": 2867
+    },
+    {
+      "mass": 140,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 782002,
+      "accepted": 2782
+    },
+    {
+      "mass": 140,
+      "process": "ggF",
+      "events": 5000,
+      "seed": 782003,
+      "accepted": 2841
+    },
+    {
+      "mass": 140,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 782101,
+      "accepted": 2988
+    },
+    {
+      "mass": 140,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 782102,
+      "accepted": 3039
+    },
+    {
+      "mass": 140,
+      "process": "VBF",
+      "events": 5000,
+      "seed": 782103,
+      "accepted": 3018
+    },
+    {
+      "mass": 140,
+      "process": "VH",
+      "events": 5000,
+      "seed": 782201,
+      "accepted": 2633
+    },
+    {
+      "mass": 140,
+      "process": "VH",
+      "events": 5000,
+      "seed": 782202,
+      "accepted": 2688
+    },
+    {
+      "mass": 140,
+      "process": "VH",
+      "events": 5000,
+      "seed": 782203,
+      "accepted": 2657
+    },
+    {
+      "mass": 140,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 782301,
+      "accepted": 3428
+    },
+    {
+      "mass": 140,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 782302,
+      "accepted": 3451
+    },
+    {
+      "mass": 140,
+      "process": "ttH",
+      "events": 5000,
+      "seed": 782303,
+      "accepted": 3393
+    }
+  ],
+  "derived": [
+    {
+      "mass": 120,
+      "generated_fiducial_acceptance": 0.5318079912899554,
+      "acceptance_by_mode": {
+        "ggF": 0.5315333333333333,
+        "VBF": 0.548,
+        "VH": 0.4838,
+        "ttH": 0.642
+      },
+      "selection_efficiency": 0.36,
+      "published_selection_efficiency": 0.36,
+      "fixed_fractional_width_gev": 1.46,
+      "published_width_gev": 1.46,
+      "selection_ratio": 1.0,
+      "mass_window_efficiency": 0.26,
+      "published_mass_window_efficiency": 0.26,
+      "mass_window_ratio": 1.0,
+      "generated_fiducial_acceptance_mc_se": 0.0046507087176742255,
+      "selection_efficiency_mc_se": 7.850462293418876e-17,
+      "mass_window_efficiency_mc_se": 0.0
+    },
+    {
+      "mass": 130,
+      "generated_fiducial_acceptance": 0.5515370497723541,
+      "acceptance_by_mode": {
+        "ggF": 0.5489333333333334,
+        "VBF": 0.5860666666666666,
+        "VH": 0.5049333333333333,
+        "ttH": 0.6578666666666667
+      },
+      "selection_efficiency": 0.3733553108828541,
+      "published_selection_efficiency": 0.38,
+      "fixed_fractional_width_gev": 1.5816666666666666,
+      "published_width_gev": 1.54,
+      "selection_ratio": 0.9825139760075108,
+      "mass_window_efficiency": 0.2696455023042836,
+      "published_mass_window_efficiency": 0.28,
+      "mass_window_ratio": 0.9630196510867269,
+      "generated_fiducial_acceptance_mc_se": 0.004660305371200695,
+      "selection_efficiency_mc_se": 0.0032570780156053413,
+      "mass_window_efficiency_mc_se": 0.0023523341223816428
+    },
+    {
+      "mass": 140,
+      "generated_fiducial_acceptance": 0.569258971487828,
+      "acceptance_by_mode": {
+        "ggF": 0.566,
+        "VBF": 0.603,
+        "VH": 0.5318666666666667,
+        "ttH": 0.6848
+      },
+      "selection_efficiency": 0.38535191853460365,
+      "published_selection_efficiency": 0.39,
+      "fixed_fractional_width_gev": 1.7033333333333334,
+      "published_width_gev": 1.66,
+      "selection_ratio": 0.9880818423964196,
+      "mass_window_efficiency": 0.27830971894165824,
+      "published_mass_window_efficiency": 0.29,
+      "mass_window_ratio": 0.9596886860057181,
+      "generated_fiducial_acceptance_mc_se": 0.0036605864380175076,
+      "selection_efficiency_mc_se": 0.004486128431647024,
+      "mass_window_efficiency_mc_se": 0.0032399816450784124
+    }
+  ],
+  "offline_id_conditional": 0.7232222736677201,
+  "conditional_trigger": 0.936,
+  "window_fraction": 0.7222222222222223,
+  "assumed_production_mix": {
+    "ggF": 0.8288304252509813,
+    "VBF": 0.10336180887162785,
+    "VH": 0.05637082406270397,
+    "ttH": 0.011436941814686869
+  },
+  "calibration": "120 GeV only, non-kinematic efficiencies and production mixture held fixed in the 130/140 GeV tests"
+}

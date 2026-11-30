@@ -1,0 +1,202 @@
+{
+  "samples": [
+    {
+      "mass": 120,
+      "sha256": "722ca293b2edf79e1fbc25000547b8d89eb920f2d047f9c6736f1b7b55b19efe",
+      "counts": [
+        [
+          2654,
+          1415,
+          961,
+          544
+        ],
+        [
+          2654,
+          1403,
+          936,
+          521
+        ],
+        [
+          4692,
+          2430,
+          1667,
+          966
+        ]
+      ]
+    },
+    {
+      "mass": 130,
+      "sha256": "fc94ea4f05794eadffcc7341b8174e00820371b6de191ce97204390ce51932b5",
+      "counts": [
+        [
+          2607,
+          1501,
+          1149,
+          769
+        ],
+        [
+          2599,
+          1506,
+          1138,
+          765
+        ],
+        [
+          4794,
+          2766,
+          2112,
+          1415
+        ]
+      ]
+    },
+    {
+      "mass": 140,
+      "sha256": "2e906137fbcbe090ed36cb4b931fda546c03109afef96f147cd01aaecef0df50",
+      "counts": [
+        [
+          2557,
+          1543,
+          1252,
+          816
+        ],
+        [
+          2560,
+          1555,
+          1283,
+          801
+        ],
+        [
+          4883,
+          3021,
+          2465,
+          1560
+        ]
+      ]
+    }
+  ],
+  "flavours": [
+    "4e",
+    "4mu",
+    "2e2mu"
+  ],
+  "stages": [
+    "generated",
+    "generator filter",
+    "four-lepton kinematics",
+    "dilepton mass cuts"
+  ],
+  "normalized_to": "ATLAS Table 1 NLO sigma times 4l branching fraction (ggF+VBF), applied to ggF shapes",
+  "detector_transfer": "Calibrated by flavour at 130 GeV; tested at 120 and 140 GeV",
+  "result": [
+    {
+      "mass": 120,
+      "filter_efficiency": 0.5248,
+      "filter_mc_se": 0.004993845812597742,
+      "published_filter": 0.584,
+      "filter_ratio": 0.8986301369863015,
+      "absolute_truth_kinematic_fb": [
+        0.152864,
+        0.146401,
+        0.271446
+      ],
+      "detector_transfer": [
+        0.2579973992197659,
+        0.6504575163398693,
+        0.43081272084805655
+      ],
+      "expected_selected_fb": [
+        0.039438514434330295,
+        0.0952276308496732,
+        0.11694238982332157
+      ],
+      "selected_mc_se_fb": [
+        0.002137925968442399,
+        0.005238883299254977,
+        0.004591996445995598
+      ],
+      "published_selected_fb": [
+        0.043,
+        0.108,
+        0.13
+      ],
+      "selected_ratio": [
+        0.9171747542867511,
+        0.8817373226821593,
+        0.8995568447947813
+      ]
+    },
+    {
+      "mass": 130,
+      "filter_efficiency": 0.5773,
+      "filter_mc_se": 0.004939885727423257,
+      "published_filter": 0.633,
+      "filter_ratio": 0.9120063191153239,
+      "absolute_truth_kinematic_fb": [
+        0.480625,
+        0.478125,
+        0.884375
+      ],
+      "detector_transfer": [
+        0.2579973992197659,
+        0.6504575163398693,
+        0.43081272084805655
+      ],
+      "expected_selected_fb": [
+        0.12399999999999999,
+        0.311,
+        0.381
+      ],
+      "selected_mc_se_fb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "published_selected_fb": [
+        0.124,
+        0.311,
+        0.381
+      ],
+      "selected_ratio": [
+        0.9999999999999999,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "mass": 140,
+      "filter_efficiency": 0.6119,
+      "filter_mc_se": 0.004873175453438959,
+      "published_filter": 0.662,
+      "filter_ratio": 0.9243202416918429,
+      "absolute_truth_kinematic_fb": [
+        0.7931520000000001,
+        0.778572,
+        1.5163200000000001
+      ],
+      "detector_transfer": [
+        0.2579973992197659,
+        0.6504575163398693,
+        0.43081272084805655
+      ],
+      "expected_selected_fb": [
+        0.20463115318595576,
+        0.5064280094117647,
+        0.6532499448763252
+      ],
+      "selected_mc_se_fb": [
+        0.009868824663409893,
+        0.02457939353572684,
+        0.022130999642305364
+      ],
+      "published_selected_fb": [
+        0.239,
+        0.563,
+        0.709
+      ],
+      "selected_ratio": [
+        0.8561972936650869,
+        0.8995168906070422,
+        0.9213680463699933
+      ]
+    }
+  ]
+}

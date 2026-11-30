@@ -1,0 +1,43 @@
+{
+  "ssc_120_130": {
+    "components_pb": {
+      "dir": 3.163580833789208,
+      "onef": 0.3832929108339954,
+      "twof": 0.007603099337193079
+    },
+    "total_pb": 3.5544768439603964,
+    "integration_error_sum_pb": 0.0533598137857322,
+    "fragmentation_fraction": 0.10997286726888683,
+    "approximate_fixed_cone_to_detector": 0.5952941124167608,
+    "transfer_mc_se": 0.02610272637421133,
+    "paired_120_130_rows": 70,
+    "projected_fb": 2115.9591379313333,
+    "full_shower_prompt_fb": 1811.0887597007784,
+    "projected_to_shower_ratio": 1.1683354151460388
+  },
+  "ssc_extended_pt": {
+    "components_pb": {
+      "dir": 3.1742533655257494,
+      "onef": 0.3979272682661817,
+      "twof": 0.0076023846608305155
+    },
+    "total_pb": 3.5797830184527615,
+    "integration_error_sum_pb": 0.0534721300399732,
+    "fragmentation_fraction": 0.1132833053949422,
+    "ratio_to_nominal": 1.0071195215507913
+  },
+  "atlas14_120": {
+    "components_pb": {
+      "dir": 0.5591569880618261,
+      "onef": 0.24030312565543177,
+      "twof": 0.017946265825404744
+    },
+    "total_pb": 0.8174063795426626,
+    "integration_error_sum_pb": 0.04988641979226346,
+    "fragmentation_fraction": 0.31593757761632174,
+    "signal_to_prompt_detector_transfer": 0.676936048152986,
+    "predicted_fb": 553.3318443026499,
+    "atlas_expected_fb": 562.0,
+    "ratio": 0.9845762354139678
+  }
+}

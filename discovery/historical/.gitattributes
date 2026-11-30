@@ -1,0 +1,4 @@
+# Preserve the exact bytes of hashed spectra on student checkouts.
+*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json text eol=lf
+*.sha256 text eol=lf

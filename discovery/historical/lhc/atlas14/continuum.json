@@ -1,0 +1,54 @@
+{
+  "cuts": {
+    "beam_energy_sum_gev": 14000.0,
+    "window_gev": [
+      117.956,
+      122.044
+    ],
+    "cone_radius": 0.4,
+    "detector": "ATLAS",
+    "hadronic_et_max_gev": 15.0,
+    "photon_pt_thresholds_gev": [
+      40,
+      25
+    ],
+    "photon_pt_max_gev": 300.0,
+    "abscosth_max": null
+  },
+  "pdf": "CTEQ6M",
+  "ff": "BFG set II",
+  "scale": "m_gg/2",
+  "integration_calls": 160000,
+  "components": {
+    "dir": {
+      "born": {
+        "pb": 0.2911089481387627,
+        "integration_error_pb": 0.0010965736439654168
+      },
+      "h.o.": {
+        "pb": 0.2680480399230635,
+        "integration_error_pb": 0.02318234732372816
+      }
+    },
+    "onef": {
+      "born": {
+        "pb": 0.12783626810415938,
+        "integration_error_pb": 0.0008592137639231849
+      },
+      "h.o.": {
+        "pb": 0.11246685755127239,
+        "integration_error_pb": 0.02397119279915484
+      }
+    },
+    "twof": {
+      "born": {
+        "pb": 0.006649135440994739,
+        "integration_error_pb": 1.7843742135090098e-05
+      },
+      "h.o.": {
+        "pb": 0.011297130384410006,
+        "integration_error_pb": 0.000759248519356768
+      }
+    }
+  }
+}
