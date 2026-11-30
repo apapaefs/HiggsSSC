@@ -136,9 +136,11 @@ def run(sources,base,packets,output,lumi):
     ax.set(ylabel="Expected events / 0.1",ylim=(0,1.38*lumi*max(bg_sum+signal_sum)),
            title=rf"SSC expectation, $\sqrt{{s}}=40$ TeV, {lumi:g} fb$^{{-1}}$, $80\leq m_{{\gamma\gamma}}<160$ GeV")
     ax.legend(frameon=False,ncols=3,fontsize=8,loc="upper left")
-    ratio.stairs((bg_sum+signal_sum)/bg_sum,EDGES,color="#931c2e",lw=1.5)
+    excess=signal_sum/bg_sum
+    ratio.stairs(1+excess,EDGES,baseline=None,color="#931c2e",lw=1.5)
     ratio.axhline(1,color=".45",ls=":",lw=.9)
-    ratio.set(xlim=(0,.7),xlabel=r"$|\cos\theta^*_{\rm CS}|$",ylabel=r"$(S+B)/B$")
+    ratio.set(xlim=(0,.7),ylim=(1-.07*max(excess),1+1.13*max(excess)),
+              xlabel=r"$|\cos\theta^*_{\rm CS}|$",ylabel=r"$(S+B)/B$")
     ratio.ticklabel_format(axis="y",style="plain",useOffset=False)
     ratio.tick_params(direction="in",top=True,right=True)
     figure.savefig(output/"angular-selected.pdf",metadata=PDF_META)

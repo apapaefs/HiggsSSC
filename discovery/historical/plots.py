@@ -279,6 +279,16 @@ def fourlepton_mass(archives, controls, output, lumi, study="fourlepton"):
                 total_cov[c,d] += val
                 if c != d:
                     total_cov[d,c] += val
+    # A hard-rate integral can normalise several flavour samples simultaneously.
+    # Its one-standard-deviation derivative carries the cross-flavour covariance.
+    for nuisance in pack.get("shared_normalizations", []):
+        shift = np.zeros(len(names)*bins)
+        for process, derivative in nuisance["derivatives_fb"].items():
+            if groups[process] != "ew4ljj":
+                raise ValueError(f"Unexpected hard-rate variation for {process}")
+            for cell, value in derivative:
+                shift[cell] += value
+        total_cov += np.outer(shift, shift)
     rows = []
     for k,flavour in enumerate(names):
         for i,(lo,hi) in enumerate(zip(edges[:-1],edges[1:])):
@@ -365,11 +375,12 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
     if data["mass_range_gev"]!=[110,160] or data["flavours"]!=["4e","4mu","2e2mu"]:
         raise ValueError("Unexpected flavour order or mass range in the four-lepton observable projection")
     samples=list(data["samples"])
-    archived=HERE/"fourlepton/archive-spectra.json"
+    archived=source.with_name("archive-spectra.json")
     if not archived.is_file():
-        archived=HERE/"fourlepton/archive-prefix200k.json"
-    expected={s["sample"] for s in json.loads(archived.read_text())["samples"]}
-    controls=control_spectra(HERE/"fourlepton_controls"/("spectra-importance.json" if study=="weighted-ew" else "spectra.json"),freeze_five)
+        archived=source.with_name("archive-prefix200k.json")
+    mass_data=json.loads(archived.read_text())
+    expected={s["sample"] for s in mass_data["samples"]}
+    controls=control_spectra(source.parent.parent/"fourlepton_controls"/("spectra-importance.json" if study=="weighted-ew" else "spectra.json"),freeze_five)
     expected.update(s["generation"]["name"] for s in controls["prompt_samples"])
     if freeze_five:
         samples=[s for s in samples if s["name"] not in controls["pending_samples"]]
@@ -377,6 +388,24 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
     if missing or (not freeze_five and controls["pending_samples"]):
         raise ValueError("Four-lepton observable projections unavailable for "+
                          ", ".join(sorted(missing.union(controls["pending_samples"]))))
+    if study=="weighted-ew":
+        # Marginalising each variable recovers exactly the experimental-mass selection,
+        # including correlations between flavour hypotheses for the same hard event.
+        mass_samples={s["sample"]:s for s in mass_data["samples"]}
+        mass_samples.update({s["generation"]["name"]:s for s in controls["prompt_samples"]})
+        mass_edges=np.asarray(mass_data["mass_edges_gev"])
+        rows=[]
+        for sample in samples:
+            name=sample["name"]
+            reference=flavour_moments(mass_samples[name],mass_edges,(110,160))
+            for key,obs in sample["observables"].items():
+                actual=flavour_moments(obs,data["edges_gev"][key])
+                for x,y in zip(actual,reference):
+                    np.testing.assert_allclose(x,y,atol=2e-12,rtol=2e-10,err_msg=name+" "+key)
+                rows.append(dict(process=name,observable=key,accepted_fb=reference[0].sum(),
+                                 max_flavour_rate_difference_fb=np.max(abs(actual[0]-reference[0])),
+                                 max_flavour_covariance_difference_fb2=np.max(abs(actual[1]-reference[1]))))
+        rows_to_csv(output/"weighted-ew-observable-validation.csv",rows)
     zeros=empty_heavy_flavour()
     for sample in controls["control_samples"]:
         if sample["windows"]["110-160"]["candidate_sources"]:
@@ -442,6 +471,24 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
     rows_to_csv(output/(stem+".csv"),rows)
     fig.savefig(output/(stem+".pdf"),metadata=PDF_META)
     plt.close(fig)
+
+
+def flavour_moments(sample,edges,mass_range=None):
+    bins=len(edges)-1
+    valid=np.ones(bins,dtype=bool)
+    if mass_range is not None:
+        valid=(np.asarray(edges[:-1])>=mass_range[0])&(np.asarray(edges[1:])<=mass_range[1])
+    rates=np.zeros(3)
+    covariance=np.zeros((3,3))
+    for cell,value in sample["rates_fb"]:
+        if valid[cell%bins]:
+            rates[cell//bins]+=value
+    for i,j,value in sample["source_covariance_fb2"]:
+        if valid[i%bins] and valid[j%bins]:
+            covariance[i//bins,j//bins]+=value
+            if i!=j:
+                covariance[j//bins,i//bins]+=value
+    return rates,covariance
 
 
 if __name__=="__main__":

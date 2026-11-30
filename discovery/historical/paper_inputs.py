@@ -13,25 +13,34 @@ FIGURES={
     "historical-lhc-fakes":"lhc/jet-fakes",
     "historical-photon-mass-response":"diphoton/mass-response",
     "historical-photon-observables":"diphoton/diphoton-observables",
+    "historical-photon-angle":"diphoton/angular-selected",
     "historical-modern-diphoton":"diphoton/diphoton-mass",
     "historical-sidebands":"diphoton/sideband-validation",
 }
 
 
-def macros(results, joint):
+def macros(results, joint, ew=None):
     numbers={}
     for prob,row in zip(('Median','Ninety'), sorted(results['crossings'],key=lambda r:r['power_requested'])):
         numbers['Hist'+prob]=row['global_luminosity_fb_inv']
         numbers['Hist'+prob+'Months']=row['global_design_months']
-    for model in joint['results']:
+    models=joint['results'] if ew is None else ew['protected_including_photon_HF_EW_and_instrumental']
+    if ew is not None and not {'rate_zero','rate_x4'}.issubset(ew['ew_spectra']):
+        raise ValueError('The prompt uncertainty must include the full electroweak normalization variation')
+    for model in models:
         group='HF' if model['instrumental']=='zero' else 'Instrumental'
-        for row in model['conditional_sufficient']:
+        for row in model['conditional_sufficient' if ew is None else 'tests']:
             if row['mass_hypotheses']==161:
                 key=group+('Median' if row['target_power']==.5 else 'Ninety')
                 numbers[key]=row['luminosity_fb_inv']
                 numbers[key+'Months']=row['design_months']
     if len(numbers)!=12:
         raise ValueError('Missing conditional or size-controlled probability targets')
+    anchor=next(row for row in results['crossings'] if row['power_requested']==.5)
+    numbers['GlobalPCheck']=1e7*anchor['checked_global_p']
+    numbers['GlobalPError']=1e7*anchor['checked_global_p_mc_se']
+    numbers['GlobalPowerCheck']=100*anchor['checked_power']
+    numbers['GlobalPowerError']=100*anchor['checked_power_mc_se']
     return ''.join('\\newcommand{\\'+k+'}{'+f'{v:.2f}'+'}\n' for k,v in numbers.items())
 
 
@@ -121,6 +130,12 @@ def lepton_yields(archive_path, rare_path):
             use=selected[f]
             mean=sum(v for row in rows for i,v in row['rates_fb'] if i in use)
             var=sum(v*(1 if i==j else 2) for row in rows for i,j,v in row['source_covariance_fb2'] if i in use and j in use)
+            if key==r'EW $4\ell jj$':
+                # Flavours from the same hard integral move together.
+                for nuisance in rare['shared_normalizations']:
+                    shift=sum(v for derivative in nuisance['derivatives_fb'].values()
+                              for i,v in derivative if i in use)
+                    var+=shift**2
             if var < -1e-12: raise ValueError('Negative variance in flavour table')
             events,error=10*mean,10*math.sqrt(max(0,var))
             if events==error==0:
@@ -130,6 +145,8 @@ def lepton_yields(archive_path, rare_path):
                 values.append(f'$({events/10**order:.1f}\\pm{error/10**order:.1f})10^{{{order}}}$')
             else:
                 decimals=3 if abs(events)<.1 else 2
+                if error>0:
+                    decimals=max(decimals,-math.floor(math.log10(error)))
                 values.append(f'${events:.{decimals}f}\\pm{error:.{decimals}f}$')
         lines.append(key+' & '+' & '.join(values)+r' \\')
     return '\n'.join([*lines,r'\botrule\end{tabular}',''])
@@ -167,6 +184,25 @@ def tracker_macros(path):
     if len(out)!=6:
         raise ValueError('Incomplete tracker study')
     return ''.join('\\newcommand{\\'+key+'}{'+f'{v:.2f}'+'}\n' for key,v in sorted(out.items()))
+
+
+def common_threshold_macros(folder,scenario):
+    weighted=scenario=='simulated_ew_weighted'
+    filename='ew-photon-common-threshold.json' if weighted else scenario+'-combined-coherent-shapes.json'
+    record=json.loads((folder/filename).read_text())
+    if record['scenario']!=scenario:
+        raise ValueError('Common-threshold check uses a different simulation')
+    if weighted:
+        family=set(record['ew_spectra'])
+        if len(family)!=11 or not {'rate_zero','rate_x4'}.issubset(family) or len(set(record['photon_spectra']))!=21:
+            raise ValueError('Incomplete photon and electroweak hypothesis families')
+    rows={r['target']:r for r in record['robust_crossings']}
+    out={}
+    for label,prob in [('Median',.5),('Ninety',.9)]:
+        row=rows[prob]
+        out['Shape'+label]=row['global_fb_inv']
+        out['Shape'+label+'Months']=row['design_months']
+    return ''.join('\\newcommand{\\'+key+'}{'+f'{v:.2f}'+'}\n' for key,v in out.items())
 
 
 def main():
@@ -216,8 +252,10 @@ def main():
            "The current benchmark uses the complete quark and gluon continua and five rare prompt four-lepton samples. The pure electroweak four-lepton plus two-jet contribution is evaluated separately." if a.full_quarks else
            "The simulation includes the quark and gluon continua, five rare prompt processes and the three flavours of non-Higgs electroweak four-lepton plus two-jet production, evaluated with weighted full tree amplitudes." if a.weighted_ew else
            "The simulation includes the quark and gluon continua, rare prompt processes and non-Higgs electroweak production of four leptons and two jets.")
-    expected[Path('sections/historical-numbers.tex')]=(macros(search,joint)+seminar_macros(data/'scheduled-looks.json')+
-        tracker_macros(data/'tracker-power.json')+
+    ew=json.loads((data/'ew-null-intervals.json').read_text()) if a.weighted_ew else None
+    seminars=data/('scheduled-looks-ew.json' if a.weighted_ew else 'scheduled-looks.json')
+    expected[Path('sections/historical-numbers.tex')]=(macros(search,joint,ew)+seminar_macros(seminars)+
+        tracker_macros(data/'tracker-power.json')+common_threshold_macros(data,scenario)+
         "\\newcommand{\\HistScope}{"+scope+"}\n").encode()
     expected[Path('sections/historical-calendar-rows.tex')]=calendar_table(calendars/'historical-calendar.csv').encode()
     expected[Path('sections/historical-assumptions.tex')]=assumptions_table(data,scenario).encode()

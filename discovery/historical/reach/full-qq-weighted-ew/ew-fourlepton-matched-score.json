@@ -1,0 +1,682 @@
+{
+  "scenario": "simulated_ew_weighted",
+  "channel": "fourlepton",
+  "tested_masses": 101,
+  "crossings_matched": [
+    {
+      "target": 0.5,
+      "matched_grid": [
+        {
+          "luminosity_fb_inv": 4.8,
+          "nominal_threshold": 16.254331758824634,
+          "protected_threshold": 16.737713594843523,
+          "nominal_power": 0.43375,
+          "protected_power": 0.41136538461538463
+        },
+        {
+          "luminosity_fb_inv": 4.95,
+          "nominal_threshold": 16.10491321476191,
+          "protected_threshold": 16.94426015060947,
+          "nominal_power": 0.4665961538461538,
+          "protected_power": 0.4354807692307692
+        },
+        {
+          "luminosity_fb_inv": 5.1,
+          "nominal_threshold": 16.040377964555148,
+          "protected_threshold": 17.45994516075357,
+          "nominal_power": 0.4838269230769231,
+          "protected_power": 0.43709615384615386
+        },
+        {
+          "luminosity_fb_inv": 5.1125,
+          "nominal_threshold": 16.013961952049865,
+          "protected_threshold": 17.440004553493203,
+          "nominal_power": 0.48851923076923076,
+          "protected_power": 0.44059615384615386
+        },
+        {
+          "luminosity_fb_inv": 5.125,
+          "nominal_threshold": 16.01731524225328,
+          "protected_threshold": 17.41207399624124,
+          "nominal_power": 0.4914230769230769,
+          "protected_power": 0.4431923076923077
+        },
+        {
+          "luminosity_fb_inv": 5.1375,
+          "nominal_threshold": 15.99102450288748,
+          "protected_threshold": 17.44000462776836,
+          "nominal_power": 0.4929423076923077,
+          "protected_power": 0.44553846153846155
+        },
+        {
+          "luminosity_fb_inv": 5.15,
+          "nominal_threshold": 16.084400808760407,
+          "protected_threshold": 17.43673620657782,
+          "nominal_power": 0.4949807692307692,
+          "protected_power": 0.44771153846153844
+        },
+        {
+          "luminosity_fb_inv": 5.1625,
+          "nominal_threshold": 16.063890590566412,
+          "protected_threshold": 17.40900835940534,
+          "nominal_power": 0.49775,
+          "protected_power": 0.4495
+        },
+        {
+          "luminosity_fb_inv": 5.175,
+          "nominal_threshold": 16.04342712295948,
+          "protected_threshold": 17.388019520388053,
+          "nominal_power": 0.5022115384615384,
+          "protected_power": 0.45363461538461536
+        },
+        {
+          "luminosity_fb_inv": 5.1875,
+          "nominal_threshold": 16.07553753614176,
+          "protected_threshold": 17.360419005270714,
+          "nominal_power": 0.5048269230769231,
+          "protected_power": 0.45898076923076925
+        },
+        {
+          "luminosity_fb_inv": 5.2,
+          "nominal_threshold": 16.049571758070282,
+          "protected_threshold": 17.33288125538326,
+          "nominal_power": 0.5061538461538462,
+          "protected_power": 0.45771153846153845
+        },
+        {
+          "luminosity_fb_inv": 5.2125,
+          "nominal_threshold": 16.0438813646299,
+          "protected_threshold": 17.324352972362515,
+          "nominal_power": 0.5094038461538462,
+          "protected_power": 0.4628653846153846
+        },
+        {
+          "luminosity_fb_inv": 5.225,
+          "nominal_threshold": 16.02367334175048,
+          "protected_threshold": 17.313213342556153,
+          "nominal_power": 0.5140769230769231,
+          "protected_power": 0.4665
+        },
+        {
+          "luminosity_fb_inv": 5.2375,
+          "nominal_threshold": 16.00338668635503,
+          "protected_threshold": 17.285866763600602,
+          "nominal_power": 0.5204807692307692,
+          "protected_power": 0.4744423076923077
+        },
+        {
+          "luminosity_fb_inv": 5.25,
+          "nominal_threshold": 16.003438833215423,
+          "protected_threshold": 17.258581756731623,
+          "nominal_power": 0.5220384615384616,
+          "protected_power": 0.4730384615384615
+        },
+        {
+          "luminosity_fb_inv": 5.2625,
+          "nominal_threshold": 15.997864066236122,
+          "protected_threshold": 17.231358028934064,
+          "nominal_power": 0.5260384615384616,
+          "protected_power": 0.47934615384615387
+        },
+        {
+          "luminosity_fb_inv": 5.275,
+          "nominal_threshold": 15.977779969141494,
+          "protected_threshold": 17.21138828057671,
+          "nominal_power": 0.5275384615384615,
+          "protected_power": 0.4808076923076923
+        },
+        {
+          "luminosity_fb_inv": 5.2875,
+          "nominal_threshold": 15.961272965429567,
+          "protected_threshold": 17.184287193157527,
+          "nominal_power": 0.527576923076923,
+          "protected_power": 0.4796346153846154
+        },
+        {
+          "luminosity_fb_inv": 5.3,
+          "nominal_threshold": 15.937745912855735,
+          "protected_threshold": 17.208961301258107,
+          "nominal_power": 0.534826923076923,
+          "protected_power": 0.48859615384615385
+        },
+        {
+          "luminosity_fb_inv": 5.3125,
+          "nominal_threshold": 15.917799955382582,
+          "protected_threshold": 17.130265971165798,
+          "nominal_power": 0.5315192307692308,
+          "protected_power": 0.48646153846153845
+        },
+        {
+          "luminosity_fb_inv": 5.325,
+          "nominal_threshold": 15.897889312377375,
+          "protected_threshold": 17.170750326018407,
+          "nominal_power": 0.5378076923076923,
+          "protected_power": 0.4934230769230769
+        },
+        {
+          "luminosity_fb_inv": 5.3375,
+          "nominal_threshold": 15.878027040558406,
+          "protected_threshold": 17.143898086815554,
+          "nominal_power": 0.5397884615384615,
+          "protected_power": 0.4953076923076923
+        },
+        {
+          "luminosity_fb_inv": 5.35,
+          "nominal_threshold": 16.00506227365415,
+          "protected_threshold": 17.117105133398958,
+          "nominal_power": 0.5447692307692308,
+          "protected_power": 0.5004615384615385
+        },
+        {
+          "luminosity_fb_inv": 5.3625,
+          "nominal_threshold": 15.98925608704811,
+          "protected_threshold": 17.090371188930938,
+          "nominal_power": 0.5396153846153846,
+          "protected_power": 0.49490384615384614
+        },
+        {
+          "luminosity_fb_inv": 5.375,
+          "nominal_threshold": 15.973484768879294,
+          "protected_threshold": 17.072130144602504,
+          "nominal_power": 0.5477115384615384,
+          "protected_power": 0.5013461538461539
+        },
+        {
+          "luminosity_fb_inv": 5.3875,
+          "nominal_threshold": 15.980881318130058,
+          "protected_threshold": 17.045514504749633,
+          "nominal_power": 0.5426538461538462,
+          "protected_power": 0.5033269230769231
+        },
+        {
+          "luminosity_fb_inv": 5.4,
+          "nominal_threshold": 16.00765614479671,
+          "protected_threshold": 17.018957054932503,
+          "nominal_power": 0.5468076923076923,
+          "protected_power": 0.509576923076923
+        }
+      ],
+      "nominal": {
+        "sufficient_luminosity_fb_inv": 5.175,
+        "design_months": 6.21,
+        "checked_power": 0.5017214285714285,
+        "power_mc_se": 0.0013362982897426369,
+        "common_score_threshold": 16.04342712295948,
+        "independent_null": {
+          "probability": 2.870795126957764e-07,
+          "mc_se": 7.469390566730943e-10,
+          "sum_local_probabilities": 4.5001650335322547e-07,
+          "max_local_probability": 1.4166319776090633e-08,
+          "mean_multiplicity_reciprocal": 0.6379310770975056
+        },
+        "alternative_nulls": {},
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-06-17",
+            "seminar": "2005-07-04"
+          },
+          "ssc_plan": {
+            "data": "2005-11-04",
+            "seminar": "2005-12-13"
+          }
+        }
+      },
+      "protected": {
+        "sufficient_luminosity_fb_inv": 5.375,
+        "design_months": 6.45,
+        "checked_power": 0.5032928571428571,
+        "power_mc_se": 0.0013362772303568832,
+        "common_score_threshold": 17.072130144602504,
+        "independent_null": {
+          "probability": 2.521653164336231e-07,
+          "mc_se": 6.642590592809284e-10,
+          "sum_local_probabilities": 3.8618568465023517e-07,
+          "max_local_probability": 6.04625602313129e-08,
+          "mean_multiplicity_reciprocal": 0.6529639146567716
+        },
+        "alternative_nulls": {
+          "central": {
+            "probability": 1.2622185432889178e-07,
+            "mc_se": 4.978042539280439e-10,
+            "sum_local_probabilities": 1.9475182840106902e-07,
+            "max_local_probability": 4.920146828777167e-09,
+            "mean_multiplicity_reciprocal": 0.6481164021164021
+          },
+          "peak_up": {
+            "probability": 1.2639570493787964e-07,
+            "mc_se": 4.949721434462534e-10,
+            "sum_local_probabilities": 1.9494611235993504e-07,
+            "max_local_probability": 4.920155465551849e-09,
+            "mean_multiplicity_reciprocal": 0.6483622751322752
+          },
+          "peak_down": {
+            "probability": 1.2676172619380886e-07,
+            "mc_se": 4.967823514682297e-10,
+            "sum_local_probabilities": 1.9455917521532754e-07,
+            "max_local_probability": 4.920138192015774e-09,
+            "mean_multiplicity_reciprocal": 0.6515330158730158
+          },
+          "tail_up": {
+            "probability": 1.3519014589142857e-07,
+            "mc_se": 5.318721056851754e-10,
+            "sum_local_probabilities": 2.084875859661915e-07,
+            "max_local_probability": 8.911786620016646e-09,
+            "mean_multiplicity_reciprocal": 0.6484325925925926
+          },
+          "tail_down": {
+            "probability": 1.2232512313958987e-07,
+            "mc_se": 4.777775868240592e-10,
+            "sum_local_probabilities": 1.8799576343537025e-07,
+            "max_local_probability": 4.82579403133046e-09,
+            "mean_multiplicity_reciprocal": 0.6506802116402116
+          },
+          "jet15": {
+            "probability": 1.259865193897265e-07,
+            "mc_se": 4.956717039035244e-10,
+            "sum_local_probabilities": 1.9452774908527753e-07,
+            "max_local_probability": 4.915826821941974e-09,
+            "mean_multiplicity_reciprocal": 0.6476532010582009
+          },
+          "jet20": {
+            "probability": 1.2505218307006741e-07,
+            "mc_se": 4.922877105547088e-10,
+            "sum_local_probabilities": 1.9386593143662207e-07,
+            "max_local_probability": 4.912470719989612e-09,
+            "mean_multiplicity_reciprocal": 0.6450446560846561
+          },
+          "leading_zero": {
+            "probability": 1.2233634294952313e-07,
+            "mc_se": 4.80174175373855e-10,
+            "sum_local_probabilities": 1.8877127032085364e-07,
+            "max_local_probability": 4.920146828777167e-09,
+            "mean_multiplicity_reciprocal": 0.6480665343915344
+          },
+          "leading_x4": {
+            "probability": 1.8467582356860215e-07,
+            "mc_se": 7.489942268691106e-10,
+            "sum_local_probabilities": 2.8572767917171545e-07,
+            "max_local_probability": 3.668173162050716e-08,
+            "mean_multiplicity_reciprocal": 0.6463350841750842
+          },
+          "rate_zero": {
+            "probability": 1.138355481720683e-07,
+            "mc_se": 4.4518370068008406e-10,
+            "sum_local_probabilities": 1.7539295306943645e-07,
+            "max_local_probability": 4.507867954765021e-09,
+            "mean_multiplicity_reciprocal": 0.6490314814814815
+          },
+          "rate_x4": {
+            "probability": 2.53148324588818e-07,
+            "mc_se": 1.0190496375027986e-09,
+            "sum_local_probabilities": 3.8618568465023517e-07,
+            "max_local_probability": 6.04625602313129e-08,
+            "mean_multiplicity_reciprocal": 0.6555093434343433
+          }
+        },
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-07-04",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": {
+            "data": "2005-11-11",
+            "seminar": "2005-12-13"
+          }
+        }
+      }
+    },
+    {
+      "target": 0.9,
+      "matched_grid": [
+        {
+          "luminosity_fb_inv": 8.55,
+          "nominal_threshold": 16.369500430990207,
+          "protected_threshold": 17.410238119057738,
+          "nominal_power": 0.8645961538461538,
+          "protected_power": 0.8418269230769231
+        },
+        {
+          "luminosity_fb_inv": 8.7,
+          "nominal_threshold": 16.304713740115826,
+          "protected_threshold": 17.254255032267817,
+          "nominal_power": 0.8784615384615385,
+          "protected_power": 0.8577692307692307
+        },
+        {
+          "luminosity_fb_inv": 8.85,
+          "nominal_threshold": 16.267986746095158,
+          "protected_threshold": 17.143946635788424,
+          "nominal_power": 0.8846153846153846,
+          "protected_power": 0.8564038461538461
+        },
+        {
+          "luminosity_fb_inv": 9.0,
+          "nominal_threshold": 16.38980898899006,
+          "protected_threshold": 17.386621496510415,
+          "nominal_power": 0.8930769230769231,
+          "protected_power": 0.8666923076923077
+        },
+        {
+          "luminosity_fb_inv": 9.15,
+          "nominal_threshold": 16.36266874273064,
+          "protected_threshold": 17.58783051607002,
+          "nominal_power": 0.89575,
+          "protected_power": 0.8694807692307692
+        },
+        {
+          "luminosity_fb_inv": 9.1625,
+          "nominal_threshold": 16.38015519854237,
+          "protected_threshold": 17.60151196679021,
+          "nominal_power": 0.8994230769230769,
+          "protected_power": 0.8695961538461539
+        },
+        {
+          "luminosity_fb_inv": 9.175,
+          "nominal_threshold": 16.364479648666148,
+          "protected_threshold": 17.695339487831614,
+          "nominal_power": 0.8981346153846154,
+          "protected_power": 0.8692115384615384
+        },
+        {
+          "luminosity_fb_inv": 9.1875,
+          "nominal_threshold": 16.348824162180243,
+          "protected_threshold": 17.67788888645262,
+          "nominal_power": 0.9003653846153846,
+          "protected_power": 0.8704807692307692
+        },
+        {
+          "luminosity_fb_inv": 9.2,
+          "nominal_threshold": 16.33901453187557,
+          "protected_threshold": 17.81438413625917,
+          "nominal_power": 0.9012692307692308,
+          "protected_power": 0.8666923076923077
+        },
+        {
+          "luminosity_fb_inv": 9.2125,
+          "nominal_threshold": 16.3869971974206,
+          "protected_threshold": 17.90420811748451,
+          "nominal_power": 0.9004615384615384,
+          "protected_power": 0.8653846153846154
+        },
+        {
+          "luminosity_fb_inv": 9.225,
+          "nominal_threshold": 16.371407226550048,
+          "protected_threshold": 17.885050192867755,
+          "nominal_power": 0.90175,
+          "protected_power": 0.8683076923076923
+        },
+        {
+          "luminosity_fb_inv": 9.2375,
+          "nominal_threshold": 16.36366294401967,
+          "protected_threshold": 17.865916827016367,
+          "nominal_power": 0.9039615384615385,
+          "protected_power": 0.8688461538461538
+        },
+        {
+          "luminosity_fb_inv": 9.25,
+          "nominal_threshold": 16.34532158986404,
+          "protected_threshold": 17.89822863240726,
+          "nominal_power": 0.9042692307692307,
+          "protected_power": 0.8689807692307693
+        },
+        {
+          "luminosity_fb_inv": 9.2625,
+          "nominal_threshold": 16.33698889398585,
+          "protected_threshold": 17.8791478949083,
+          "nominal_power": 0.9075961538461539,
+          "protected_power": 0.8721923076923077
+        },
+        {
+          "luminosity_fb_inv": 9.275,
+          "nominal_threshold": 16.334274735209224,
+          "protected_threshold": 17.860091517594824,
+          "nominal_power": 0.9087307692307692,
+          "protected_power": 0.8742884615384615
+        },
+        {
+          "luminosity_fb_inv": 9.2875,
+          "nominal_threshold": 16.318785491229175,
+          "protected_threshold": 17.860394971913077,
+          "nominal_power": 0.9064038461538462,
+          "protected_power": 0.8725576923076923
+        },
+        {
+          "luminosity_fb_inv": 9.3,
+          "nominal_threshold": 16.303315827552428,
+          "protected_threshold": 17.88527908255174,
+          "nominal_power": 0.9088846153846154,
+          "protected_power": 0.8740192307692307
+        },
+        {
+          "luminosity_fb_inv": 9.45,
+          "nominal_threshold": 16.255562696477337,
+          "protected_threshold": 17.771662209484226,
+          "nominal_power": 0.9191153846153847,
+          "protected_power": 0.8887692307692308
+        },
+        {
+          "luminosity_fb_inv": 9.6,
+          "nominal_threshold": 16.250680599372657,
+          "protected_threshold": 17.60963055479142,
+          "nominal_power": 0.9165384615384615,
+          "protected_power": 0.8922307692307693
+        },
+        {
+          "luminosity_fb_inv": 9.6125,
+          "nominal_threshold": 16.301971879822183,
+          "protected_threshold": 17.591224775248076,
+          "nominal_power": 0.9176730769230769,
+          "protected_power": 0.8927115384615385
+        },
+        {
+          "luminosity_fb_inv": 9.625,
+          "nominal_threshold": 16.339824948268497,
+          "protected_threshold": 17.572841608619967,
+          "nominal_power": 0.9195192307692308,
+          "protected_power": 0.896
+        },
+        {
+          "luminosity_fb_inv": 9.6375,
+          "nominal_threshold": 16.332478753041286,
+          "protected_threshold": 17.55448099585941,
+          "nominal_power": 0.9196538461538462,
+          "protected_power": 0.9023076923076923
+        },
+        {
+          "luminosity_fb_inv": 9.65,
+          "nominal_threshold": 16.317571618869316,
+          "protected_threshold": 17.53614287815009,
+          "nominal_power": 0.9202884615384616,
+          "protected_power": 0.902826923076923
+        },
+        {
+          "luminosity_fb_inv": 9.6625,
+          "nominal_threshold": 16.30268262157111,
+          "protected_threshold": 17.517827196905483,
+          "nominal_power": 0.9197692307692308,
+          "protected_power": 0.9025384615384615
+        },
+        {
+          "luminosity_fb_inv": 9.675,
+          "nominal_threshold": 16.32047459188329,
+          "protected_threshold": 17.499533893768216,
+          "nominal_power": 0.9222884615384616,
+          "protected_power": 0.9049615384615385
+        },
+        {
+          "luminosity_fb_inv": 9.6875,
+          "nominal_threshold": 16.30295875176823,
+          "protected_threshold": 17.48126291060838,
+          "nominal_power": 0.9215576923076924,
+          "protected_power": 0.9048461538461539
+        },
+        {
+          "luminosity_fb_inv": 9.7,
+          "nominal_threshold": 16.343858578932004,
+          "protected_threshold": 17.546288133670277,
+          "nominal_power": 0.92325,
+          "protected_power": 0.8999038461538461
+        },
+        {
+          "luminosity_fb_inv": 9.7125,
+          "nominal_threshold": 16.345677592856646,
+          "protected_threshold": 17.528067523137604,
+          "nominal_power": 0.9246730769230769,
+          "protected_power": 0.9018846153846154
+        },
+        {
+          "luminosity_fb_inv": 9.725,
+          "nominal_threshold": 16.360125570250876,
+          "protected_threshold": 17.50986906109046,
+          "nominal_power": 0.924826923076923,
+          "protected_power": 0.9025192307692308
+        },
+        {
+          "luminosity_fb_inv": 9.7375,
+          "nominal_threshold": 16.34754541097226,
+          "protected_threshold": 17.49169269029073,
+          "nominal_power": 0.9252692307692307,
+          "protected_power": 0.9025192307692308
+        },
+        {
+          "luminosity_fb_inv": 9.75,
+          "nominal_threshold": 16.370755830897203,
+          "protected_threshold": 17.473538353722176,
+          "nominal_power": 0.92725,
+          "protected_power": 0.9049615384615385
+        }
+      ],
+      "nominal": {
+        "sufficient_luminosity_fb_inv": 9.2,
+        "design_months": 11.04,
+        "checked_power": 0.9023928571428571,
+        "power_mc_se": 0.0007931852086024882,
+        "common_score_threshold": 16.33901453187557,
+        "independent_null": {
+          "probability": 2.7737947642038046e-07,
+          "mc_se": 6.704023627130907e-10,
+          "sum_local_probabilities": 4.056881650469547e-07,
+          "max_local_probability": 9.964814157751698e-09,
+          "mean_multiplicity_reciprocal": 0.6837258276643992
+        },
+        "alternative_nulls": {},
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-10-05",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": {
+            "data": "2006-07-15",
+            "seminar": "2006-12-13",
+            "extrapolated_at_design": true
+          }
+        }
+      },
+      "protected": {
+        "sufficient_luminosity_fb_inv": 9.6375,
+        "design_months": 11.565,
+        "checked_power": 0.9004571428571428,
+        "power_mc_se": 0.0008001521138182498,
+        "common_score_threshold": 17.55448099585941,
+        "independent_null": {
+          "probability": 2.643884023742188e-07,
+          "mc_se": 6.639493635190186e-10,
+          "sum_local_probabilities": 3.841896803825198e-07,
+          "max_local_probability": 5.7243387281908353e-08,
+          "mean_multiplicity_reciprocal": 0.6881715357658216
+        },
+        "alternative_nulls": {
+          "central": {
+            "probability": 7.72660814199539e-08,
+            "mc_se": 2.774474657831703e-10,
+            "sum_local_probabilities": 1.1113105311591725e-07,
+            "max_local_probability": 3.332137439331643e-09,
+            "mean_multiplicity_reciprocal": 0.6952699470899472
+          },
+          "peak_up": {
+            "probability": 7.707334181567103e-08,
+            "mc_se": 2.780951035116507e-10,
+            "sum_local_probabilities": 1.1126693317028354e-07,
+            "max_local_probability": 3.3321375012060414e-09,
+            "mean_multiplicity_reciprocal": 0.6926886507936509
+          },
+          "peak_down": {
+            "probability": 7.751936570851003e-08,
+            "mc_se": 2.7629452864272074e-10,
+            "sum_local_probabilities": 1.109965509239193e-07,
+            "max_local_probability": 3.332137377457245e-09,
+            "mean_multiplicity_reciprocal": 0.6983943650793651
+          },
+          "tail_up": {
+            "probability": 9.048752541444558e-08,
+            "mc_se": 3.259799607861503e-10,
+            "sum_local_probabilities": 1.2959547711858056e-07,
+            "max_local_probability": 6.280397810061968e-09,
+            "mean_multiplicity_reciprocal": 0.6982305820105821
+          },
+          "tail_down": {
+            "probability": 7.169550916995473e-08,
+            "mc_se": 2.5921145264877664e-10,
+            "sum_local_probabilities": 1.0362993425049863e-07,
+            "max_local_probability": 3.332026474795031e-09,
+            "mean_multiplicity_reciprocal": 0.6918416931216933
+          },
+          "jet15": {
+            "probability": 7.702285555743057e-08,
+            "mc_se": 2.7804978226051953e-10,
+            "sum_local_probabilities": 1.1096968620787225e-07,
+            "max_local_probability": 3.3321201030445746e-09,
+            "mean_multiplicity_reciprocal": 0.6940891534391536
+          },
+          "jet20": {
+            "probability": 7.714561890531425e-08,
+            "mc_se": 2.7600159976565743e-10,
+            "sum_local_probabilities": 1.1059328116853013e-07,
+            "max_local_probability": 3.329506278628307e-09,
+            "mean_multiplicity_reciprocal": 0.6975615343915343
+          },
+          "leading_zero": {
+            "probability": 7.183787240811392e-08,
+            "mc_se": 2.599413405097536e-10,
+            "sum_local_probabilities": 1.0408389848076952e-07,
+            "max_local_probability": 3.332137439331643e-09,
+            "mean_multiplicity_reciprocal": 0.6901919841269842
+          },
+          "leading_x4": {
+            "probability": 1.908108963397904e-07,
+            "mc_se": 7.139028393573477e-10,
+            "sum_local_probabilities": 2.7219413314264693e-07,
+            "max_local_probability": 3.668699970471247e-08,
+            "mean_multiplicity_reciprocal": 0.7010103198653199
+          },
+          "rate_zero": {
+            "probability": 6.633109824830846e-08,
+            "mc_se": 2.3844064854810173e-10,
+            "sum_local_probabilities": 9.568574975352894e-08,
+            "max_local_probability": 3.2751352447154885e-09,
+            "mean_multiplicity_reciprocal": 0.6932181481481482
+          },
+          "rate_x4": {
+            "probability": 2.656488498343084e-07,
+            "mc_se": 1.0108195540043045e-09,
+            "sum_local_probabilities": 3.841896803825198e-07,
+            "max_local_probability": 5.7243387281908353e-08,
+            "mean_multiplicity_reciprocal": 0.6914523304473306
+          }
+        },
+        "calendar": {
+          "lhc_like": {
+            "data": "2005-10-16",
+            "seminar": "2005-12-13"
+          },
+          "ssc_plan": {
+            "data": "2006-07-24",
+            "seminar": "2006-12-13",
+            "extrapolated_at_design": true
+          }
+        }
+      }
+    }
+  ],
+  "scope": "The score is computed with the same nominal background and signal weights for both null calibrations at each luminosity. The alternative injections, seed, luminosity grid and decision rule at exact ties are shared. The protected cutoff is constrained to be at least the nominal cutoff and covers all eleven EW models via stochastic domination. The first independently sufficient tested exposure is reported to a grid precision of 0.0125 fb^-1 near the crossing. The integer-count rejection region can change discontinuously with exposure."
+}

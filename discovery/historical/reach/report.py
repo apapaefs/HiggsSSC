@@ -40,7 +40,7 @@ def main():
             writer.writerow([s["scenario"],s["channel"],s["power"],s["local_fb_inv"],s["global_fb_inv"],s["design_months"],*dates,chosen])
     pack=dict(primary=source,all_scenarios=measures,
               scope="Photon normalization fitted with local sidebands; accepted background shape and four-lepton central rates conditioned on the indicated scenario.")
-    for name in ("simulated-auxiliary","simulated-control-bound","simulated-combined-shape-envelope","joint-profile","independent-tail","simultaneous-backgrounds","simultaneous","scheduled-looks","instrumental-sweep","tracker-power","ew-profile"):
+    for name in ("simulated-auxiliary","simulated-control-bound","simulated-combined-shape-envelope","joint-profile","independent-tail","simultaneous-backgrounds","simultaneous","scheduled-looks","instrumental-sweep","tracker-power","ew-profile","ew-null-audit","ew-null-intervals","ew-photon-common-threshold","ew-fourlepton-common-threshold","ew-fourlepton-matched-score","scheduled-looks-ew"):
         path=args.results/(name+".json")
         if path.exists():pack[name]=json.loads(path.read_text())
     for path in args.results.glob("*-coherent-shapes*.json"):

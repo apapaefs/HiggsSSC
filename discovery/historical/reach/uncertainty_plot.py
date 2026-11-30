@@ -23,6 +23,10 @@ def main():
     p.add_argument('--output',type=Path,default=HERE/'simulated-figures/uncertainty-power.pdf')
     a=p.parse_args();raw=json.loads(a.joint.read_text())
     if raw['scenario']!=a.scenario:raise ValueError('Inconsistent input model')
+    ew=None
+    interval=a.joint.parent/'ew-null-intervals.json'
+    if a.scenario=='simulated_ew_weighted' and interval.exists():
+        ew=json.loads(interval.read_text())
     with a.power_table.open() as stream:
         nominal=[r for r in csv.DictReader(stream) if r['channel']=='combined']
     rows=[dict(model='nominal_scan',luminosity_fb_inv=float(r['luminosity_fb_inv']),power=float(r['global_power']),
@@ -34,6 +38,9 @@ def main():
         model.p0=raw['photon_null_transfer']['fraction_ceiling']
         model.wg=np.log((model.p1/(1-model.p1))/(model.p0/(1-model.p0)))
         model.gmax=raw['electron_stress']['conservative_sum_fb'] if tag.endswith('electron') else 0.
+        if ew and tag!='photon_only':
+            i=model.model.anchor;lo=ew['lepton_prompt_minimum_fb'][i];hi=ew['lepton_prompt_maximum_fb'][i]
+            model.s4+=model.b4-lo;model.b4=lo;model.gmax+=hi-lo
         level=ALPHA/len(model.model.mass)
         for x in np.arange(1.,14.01,.5):
             rows.append(dict(model=tag,luminosity_fb_inv=x,power=model.power(x,level),
@@ -42,7 +49,7 @@ def main():
         w=csv.DictWriter(stream,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
     fig,ax=plt.subplots(figsize=(6.7,4.),layout='constrained')
     styles=[('nominal_scan','Combined, nominal scan','#272a2c','-'),
-            ('photon_transfer_HF','Combined, photon transfer and heavy flavour','#177e82','-'),
+            ('photon_transfer_HF',('Combined, photon transfer, EW and heavy flavour' if ew else 'Combined, photon transfer and heavy flavour'),'#177e82','-'),
             ('photon_transfer_HF_electron','Also allowing instrumental electrons','#995c28','-'),
             ('photon_only','Diphotons alone, photon transfer envelope','#5871a1','--')]
     for tag,label,color,line in styles:

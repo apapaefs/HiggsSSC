@@ -1,5 +1,6 @@
 """Verify or regenerate the published finite-statistics SSC historical search benchmark."""
 import argparse
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -21,8 +22,11 @@ def commands(folder,central=CENTRAL):
     out=[]
     for channel in ('diphoton','fourlepton','combined'):
         out.append(('scan.py',central,channel,folder/(central+'-'+channel+'.json')))
-    spectrum_variants=('simulated_ew_peak_up','simulated_ew_peak_down','simulated_ew_tail_up','simulated_ew_tail_down')
+    spectrum_variants=('simulated_ew_peak_up','simulated_ew_peak_down','simulated_ew_tail_up','simulated_ew_tail_down','simulated_ew_jet15','simulated_ew_jet20','simulated_ew_leading_zero','simulated_ew_leading_x4','simulated_ew_rate_zero','simulated_ew_rate_x4')
     variations=VARIATIONS+spectrum_variants if central=='simulated_ew_weighted' else VARIATIONS
+    if central=='simulated_ew_weighted':
+        for rate in ('simulated_ew_rate_zero','simulated_ew_rate_x4'):
+            out.append(('scan.py',rate,'fourlepton',folder/(rate+'-fourlepton.json')))
     for scenario,channels in [(central,('diphoton','combined'))]+[(x,('combined',)) for x in variations]:
         for channel in channels:
             out.append(('sideband_scan.py',scenario,channel,folder/(scenario+'-'+channel+'-sideband-scan.json')))
@@ -73,6 +77,41 @@ def verify(folder,central=CENTRAL):
         if len(values)!=8 or any(b<a for a,b in zip(values,values[1:])):raise ValueError('Invalid cumulative discovery probability')
     joint=json.loads((folder/'simultaneous.json').read_text())
     if len(joint['mass_grid'])!=161:raise ValueError('Incomplete joint mass grid')
+    if weighted:
+        audit=json.loads((folder/'ew-profile.json').read_text())
+        if audit['weighted_input_sha256']!=hashlib.sha256(prompt.read_bytes()).hexdigest():
+            raise ValueError('Weighted EW diagnostic was calculated on different source events')
+        if len(audit['mass_windows'])!=101 or audit['number_shared_proposal_integrals']!=len(origins['shared_normalizations']):
+            raise ValueError('Incomplete mass-dependent EW covariance diagnostics')
+        if any(min(r['ew_fb'],r['source_se_fb'],r['shared_integration_se_fb'])<0 for r in audit['mass_windows']):
+            raise ValueError('Unphysical weighted EW moment')
+        joint_shapes=json.loads((folder/'ew-photon-common-threshold.json').read_text())
+        from ew_joint_shapes import sources
+        _,_,upper,gamma,manifest=sources()
+        if (joint_shapes['input_fingerprints']!=manifest or joint_shapes['upper_lepton_cell_rates_fb']!=upper.tolist()
+                or set(joint_shapes['photon_spectra'])!=set(gamma)):
+            raise ValueError('Changed physical sources or spectra in the joint calibration')
+        null_ew=json.loads((folder/'ew-null-audit.json').read_text())
+        expected=set(manifest['ew_shape_sha256'])
+        if (len(joint_shapes['photon_spectra'])!=21 or set(joint_shapes['ew_spectra'])!=expected or
+                set(null_ew['ew_spectra'])!={'central',*(s for s in expected if s!='nominal')} or len(expected)!=11):
+            raise ValueError('Incomplete jointly calibrated EW and photon shape alternatives')
+        lepton=json.loads((folder/'ew-fourlepton-common-threshold.json').read_text())
+        if len(lepton['ew_spectra'])!=11 or lepton['mass_hypotheses']!=101:raise ValueError('Incomplete lepton-only test')
+        for t in lepton['robust_crossings']:
+            v=t['independent_upper_null_check']
+            if v['probability']>1.025*ALPHA+5*v['mc_se']:raise ValueError('Incorrect robust 4-lepton global size')
+        matched=json.loads((folder/'ew-fourlepton-matched-score.json').read_text())
+        for r in matched['crossings_matched']:
+            if r['protected']['checked_power']<r['target'] or any(q['protected_threshold']<q['nominal_threshold'] for q in r['matched_grid']):
+                raise ValueError('Inconsistent matched lepton threshold/power')
+        date_ew=json.loads((folder/'scheduled-looks-ew.json').read_text())
+        if date_ew['ew_extra_interval_at_125_fb']<=0:raise ValueError('Repeated-look EW interval is absent')
+        for r in joint_shapes['robust_crossings']+null_ew['coherent_EW_null_calibrated_crossings']:
+            if abs(r['checked_power']-r['target'])>max(.018,5*r['power_mc_se']):raise ValueError('Failed combined EW power validation')
+            if any(q['probability']>1.025*ALPHA+5*q['mc_se'] for q in r['null_checks'].values()):
+                raise ValueError('EW/photon common threshold has incorrect size')
+        if not (folder/'tracker-power.json').exists():raise ValueError('Missing calibrated tracker comparison')
     for r in joint['results']+joint['peak_mc_variations']:
         for t in r['conditional_sufficient']:
             if t['achieved_power']<t['target_power']-1e-7:
@@ -111,8 +150,15 @@ def main():
             ['excursion.py',*[f for _,s,_,f in commands(folder,central) if s==central],'--output',folder/'independent-tail.json'],
             ['instrumental_sweep.py','--scenario',central,'--joint',folder/'simultaneous.json','--output',folder/'instrumental-sweep.json'],
             ['scheduled_looks.py','--scenario',central,'--joint',folder/'simultaneous.json','--output',folder/'scheduled-looks.json']]
-    if a.weighted_ew:second.append(['ew_profile.py','--output',folder/'ew-profile.json'])
+    if a.weighted_ew:
+        second.append(['ew_profile.py','--output',folder/'ew-profile.json'])
+        second.append(['ew_null_audit.py','--results',folder,'--jobs',str(min(a.jobs,2))])
+        second.append(['ew_joint_shapes.py','--results',folder,'--jobs',str(min(a.jobs,2))])
+        second.append(['ew_fourlepton.py','--output',folder/'ew-fourlepton-common-threshold.json','--jobs',str(min(a.jobs,2))])
+        second.append(['ew_fourlepton_matched.py','--output',folder/'ew-fourlepton-matched-score.json','--jobs',str(min(a.jobs,2))])
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(run,second))
+    if a.weighted_ew:run(['scheduled_looks.py','--scenario',central,'--joint',folder/'simultaneous.json',
+                          '--ew-interval',folder/'ew-null-intervals.json','--output',folder/'scheduled-looks-ew.json'])
     run(['summary.py','--scenario',central,'--results',folder,'--output',folder])
     run(['uncertainty_plot.py','--scenario',central,'--joint',folder/'simultaneous.json','--power-table',folder/'sideband-discovery-power.csv','--output',folder/'uncertainty-power.pdf'])
     run(['report.py','--results',folder,'--output',folder])

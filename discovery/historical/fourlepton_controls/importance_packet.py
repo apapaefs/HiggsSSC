@@ -26,12 +26,16 @@ def tagged(array, index):
     return output
 
 
-def pack(inputs, results, dest):
+def pack(inputs, results, dest, supplements=()):
     meta = []
     ma = []
     ob = []
     ha = []
-    for src in sorted(inputs.glob("*/hard.json")):
+    files=sorted((src,root) for directory,root in [(inputs,results),*supplements]
+                 for src in directory.glob("*/hard.json"))
+    if len({s.parent.name for s,_ in files})!=len(files):
+        raise ValueError("Duplicated hard-source campaign identifier")
+    for src,results in files:
         d = src.parent
         parsed = json.loads(src.read_text())
         name = d.name
@@ -40,6 +44,8 @@ def pack(inputs, results, dest):
         if not pred.is_file() or not rec.is_file():
             raise ValueError(f"Awaiting {name}")
         receipt = json.loads(rec.read_text())
+        if receipt["generated"] != receipt["showered"]:
+            raise ValueError(f"Unrecovered physical hard sources in {name}")
         norm = json.loads((d / "normalization.json").read_text())
         if hashlib.sha256(pred.read_bytes()).hexdigest() != receipt["candidate_sha256"]:
             raise ValueError(f"Source packet mismatch {name}")
@@ -78,11 +84,18 @@ def pack(inputs, results, dest):
                     ("truth_mass", "f8"),
                     ("rate_fb", "f8"),
                     ("loose_fiducial", "?"),
+                    ("jet_min_pt", "f8"),
                 ],
             )
             hard["source"] = w["original_id"]
             hard["truth_mass"] = m
             hard["rate_fb"] = w["rate_fb"]
+            jets = p[~mask].reshape(len(p), 2, 5)
+            hard["jet_min_pt"] = np.hypot(jets[:, :, 2], jets[:, :, 3]).min(1)
+            if np.min(hard["jet_min_pt"]) < 10 - 1e-6:
+                raise ValueError(
+                    "An EW hard jet falls below the defined generation boundary"
+                )
             hard["loose_fiducial"] = (
                 (transverse.min(1) > 6) & (abs(eta).max(1) < 3) & pairs
             )
@@ -246,6 +259,8 @@ def project(packet, five, mass_obs, out, obs_out):
                     truth_range=r["truth_window_gev"],
                     proposal_seed_offset=r["independent_seed_offset"],
                     normalization_weight=factors[i],
+                    inclusive_hard_rate_fb=float(hard_weight[hard["case"]==i].sum()),
+                    inclusive_hard_mc_se_fb=float(np.linalg.norm(hard_weight[hard["case"]==i])),
                     hard_normalization_id=n["id"],
                     truth_to_reconstructed=migration,
                     generated=receipt_count(r),
@@ -290,6 +305,47 @@ def project(packet, five, mass_obs, out, obs_out):
                 },
             )
         )
+    hardkeys = dict(
+        zip(
+            zip(hard["case"].tolist(), hard["source"].tolist()),
+            hard["jet_min_pt"].tolist(),
+        )
+    )
+    jets = np.array([hardkeys[int(v["case"]), int(v["source"])] for v in mass])
+    thresholds = {}
+    cut_shapes={}
+    for name, ids in [("all_ew", list(range(len(meta)))), *sampleids.items()]:
+        proc = np.isin(mass["case"], ids)
+        cut_shapes[name]={}
+        for cut in (10,15,20):
+            passed=proc&(jets>=cut-1e-7)
+            cut_shapes[name][str(cut)]=cells(mass[passed],mass_weight[passed],"mass",edges)
+        vals = {}
+        for lo, hi in WINDOWS:
+            region = proc & (mass["mass"] >= lo) & (mass["mass"] < hi)
+            nominal = counts(mass[region], mass_weight[region])
+            rate = nominal["selected_fb"]
+            outstats = {}
+            for cut in (10, 15, 20):
+                mask = region & (jets >= cut - 1e-7)
+                result = counts(mass[mask], mass_weight[mask])
+                frac = result["selected_fb"] / rate if rate else None
+                vp = result["source_mc_se_fb"] ** 2
+                vn = nominal["source_mc_se_fb"] ** 2
+                result["fraction_of_10gev"] = frac
+                result["fraction_mc_se"] = (
+                    max(0.0, vp * (1 - 2 * frac) + vn * frac**2) ** 0.5 / rate
+                    if rate
+                    else None
+                )
+                outstats[str(cut)] = result
+            vals[f"{lo}-{hi}"] = outstats
+        thresholds[name] = vals
+    fixed["both_hard_jets_pt_thresholds_gev"] = thresholds
+    fixed["hard_jet_pt_spectra"]=cut_shapes
+    fixed["jet_domain"] = (
+        "Both original hard jet partons have pT above 10 GeV and |eta|<5, with deltaR_jj>0.4. Sub-10 GeV phase space, bottom jets and initial photons are outside the generation definition."
+    )
     fixed["prompt_samples"].extend(new)
     fixed["pending_samples"] = []
     fixed["scope"] = "full_madgraph_ew_importance"
@@ -342,8 +398,11 @@ if __name__ == "__main__":
         sub = c.add_parser(action)
         for k in keys:
             sub.add_argument(k, type=Path)
+        if action=="pack":
+            sub.add_argument("--also",nargs=2,type=Path,action="append",default=[],
+                             metavar=("INPUTS","RESULTS"))
     a = p.parse_args()
     if a.mode == "pack":
-        pack(a.inputs, a.results, a.packet)
+        pack(a.inputs, a.results, a.packet, a.also)
     else:
         project(a.packet, a.five_prompt, a.observables, a.output, a.obs_output)

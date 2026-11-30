@@ -1,0 +1,1059 @@
+{
+  "scenario": "simulated_ew_weighted",
+  "channel": "combined",
+  "scope": "Common sideband statistic with mass-dependent transfer envelope calibrated on the enumerated coherent full-spectrum null models; nominal signal-plus-background power.",
+  "toy_count": 16000,
+  "nominal_threshold_audit": {
+    "0.5": {
+      "nominal": {
+        "probability": 2.873692376593476e-07,
+        "mc_se": 1.7178231379197906e-09,
+        "sum_local_probabilities": 3.382645168671842e-07,
+        "max_local_probability": 2.415659399189279e-09,
+        "mean_multiplicity_reciprocal": 0.8495399999999997
+      },
+      "nominal_Z_peak_up": {
+        "probability": 0.0235880717270216,
+        "mc_se": 0.0001980294381295395,
+        "sum_local_probabilities": 0.03447170973639423,
+        "max_local_probability": 0.014166581778949356,
+        "mean_multiplicity_reciprocal": 0.6842733333333334
+      },
+      "nominal_Z_peak_down": {
+        "probability": 1.1842817777618194e-06,
+        "mc_se": 6.2068341847989505e-09,
+        "sum_local_probabilities": 1.3505836437639544e-06,
+        "max_local_probability": 5.513191003020235e-08,
+        "mean_multiplicity_reciprocal": 0.8768666666666667
+      },
+      "nominal_endpoints_up": {
+        "probability": 0.0011250316123895085,
+        "mc_se": 6.33740430385083e-06,
+        "sum_local_probabilities": 0.0013321340531925031,
+        "max_local_probability": 0.0006736247589928422,
+        "mean_multiplicity_reciprocal": 0.8445333333333332
+      },
+      "nominal_endpoints_down": {
+        "probability": 6.796194014774878e-07,
+        "mc_se": 3.4114918063059414e-09,
+        "sum_local_probabilities": 7.642412923032525e-07,
+        "max_local_probability": 2.9084447709353973e-08,
+        "mean_multiplicity_reciprocal": 0.8892733333333335
+      },
+      "gem_fake_stress_Z_peak_up": {
+        "probability": 0.9583170771145971,
+        "mc_se": 0.008727392821490109,
+        "sum_local_probabilities": 5.174597036417516,
+        "max_local_probability": 0.8838025274362376,
+        "mean_multiplicity_reciprocal": 0.18519646464646464
+      },
+      "gem_fake_stress_Z_peak_down": {
+        "probability": 0.2097011393242025,
+        "mc_se": 0.0019943566623819475,
+        "sum_local_probabilities": 0.3431337717945878,
+        "max_local_probability": 0.1725591412539848,
+        "mean_multiplicity_reciprocal": 0.6111352380952381
+      },
+      "born_mixture_Z_peak_up": {
+        "probability": 0.00042794515525744476,
+        "mc_se": 2.487583276374631e-06,
+        "sum_local_probabilities": 0.0005100049520408113,
+        "max_local_probability": 0.00023200678148143177,
+        "mean_multiplicity_reciprocal": 0.8391
+      },
+      "born_mixture_Z_peak_down": {
+        "probability": 1.0659191439768815e-05,
+        "mc_se": 6.245764556417941e-08,
+        "sum_local_probabilities": 1.2583651156660809e-05,
+        "max_local_probability": 1.6114270853640709e-06,
+        "mean_multiplicity_reciprocal": 0.8470666666666665
+      },
+      "fixed_cone_prompt_Z_peak_up": {
+        "probability": 0.018035791105486077,
+        "mc_se": 0.00014502354146060463,
+        "sum_local_probabilities": 0.025688350812542483,
+        "max_local_probability": 0.01078885563914198,
+        "mean_multiplicity_reciprocal": 0.7021
+      },
+      "fixed_cone_prompt_Z_peak_down": {
+        "probability": 2.4868177169464987e-06,
+        "mc_se": 1.2330580653047827e-08,
+        "sum_local_probabilities": 2.7979917006103814e-06,
+        "max_local_probability": 1.3614603535058336e-07,
+        "mean_multiplicity_reciprocal": 0.8887866666666666
+      },
+      "jet_veto_Z_peak_up": {
+        "probability": 0.1763788973859465,
+        "mc_se": 0.001699027017068548,
+        "sum_local_probabilities": 0.30736241513867785,
+        "max_local_probability": 0.12428122807159955,
+        "mean_multiplicity_reciprocal": 0.5738466666666667
+      },
+      "jet_veto_Z_peak_down": {
+        "probability": 3.8343242652549525e-05,
+        "mc_se": 2.23175277232191e-07,
+        "sum_local_probabilities": 4.500873646473344e-05,
+        "max_local_probability": 3.1789387015754863e-06,
+        "mean_multiplicity_reciprocal": 0.8519066666666668
+      },
+      "positive_correlation_Z_peak_up": {
+        "probability": 0.1330998276196678,
+        "mc_se": 0.001385372866203633,
+        "sum_local_probabilities": 0.24165989811840527,
+        "max_local_probability": 0.0802296511416376,
+        "mean_multiplicity_reciprocal": 0.5507733333333333
+      },
+      "positive_correlation_Z_peak_down": {
+        "probability": 0.00011381008667127077,
+        "mc_se": 6.211420343764563e-07,
+        "sum_local_probabilities": 0.00013203843239094928,
+        "max_local_probability": 5.496829106866611e-05,
+        "mean_multiplicity_reciprocal": 0.8619466666666667
+      },
+      "all_gluon_Z_peak_up": {
+        "probability": 0.0013733194273664406,
+        "mc_se": 8.827396912685004e-06,
+        "sum_local_probabilities": 0.0017015902108420983,
+        "max_local_probability": 0.0008333664270115271,
+        "mean_multiplicity_reciprocal": 0.8070799999999999
+      },
+      "all_gluon_Z_peak_down": {
+        "probability": 1.9160648814445136e-05,
+        "mc_se": 1.170486917853686e-07,
+        "sum_local_probabilities": 2.2860734972135115e-05,
+        "max_local_probability": 3.2616877122705893e-06,
+        "mean_multiplicity_reciprocal": 0.8381466666666665
+      },
+      "all_quark_Z_peak_up": {
+        "probability": 0.0235880717270216,
+        "mc_se": 0.0001980294381295395,
+        "sum_local_probabilities": 0.03447170973639423,
+        "max_local_probability": 0.014166581778949356,
+        "mean_multiplicity_reciprocal": 0.6842733333333334
+      },
+      "all_quark_Z_peak_down": {
+        "probability": 1.1842817777618194e-06,
+        "mc_se": 6.2068341847989505e-09,
+        "sum_local_probabilities": 1.3505836437639544e-06,
+        "max_local_probability": 5.513191003020235e-08,
+        "mean_multiplicity_reciprocal": 0.8768666666666667
+      },
+      "mass_dependent_isolation_Z_peak_up": {
+        "probability": 0.026131517533527573,
+        "mc_se": 0.00021945152097140229,
+        "sum_local_probabilities": 0.0382984125575653,
+        "max_local_probability": 0.015706615229748044,
+        "mean_multiplicity_reciprocal": 0.6823133333333333
+      },
+      "mass_dependent_isolation_Z_peak_down": {
+        "probability": 1.2414870421716534e-06,
+        "mc_se": 6.104818041558945e-09,
+        "sum_local_probabilities": 1.393503696892463e-06,
+        "max_local_probability": 5.3930852161153286e-08,
+        "mean_multiplicity_reciprocal": 0.8909104761904764
+      }
+    },
+    "0.9": {
+      "nominal": {
+        "probability": 2.8651141433941143e-07,
+        "mc_se": 1.6477199366094528e-09,
+        "sum_local_probabilities": 3.336649442626024e-07,
+        "max_local_probability": 2.3181875892833916e-09,
+        "mean_multiplicity_reciprocal": 0.85868
+      },
+      "nominal_Z_peak_up": {
+        "probability": 0.15845892576588852,
+        "mc_se": 0.0015088779242539818,
+        "sum_local_probabilities": 0.2689360707039214,
+        "max_local_probability": 0.10707249109722045,
+        "mean_multiplicity_reciprocal": 0.5892066666666667
+      },
+      "nominal_Z_peak_down": {
+        "probability": 2.161627502370236e-06,
+        "mc_se": 1.1061970320672976e-08,
+        "sum_local_probabilities": 2.454182406433106e-06,
+        "max_local_probability": 1.1889749712600686e-07,
+        "mean_multiplicity_reciprocal": 0.8807933333333331
+      },
+      "nominal_endpoints_up": {
+        "probability": 0.009054400682744579,
+        "mc_se": 5.854042880484232e-05,
+        "sum_local_probabilities": 0.01151471049098505,
+        "max_local_probability": 0.005876680404501748,
+        "mean_multiplicity_reciprocal": 0.7863333333333333
+      },
+      "nominal_endpoints_down": {
+        "probability": 9.74118899700693e-07,
+        "mc_se": 5.017295492740662e-09,
+        "sum_local_probabilities": 1.105775715780735e-06,
+        "max_local_probability": 5.351378716300664e-08,
+        "mean_multiplicity_reciprocal": 0.880937142857143
+      },
+      "gem_fake_stress_Z_peak_up": {
+        "probability": 0.9999786822081045,
+        "mc_se": 0.004741942656961923,
+        "sum_local_probabilities": 7.640205744986285,
+        "max_local_probability": 0.9955032974827789,
+        "mean_multiplicity_reciprocal": 0.13088373737373737
+      },
+      "gem_fake_stress_Z_peak_down": {
+        "probability": 0.5260863503634978,
+        "mc_se": 0.005578554318217056,
+        "sum_local_probabilities": 1.0137623708963666,
+        "max_local_probability": 0.46426994081827094,
+        "mean_multiplicity_reciprocal": 0.5189444444444445
+      },
+      "born_mixture_Z_peak_up": {
+        "probability": 0.005473259939820722,
+        "mc_se": 3.731420622792524e-05,
+        "sum_local_probabilities": 0.007022702116873602,
+        "max_local_probability": 0.003266222907512838,
+        "mean_multiplicity_reciprocal": 0.7793666666666665
+      },
+      "born_mixture_Z_peak_down": {
+        "probability": 7.273747765283015e-05,
+        "mc_se": 4.849417279061974e-07,
+        "sum_local_probabilities": 8.996966807886966e-05,
+        "max_local_probability": 1.3156972752621342e-05,
+        "mean_multiplicity_reciprocal": 0.8084666666666666
+      },
+      "fixed_cone_prompt_Z_peak_up": {
+        "probability": 0.11161808424326664,
+        "mc_se": 0.001037362584530564,
+        "sum_local_probabilities": 0.18340339620863405,
+        "max_local_probability": 0.07558484771660351,
+        "mean_multiplicity_reciprocal": 0.6085933333333334
+      },
+      "fixed_cone_prompt_Z_peak_down": {
+        "probability": 3.7243082339620805e-06,
+        "mc_se": 1.8934602521147383e-08,
+        "sum_local_probabilities": 4.224743141556598e-06,
+        "max_local_probability": 2.5838059355122866e-07,
+        "mean_multiplicity_reciprocal": 0.8815466666666667
+      },
+      "jet_veto_Z_peak_up": {
+        "probability": 0.5414716087129189,
+        "mc_se": 0.005234807931902027,
+        "sum_local_probabilities": 1.2105695274758592,
+        "max_local_probability": 0.4532845607201413,
+        "mean_multiplicity_reciprocal": 0.4472866666666667
+      },
+      "jet_veto_Z_peak_down": {
+        "probability": 6.131549770788159e-05,
+        "mc_se": 3.731607691157735e-07,
+        "sum_local_probabilities": 7.330940511387972e-05,
+        "max_local_probability": 6.645786592839238e-06,
+        "mean_multiplicity_reciprocal": 0.8363933333333334
+      },
+      "positive_correlation_Z_peak_up": {
+        "probability": 0.4782198363288453,
+        "mc_se": 0.005451787315357782,
+        "sum_local_probabilities": 1.1120874292564191,
+        "max_local_probability": 0.34533082244571833,
+        "mean_multiplicity_reciprocal": 0.43001999999999996
+      },
+      "positive_correlation_Z_peak_down": {
+        "probability": 0.00039071491886016896,
+        "mc_se": 2.1830674011688553e-06,
+        "sum_local_probabilities": 0.0004573331083029679,
+        "max_local_probability": 0.00022579406349913737,
+        "mean_multiplicity_reciprocal": 0.8543333333333334
+      },
+      "all_gluon_Z_peak_up": {
+        "probability": 0.018170784683376486,
+        "mc_se": 0.0001394704855508074,
+        "sum_local_probabilities": 0.025157999838531224,
+        "max_local_probability": 0.012306589046909061,
+        "mean_multiplicity_reciprocal": 0.7222666666666667
+      },
+      "all_gluon_Z_peak_down": {
+        "probability": 0.00015710999526555072,
+        "mc_se": 1.1011076980972264e-06,
+        "sum_local_probabilities": 0.0001990665987230866,
+        "max_local_probability": 3.198074070236764e-05,
+        "mean_multiplicity_reciprocal": 0.7892333333333335
+      },
+      "all_quark_Z_peak_up": {
+        "probability": 0.15845892576588852,
+        "mc_se": 0.0015088779242539818,
+        "sum_local_probabilities": 0.2689360707039214,
+        "max_local_probability": 0.10707249109722045,
+        "mean_multiplicity_reciprocal": 0.5892066666666667
+      },
+      "all_quark_Z_peak_down": {
+        "probability": 2.161627502370236e-06,
+        "mc_se": 1.1061970320672976e-08,
+        "sum_local_probabilities": 2.454182406433106e-06,
+        "max_local_probability": 1.1889749712600686e-07,
+        "mean_multiplicity_reciprocal": 0.8807933333333331
+      },
+      "mass_dependent_isolation_Z_peak_up": {
+        "probability": 0.16652919641206204,
+        "mc_se": 0.0016077040601607641,
+        "sum_local_probabilities": 0.29251228935558227,
+        "max_local_probability": 0.11600438089222814,
+        "mean_multiplicity_reciprocal": 0.5693066666666667
+      },
+      "mass_dependent_isolation_Z_peak_down": {
+        "probability": 2.213917190386511e-06,
+        "mc_se": 1.1300451065967943e-08,
+        "sum_local_probabilities": 2.5132256051187912e-06,
+        "max_local_probability": 1.1325722330905431e-07,
+        "mean_multiplicity_reciprocal": 0.8809066666666667
+      }
+    }
+  },
+  "model_definitions": {
+    "nominal_Z_peak_up": {
+      "source": "nominal",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "nominal_Z_peak_down": {
+      "source": "nominal",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "nominal_endpoints_up": {
+      "source": "nominal",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 80.0,
+          "amplitude": 1.3222486169904988,
+          "spurious": -0.6724037215016885,
+          "se": 0.6498448954888103,
+          "degree": 3
+        },
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 160.0,
+          "amplitude": 0.20110225278107954,
+          "spurious": -0.10238759267940481,
+          "se": 0.09871466010167473,
+          "degree": 3
+        }
+      ]
+    },
+    "nominal_endpoints_down": {
+      "source": "nominal",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 80.0,
+          "amplitude": 1.3222486169904988,
+          "spurious": -0.6724037215016885,
+          "se": 0.6498448954888103,
+          "degree": 3
+        },
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 160.0,
+          "amplitude": 0.20110225278107954,
+          "spurious": -0.10238759267940481,
+          "se": 0.09871466010167473,
+          "degree": 3
+        }
+      ]
+    },
+    "gem_fake_stress_Z_peak_up": {
+      "source": "gem_fake_stress",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "gem_fake_stress",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 2.2974902524332945,
+          "spurious": 1.6443264994907634,
+          "se": 0.6531637529425312,
+          "degree": 2
+        }
+      ]
+    },
+    "gem_fake_stress_Z_peak_down": {
+      "source": "gem_fake_stress",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "gem_fake_stress",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 2.2974902524332945,
+          "spurious": 1.6443264994907634,
+          "se": 0.6531637529425312,
+          "degree": 2
+        }
+      ]
+    },
+    "born_mixture_Z_peak_up": {
+      "source": "born_mixture",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "born_mixture",
+          "dataset": "a_to_b",
+          "mass": 85.0,
+          "amplitude": 1.3594201537860018,
+          "spurious": 0.919755881495942,
+          "se": 0.4396642722900597,
+          "degree": 3
+        }
+      ]
+    },
+    "born_mixture_Z_peak_down": {
+      "source": "born_mixture",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "born_mixture",
+          "dataset": "a_to_b",
+          "mass": 85.0,
+          "amplitude": 1.3594201537860018,
+          "spurious": 0.919755881495942,
+          "se": 0.4396642722900597,
+          "degree": 3
+        }
+      ]
+    },
+    "fixed_cone_prompt_Z_peak_up": {
+      "source": "fixed_cone_prompt",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "fixed_cone_prompt_Z_peak_down": {
+      "source": "fixed_cone_prompt",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "jet_veto_Z_peak_up": {
+      "source": "jet_veto",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "jet_veto",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 2.108276652343473,
+          "spurious": 1.4469573950066557,
+          "se": 0.6613192573368175,
+          "degree": 2
+        }
+      ]
+    },
+    "jet_veto_Z_peak_down": {
+      "source": "jet_veto",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "jet_veto",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 2.108276652343473,
+          "spurious": 1.4469573950066557,
+          "se": 0.6613192573368175,
+          "degree": 2
+        }
+      ]
+    },
+    "positive_correlation_Z_peak_up": {
+      "source": "positive_correlation",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "positive_correlation_Z_peak_down": {
+      "source": "positive_correlation",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "all_gluon_Z_peak_up": {
+      "source": "all_gluon",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "all_gluon_Z_peak_down": {
+      "source": "all_gluon",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "all_quark_Z_peak_up": {
+      "source": "all_quark",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "all_quark_Z_peak_down": {
+      "source": "all_quark",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "nominal",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5001794682741343,
+          "spurious": 1.045814971636167,
+          "se": 0.4543644966379671,
+          "degree": 2
+        }
+      ]
+    },
+    "mass_dependent_isolation_Z_peak_up": {
+      "source": "mass_dependent_isolation",
+      "sign": 1,
+      "knots": [
+        {
+          "scenario": "mass_dependent_isolation",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5134514633215672,
+          "spurious": 1.0563929097900373,
+          "se": 0.45705855353152997,
+          "degree": 2
+        }
+      ]
+    },
+    "mass_dependent_isolation_Z_peak_down": {
+      "source": "mass_dependent_isolation",
+      "sign": -1,
+      "knots": [
+        {
+          "scenario": "mass_dependent_isolation",
+          "dataset": "b_to_a",
+          "mass": 85.5,
+          "amplitude": 1.5134514633215672,
+          "spurious": 1.0563929097900373,
+          "se": 0.45705855353152997,
+          "degree": 2
+        }
+      ]
+    }
+  },
+  "guard_at_125": {
+    "mass_gev": 125.0,
+    "nominal_fraction": 0.1096992838150308,
+    "upper_fraction": 0.11278395784213112,
+    "nominal_test_signal_fraction": 0.12043815516920867,
+    "largest_closure": 0.3363572804145465,
+    "limiting_fraction_model": "born_mixture"
+  },
+  "uniform_sufficient": [
+    {
+      "target": 0.5,
+      "sufficient_global_fb_inv": 3.6422098006522967,
+      "design_months": 4.3706517607827555,
+      "threshold": 20.146402758973192,
+      "checked_power": 0.4975833333333333,
+      "mc_se": 0.002282150665683497,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-05-22",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-09-01",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "target": 0.9,
+      "sufficient_global_fb_inv": 5.702772011249782,
+      "design_months": 6.843326413499738,
+      "threshold": 20.146402758973192,
+      "checked_power": 0.8975416666666667,
+      "mc_se": 0.0013841410036544994,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-07-16",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-11-19",
+          "seminar": "2005-12-13"
+        }
+      }
+    }
+  ],
+  "robust_crossings": [
+    {
+      "target": 0.5,
+      "global_fb_inv": 2.543128130717657,
+      "design_months": 3.051753756861188,
+      "checked_power": 0.49525,
+      "power_mc_se": 0.0027949588408194854,
+      "score_threshold": 14.249844864677792,
+      "limiting_model": "all_gluon_Z_peak_up",
+      "null_checks": {
+        "nominal": {
+          "probability": 1.609711331601585e-07,
+          "mc_se": 5.585693364586213e-10,
+          "sum_local_probabilities": 2.290535117294405e-07,
+          "max_local_probability": 4.366194259543858e-08,
+          "mean_multiplicity_reciprocal": 0.7027664930555557
+        },
+        "nominal_Z_peak_up": {
+          "probability": 1.6367217954616983e-07,
+          "mc_se": 5.621795203179851e-10,
+          "sum_local_probabilities": 2.320509950140932e-07,
+          "max_local_probability": 4.366194259543858e-08,
+          "mean_multiplicity_reciprocal": 0.7053284970238094
+        },
+        "nominal_Z_peak_down": {
+          "probability": 1.608353810628799e-07,
+          "mc_se": 5.589308926526758e-10,
+          "sum_local_probabilities": 2.2909226118528567e-07,
+          "max_local_probability": 4.366194259543858e-08,
+          "mean_multiplicity_reciprocal": 0.7020550595238098
+        },
+        "nominal_endpoints_up": {
+          "probability": 1.6240681733907375e-07,
+          "mc_se": 5.682891564163791e-10,
+          "sum_local_probabilities": 2.341107637159027e-07,
+          "max_local_probability": 4.645152731999378e-08,
+          "mean_multiplicity_reciprocal": 0.693717857142857
+        },
+        "nominal_endpoints_down": {
+          "probability": 1.625967786202052e-07,
+          "mc_se": 5.687422642226234e-10,
+          "sum_local_probabilities": 2.3116604574125992e-07,
+          "max_local_probability": 2.9432679858198883e-08,
+          "mean_multiplicity_reciprocal": 0.7033765625000001
+        },
+        "gem_fake_stress_Z_peak_up": {
+          "probability": 8.19163472644078e-08,
+          "mc_se": 2.794971983466782e-10,
+          "sum_local_probabilities": 1.1212714642588143e-07,
+          "max_local_probability": 2.935022284876988e-08,
+          "mean_multiplicity_reciprocal": 0.7305665922619047
+        },
+        "gem_fake_stress_Z_peak_down": {
+          "probability": 6.945320958697403e-08,
+          "mc_se": 2.511650270854478e-10,
+          "sum_local_probabilities": 9.909570660594042e-08,
+          "max_local_probability": 2.935022284876988e-08,
+          "mean_multiplicity_reciprocal": 0.7008700171356421
+        },
+        "born_mixture_Z_peak_up": {
+          "probability": 2.551703589445465e-07,
+          "mc_se": 8.78803894336602e-10,
+          "sum_local_probabilities": 3.6076863615381896e-07,
+          "max_local_probability": 4.585765707289133e-08,
+          "mean_multiplicity_reciprocal": 0.7072964037698414
+        },
+        "born_mixture_Z_peak_down": {
+          "probability": 2.54090076560306e-07,
+          "mc_se": 8.778030602643701e-10,
+          "sum_local_probabilities": 3.6048650674245884e-07,
+          "max_local_probability": 4.585765707289133e-08,
+          "mean_multiplicity_reciprocal": 0.7048532242063492
+        },
+        "fixed_cone_prompt_Z_peak_up": {
+          "probability": 1.3888347489045986e-07,
+          "mc_se": 4.743446069828254e-10,
+          "sum_local_probabilities": 1.9473621091586112e-07,
+          "max_local_probability": 4.1690070532335816e-08,
+          "mean_multiplicity_reciprocal": 0.7131877232142854
+        },
+        "fixed_cone_prompt_Z_peak_down": {
+          "probability": 1.3814279445849678e-07,
+          "mc_se": 4.719553445647967e-10,
+          "sum_local_probabilities": 1.9465820858626637e-07,
+          "max_local_probability": 4.1690070532335816e-08,
+          "mean_multiplicity_reciprocal": 0.7096684771825394
+        },
+        "jet_veto_Z_peak_up": {
+          "probability": 1.0230836174912635e-07,
+          "mc_se": 3.4966161000928267e-10,
+          "sum_local_probabilities": 1.432993258181473e-07,
+          "max_local_probability": 3.464433839127259e-08,
+          "mean_multiplicity_reciprocal": 0.7139486607142858
+        },
+        "jet_veto_Z_peak_down": {
+          "probability": 1.0163979593343027e-07,
+          "mc_se": 3.494019404662447e-10,
+          "sum_local_probabilities": 1.427261327122999e-07,
+          "max_local_probability": 3.464433839127259e-08,
+          "mean_multiplicity_reciprocal": 0.7121316468253969
+        },
+        "positive_correlation_Z_peak_up": {
+          "probability": 1.2187050896557598e-07,
+          "mc_se": 4.2393325046914754e-10,
+          "sum_local_probabilities": 1.731139396097572e-07,
+          "max_local_probability": 3.7554040825297095e-08,
+          "mean_multiplicity_reciprocal": 0.7039901537698413
+        },
+        "positive_correlation_Z_peak_down": {
+          "probability": 1.208753664730104e-07,
+          "mc_se": 4.2175124254448864e-10,
+          "sum_local_probabilities": 1.7225596694091783e-07,
+          "max_local_probability": 3.7554040825297095e-08,
+          "mean_multiplicity_reciprocal": 0.7017194737554113
+        },
+        "all_gluon_Z_peak_up": {
+          "probability": 2.824996450702372e-07,
+          "mc_se": 9.698725244556701e-10,
+          "sum_local_probabilities": 3.9801631934129107e-07,
+          "max_local_probability": 4.5983189843576715e-08,
+          "mean_multiplicity_reciprocal": 0.7097690002705628
+        },
+        "all_gluon_Z_peak_down": {
+          "probability": 2.7575659124494446e-07,
+          "mc_se": 9.49760155554741e-10,
+          "sum_local_probabilities": 3.908051217182777e-07,
+          "max_local_probability": 4.5983189843576715e-08,
+          "mean_multiplicity_reciprocal": 0.705611507936508
+        },
+        "all_quark_Z_peak_up": {
+          "probability": 1.6436816562945477e-07,
+          "mc_se": 5.642100570261622e-10,
+          "sum_local_probabilities": 2.320509950140932e-07,
+          "max_local_probability": 4.366194259543858e-08,
+          "mean_multiplicity_reciprocal": 0.7083277777777776
+        },
+        "all_quark_Z_peak_down": {
+          "probability": 1.6051724850345466e-07,
+          "mc_se": 5.576716020861806e-10,
+          "sum_local_probabilities": 2.2909226118528567e-07,
+          "max_local_probability": 4.366194259543858e-08,
+          "mean_multiplicity_reciprocal": 0.7006663938492065
+        },
+        "mass_dependent_isolation_Z_peak_up": {
+          "probability": 1.4350840170262967e-07,
+          "mc_se": 4.993068961138372e-10,
+          "sum_local_probabilities": 2.0452320906423678e-07,
+          "max_local_probability": 4.431690565726604e-08,
+          "mean_multiplicity_reciprocal": 0.7016729414682539
+        },
+        "mass_dependent_isolation_Z_peak_down": {
+          "probability": 1.4000521800656367e-07,
+          "mc_se": 4.939497997451045e-10,
+          "sum_local_probabilities": 2.0129257600914957e-07,
+          "max_local_probability": 4.431690565726604e-08,
+          "mean_multiplicity_reciprocal": 0.695530956890332
+        }
+      },
+      "history": [
+        {
+          "luminosity_fb_inv": 2.1118797418482456,
+          "power": 0.35406666666666664,
+          "limiting_model": "all_gluon_Z_peak_up"
+        },
+        {
+          "luminosity_fb_inv": 2.3880807420656875,
+          "power": 0.43,
+          "limiting_model": "all_gluon_Z_peak_up"
+        },
+        {
+          "luminosity_fb_inv": 2.529944254613433,
+          "power": 0.4852,
+          "limiting_model": "all_gluon_Z_peak_up"
+        },
+        {
+          "luminosity_fb_inv": 2.561251174144168,
+          "power": 0.5084666666666666,
+          "limiting_model": "all_gluon_Z_peak_up"
+        },
+        {
+          "luminosity_fb_inv": 2.543128130717657,
+          "power": 0.49633333333333335,
+          "limiting_model": "all_gluon_Z_peak_up"
+        }
+      ],
+      "calendar": {
+        "lhc_like": {
+          "data": "2004-10-27",
+          "seminar": "2004-12-13"
+        },
+        "ssc_plan": {
+          "data": "2005-07-24",
+          "seminar": "2005-12-13"
+        }
+      }
+    },
+    {
+      "target": 0.9,
+      "global_fb_inv": 4.2257265457874,
+      "design_months": 5.07087185494488,
+      "checked_power": 0.9033125,
+      "power_mc_se": 0.0016520728205778909,
+      "score_threshold": 13.803651037658753,
+      "limiting_model": "all_gluon_Z_peak_up",
+      "null_checks": {
+        "nominal": {
+          "probability": 1.5581006667960425e-07,
+          "mc_se": 5.580636175809124e-10,
+          "sum_local_probabilities": 2.2636481150178698e-07,
+          "max_local_probability": 3.421656162769888e-08,
+          "mean_multiplicity_reciprocal": 0.6883139903499279
+        },
+        "nominal_Z_peak_up": {
+          "probability": 1.575053844121725e-07,
+          "mc_se": 5.561254025753824e-10,
+          "sum_local_probabilities": 2.2794903739651346e-07,
+          "max_local_probability": 3.421656162769888e-08,
+          "mean_multiplicity_reciprocal": 0.690967534722222
+        },
+        "nominal_Z_peak_down": {
+          "probability": 1.55027065782993e-07,
+          "mc_se": 5.534261715461642e-10,
+          "sum_local_probabilities": 2.2637101990487593e-07,
+          "max_local_probability": 3.421656162769888e-08,
+          "mean_multiplicity_reciprocal": 0.684836185515873
+        },
+        "nominal_endpoints_up": {
+          "probability": 1.6882166510157352e-07,
+          "mc_se": 6.222906967486765e-10,
+          "sum_local_probabilities": 2.5295218850672396e-07,
+          "max_local_probability": 4.097210716309406e-08,
+          "mean_multiplicity_reciprocal": 0.6674054338023089
+        },
+        "nominal_endpoints_down": {
+          "probability": 1.5202681911072295e-07,
+          "mc_se": 5.291071417598688e-10,
+          "sum_local_probabilities": 2.1572410759429303e-07,
+          "max_local_probability": 3.3942588501108546e-08,
+          "mean_multiplicity_reciprocal": 0.7047280009920635
+        },
+        "gem_fake_stress_Z_peak_up": {
+          "probability": 8.163583847621006e-08,
+          "mc_se": 2.635123630436862e-10,
+          "sum_local_probabilities": 1.0961093262988154e-07,
+          "max_local_probability": 2.554280764212054e-08,
+          "mean_multiplicity_reciprocal": 0.7447782490079364
+        },
+        "gem_fake_stress_Z_peak_down": {
+          "probability": 6.624265472785751e-08,
+          "mc_se": 2.2538785476668478e-10,
+          "sum_local_probabilities": 9.227863105914168e-08,
+          "max_local_probability": 2.554280764212054e-08,
+          "mean_multiplicity_reciprocal": 0.7178547619047618
+        },
+        "born_mixture_Z_peak_up": {
+          "probability": 2.5954494287848115e-07,
+          "mc_se": 9.6018690673614e-10,
+          "sum_local_probabilities": 3.872675615872502e-07,
+          "max_local_probability": 3.8273220474560855e-08,
+          "mean_multiplicity_reciprocal": 0.6701954117063493
+        },
+        "born_mixture_Z_peak_down": {
+          "probability": 2.5885013160491405e-07,
+          "mc_se": 9.584071500998146e-10,
+          "sum_local_probabilities": 3.871790112357909e-07,
+          "max_local_probability": 3.8273220474560855e-08,
+          "mean_multiplicity_reciprocal": 0.6685541418650792
+        },
+        "fixed_cone_prompt_Z_peak_up": {
+          "probability": 1.230850732407969e-07,
+          "mc_se": 4.253673143716013e-10,
+          "sum_local_probabilities": 1.7430822513998034e-07,
+          "max_local_probability": 3.421277099213576e-08,
+          "mean_multiplicity_reciprocal": 0.7061346252705627
+        },
+        "fixed_cone_prompt_Z_peak_down": {
+          "probability": 1.2291093093359102e-07,
+          "mc_se": 4.235473335375361e-10,
+          "sum_local_probabilities": 1.742933863596255e-07,
+          "max_local_probability": 3.421277099213576e-08,
+          "mean_multiplicity_reciprocal": 0.7051956101190477
+        },
+        "jet_veto_Z_peak_up": {
+          "probability": 8.231690319442642e-08,
+          "mc_se": 2.8213800073120967e-10,
+          "sum_local_probabilities": 1.1598392381148462e-07,
+          "max_local_probability": 3.4079472682532725e-08,
+          "mean_multiplicity_reciprocal": 0.7097268353174605
+        },
+        "jet_veto_Z_peak_down": {
+          "probability": 8.27075345455572e-08,
+          "mc_se": 2.8058602153022676e-10,
+          "sum_local_probabilities": 1.1576577529179664e-07,
+          "max_local_probability": 3.4079472682532725e-08,
+          "mean_multiplicity_reciprocal": 0.7144385664682539
+        },
+        "positive_correlation_Z_peak_up": {
+          "probability": 1.0509802028393894e-07,
+          "mc_se": 3.6014359180286855e-10,
+          "sum_local_probabilities": 1.479453335491098e-07,
+          "max_local_probability": 3.418849254691165e-08,
+          "mean_multiplicity_reciprocal": 0.7103841517857143
+        },
+        "positive_correlation_Z_peak_down": {
+          "probability": 1.0466872119611778e-07,
+          "mc_se": 3.6054749073834834e-10,
+          "sum_local_probabilities": 1.476324885507437e-07,
+          "max_local_probability": 3.418849254691165e-08,
+          "mean_multiplicity_reciprocal": 0.7089816220238095
+        },
+        "all_gluon_Z_peak_up": {
+          "probability": 2.8512803991901703e-07,
+          "mc_se": 1.0451007937390057e-09,
+          "sum_local_probabilities": 4.227215744254882e-07,
+          "max_local_probability": 3.9151219807795924e-08,
+          "mean_multiplicity_reciprocal": 0.6745055307539682
+        },
+        "all_gluon_Z_peak_down": {
+          "probability": 2.795776414610247e-07,
+          "mc_se": 1.0354724055719185e-09,
+          "sum_local_probabilities": 4.170264583015001e-07,
+          "max_local_probability": 3.9151219807795924e-08,
+          "mean_multiplicity_reciprocal": 0.6704074427308802
+        },
+        "all_quark_Z_peak_up": {
+          "probability": 1.571308797473844e-07,
+          "mc_se": 5.582004433967434e-10,
+          "sum_local_probabilities": 2.2794903739651346e-07,
+          "max_local_probability": 3.421656162769888e-08,
+          "mean_multiplicity_reciprocal": 0.6893246031746031
+        },
+        "all_quark_Z_peak_down": {
+          "probability": 1.556745082344913e-07,
+          "mc_se": 5.549229187926603e-10,
+          "sum_local_probabilities": 2.2637101990487593e-07,
+          "max_local_probability": 3.421656162769888e-08,
+          "mean_multiplicity_reciprocal": 0.6876962797619048
+        },
+        "mass_dependent_isolation_Z_peak_up": {
+          "probability": 1.5032668650058437e-07,
+          "mc_se": 5.462408302802859e-10,
+          "sum_local_probabilities": 2.2208729383094334e-07,
+          "max_local_probability": 3.42169385331827e-08,
+          "mean_multiplicity_reciprocal": 0.6768810763888888
+        },
+        "mass_dependent_isolation_Z_peak_down": {
+          "probability": 1.4971573410008068e-07,
+          "mc_se": 5.432241490899044e-10,
+          "sum_local_probabilities": 2.2031908230013245e-07,
+          "max_local_probability": 3.42169385331827e-08,
+          "mean_multiplicity_reciprocal": 0.679540476190476
+        }
+      },
+      "history": [
+        {
+          "luminosity_fb_inv": 3.379882728626929,
+          "power": 0.7556,
+          "limiting_model": "all_gluon_Z_peak_down"
+        },
+        {
+          "luminosity_fb_inv": 3.8980705909715847,
+          "power": 0.8589333333333333,
+          "limiting_model": "all_gluon_Z_peak_up"
+        },
+        {
+          "luminosity_fb_inv": 4.136577229165283,
+          "power": 0.891,
+          "limiting_model": "all_gluon_Z_peak_up"
+        },
+        {
+          "luminosity_fb_inv": 4.203008215544532,
+          "power": 0.8964,
+          "limiting_model": "all_gluon_Z_peak_up"
+        }
+      ],
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-02",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-10-05",
+          "seminar": "2005-12-13"
+        }
+      }
+    }
+  ]
+}

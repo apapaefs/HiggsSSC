@@ -78,7 +78,9 @@ def compare(a, b, where):
         for key in a:
             compare(a[key], b[key], f"{where}/{key}")
     elif isinstance(a, list):
-        if where.endswith(("/rates_fb","/source_covariance_fb2")):
+        if where.endswith(("/rates_fb","/source_covariance_fb2")) and all(
+            isinstance(row,list) and len(row) in (2,3) for values in (a,b) for row in values
+        ):
             # An omitted sparse cell and an explicitly stored exact zero are identical.
             a=[row for row in a if row[-1]!=0]
             b=[row for row in b if row[-1]!=0]
@@ -126,9 +128,9 @@ def check_outputs(target, copied):
                         np.testing.assert_allclose(a[key],b[key],rtol=2e-6,atol=1e-8,err_msg=f"{rel}/{key}")
                     else:
                         np.testing.assert_array_equal(a[key],b[key],err_msg=f"{rel}/{key}")
-        elif path.suffix == ".tex":
+        elif path.suffix == ".tex" or (path.name=="README.md" and path.parent.name in STUDIES):
             if path.read_text()!=reference.read_text():
-                raise ValueError(f"Manuscript rows differ in {rel}")
+                raise ValueError(f"Generated report text differs in {rel}")
         else:
             continue
         checked.append(str(rel))
@@ -202,6 +204,8 @@ def study_reports(folder,output,environment,scenario):
     if (folder/"simultaneous.json").is_file():
         run("uncertainty_plot.py","--scenario",scenario,"--joint",folder/"simultaneous.json",
             "--power-table",output/"sideband-discovery-power.csv","--output",output/"uncertainty-power.pdf")
+    if scenario!="simulated_prefix":
+        run("release_note.py","--results",folder,"--scenario",scenario,"--output",output/"README.md")
 
 
 def reproduce(target, scratch, require_complete):
@@ -286,11 +290,36 @@ def reproduce(target, scratch, require_complete):
     weighted_spectrum=(CONTROL/"spectra-importance.json").is_file()
     weighted_observables=(FOUR/"observables-importance.json").is_file()
     if weighted_spectrum:
-        publish_input(CONTROL/"spectra-importance.json","fourlepton_controls/spectra-importance.json")
+        if (CONTROL/"importance-candidates.npz").is_file():
+            run("fourlepton_controls/importance_packet.py","replay",CONTROL/"importance-candidates.npz",
+                out_control,FOUR/"observables.json",out_control.with_name("spectra-importance.json"),
+                target/"fourlepton/observables-importance.json")
+            completed("Event-level weighted electroweak projection in mass, subleading Z mass and softest-lepton momentum")
+            for name in ("ew-proposal-check.json","ew-truth-check.json"):
+                publish_input(CONTROL/name,"fourlepton_controls/"+name)
+            proposal=json.loads((out_control.parent/"ew-proposal-check.json").read_text())
+            truth=json.loads((out_control.parent/"ew-truth-check.json").read_text())
+            data=json.loads(out_control.with_name("spectra-importance.json").read_text())
+            checks=[r["loose_fixed_order_check_116_134"] for r in data["prompt_samples"] if r["generation"]["name"].startswith("ew4ljj_")]
+            np.testing.assert_allclose([sum(r["selected_fb"] for r in checks),np.linalg.norm([r["source_mc_se_fb"] for r in checks])],
+                                       [truth["importance_sum_fb"],truth["importance_source_mc_se_fb"]],rtol=2e-12)
+            with np.load(CONTROL/"importance-candidates.npz",allow_pickle=False) as packet:
+                meta=json.loads(str(packet["metadata"]))
+                hard=packet["hard"]
+                signed={(meta[r["case"]]["case"],int(r["source"])):float(r["rate_fb"]) for r in hard[hard["rate_fb"]<0]}
+            reference={(r["detector_case"],r["original_source"]):r["native_reweighted_fb"] for r in proposal["negative_target_sources"]}
+            if set(signed)!=set(reference):
+                raise ValueError("Signed electroweak hard source IDs differ from the proposal check")
+            np.testing.assert_allclose([signed[k] for k in reference],list(reference.values()),rtol=2e-12)
+            completed("Verified negative source weights and the independently recorded 116–134 GeV electroweak truth yield")
+        else:
+            publish_input(CONTROL/"spectra-importance.json","fourlepton_controls/spectra-importance.json")
+            if weighted_observables:
+                publish_input(FOUR/"observables-importance.json","fourlepton/observables-importance.json")
         run("plots.py","fourlepton-weighted-ew","--input",target/"fourlepton","--output",target/"fourlepton")
         completed("Eight-prompt four-lepton mass spectrum with matrix-element-weighted electroweak showers")
         if weighted_observables:
-            run("plots.py","fourlepton-weighted-ew-observables","--output",target/"fourlepton")
+            run("plots.py","fourlepton-weighted-ew-observables","--input",target/"fourlepton","--output",target/"fourlepton")
             completed("Selected four-lepton observables with matrix-element-weighted electroweak showers")
     if (FOUR/"hf-sidebands.json").is_file():
         run("control_tables.py","--controls",out_control,"--output",out_control.parent)
@@ -379,6 +408,8 @@ def reproduce(target, scratch, require_complete):
         for path in sorted(prefix.glob("*.json")):
             if path.name!="discovery-summary.json":
                 publish_input(path,"reach/"+study+"/"+path.name)
+        for path in sorted(prefix.glob("*-coherent-shapes.csv")):
+            publish_input(path,"reach/"+study+"/"+path.name)
         if (stage/"tracker-power.json").is_file():
             power=json.loads((stage/"tracker-power.json").read_text())
             tracker=json.loads(out_control.with_name("tracker.json").read_text())
@@ -396,8 +427,9 @@ def reproduce(target, scratch, require_complete):
         run("manuscript_table.py","--input",stage,"--output",stage,"--study",scenario)
         run("calendar_plot.py","--record",stage/pilot_combined.name,"--output",stage)
         completed("Projected discovery calendar for "+study)
-        if (stage/"scheduled-looks.json").is_file():
-            run("calendar_plot.py","--looks",stage/"scheduled-looks.json","--output",stage)
+        seminar_record="scheduled-looks-ew.json" if scenario=="simulated_ew_weighted" else "scheduled-looks.json"
+        if (stage/seminar_record).is_file():
+            run("calendar_plot.py","--looks",stage/seminar_record,"--output",stage)
             completed("Repeated-seminar probability with the joint mass and calendar trials correction")
         if (prefix/"discovery-summary.csv").is_file():
             run("reach/prefix_replay.py",*verification_flags,"--verify")
@@ -406,7 +438,8 @@ def reproduce(target, scratch, require_complete):
             completed("Verified significance, mass-dependent probabilities and discovery power for "+study)
     coherent=REACH/"simulated-diphoton-coherent-shapes.csv"
     if coherent.is_file():
-        run("reach/plot_transfer.py","--table",coherent,"--output",reach_output/"sideband-closure.pdf")
+        publish_input(coherent,"reach/"+coherent.name)
+        run("reach/plot_transfer.py","--table",reach_output/coherent.name,"--output",reach_output/"sideband-closure.pdf")
         completed("Held-out bias and photon shape variation over the discovery scan")
     for scenario in ("gem","simulated"):
         necessary=[REACH/f"{scenario}-{ch}.json" for ch in ("diphoton","fourlepton","combined")]
@@ -461,7 +494,8 @@ def main():
             study_reports(source,source,env,scenario)
             subprocess.run([sys.executable,str(HERE/"manuscript_table.py"),"--input",str(source),
                             "--output",str(source),"--study",scenario],env=env,check=True)
-            for flag,file in (("--record",scenario+"-combined-sideband-scan.json"),("--looks","scheduled-looks.json")):
+            seminar_record="scheduled-looks-ew.json" if scenario=="simulated_ew_weighted" else "scheduled-looks.json"
+            for flag,file in (("--record",scenario+"-combined-sideband-scan.json"),("--looks",seminar_record)):
                 subprocess.run([sys.executable,str(HERE/"calendar_plot.py"),flag,str(source/file),"--output",str(source)],env=env,check=True)
             subprocess.run([sys.executable,str(REACH/"prefix_replay.py"),*flags,"--verify"],env=env,check=True)
     if args.refresh_reports:

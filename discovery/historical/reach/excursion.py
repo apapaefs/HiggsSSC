@@ -15,15 +15,15 @@ def support(mu):
     return np.arange(max(0,int(poisson.ppf(1e-16,mu))),int(poisson.isf(1e-15,mu))+4)
 
 
-def law(mu,v,c):
+def law(mu,v,threshold,penalty):
     """Conditional ancillary counts and the critical count for the remaining Poisson law."""
     gi=0 if v[0]>0 else 2
     others=[i for i in range(3) if i!=gi]
     u,k=np.meshgrid(support(mu[others[0]]), support(mu[others[1]]), indexing="ij",sparse=True)
     rest=u*v[others[0]]+k*v[others[1]]
-    cut=np.maximum(0,np.floor((c-rest)/v[gi]).astype(int)+1)
-    cut+=(cut*v[gi]+rest<=c)
-    cut-=((cut>0)&((cut-1)*v[gi]+rest>c))
+    cut=np.maximum(0,np.floor((threshold+penalty-rest)/v[gi]).astype(int)+1)
+    cut+=(cut*v[gi]+rest-penalty<=threshold)
+    cut-=((cut>0)&((cut-1)*v[gi]+rest-penalty>threshold))
     rates=poisson.pmf(u,mu[others[0]])*poisson.pmf(k,mu[others[1]])*poisson.sf(cut-1,mu[gi])
     q=rates.ravel()
     useful=q>1e-29
@@ -65,7 +65,7 @@ def conditioned_cells(means,masks,totals,n,rng):
     return cells
 
 
-def estimate(model,lumi,threshold,n,seed,quantile=None,gamma_background=None):
+def estimate(model,lumi,threshold,n,seed,quantile=None,gamma_background=None,lepton_background=None):
     sb=hasattr(model,"side_mask")
     mu=lumi*(model.group_rates if sb else np.column_stack([model.b[:,0],np.zeros(len(model.mass)),model.b[:,1]]))
     w=model.weights if sb else np.column_stack([model.llr[:,0],np.zeros(len(model.mass)),model.llr[:,1]])
@@ -88,7 +88,11 @@ def estimate(model,lumi,threshold,n,seed,quantile=None,gamma_background=None):
         source=next(c for c in model.comp if c["idx"]==0)
         mu[:,0]=lumi*(source["mask"]@gamma_background)
         if sb:mu[:,1]=lumi*(model.side_mask@gamma_background)
-    models=[law(m,tw,threshold+p) for m,tw,p in zip(mu,theta,penalty)]
+    leptons=[c for c in model.comp if c['idx']==1]
+    if lepton_background is not None:
+        if len(lepton_background)!=len(leptons):raise ValueError('Incorrect number of alternative flavour spectra')
+        mu[:,2]=lumi*sum(c['mask']@y for c,y in zip(leptons,lepton_background))
+    models=[law(m,tw,threshold,p) for m,tw,p in zip(mu,theta,penalty)]
     pm=np.array([r["p"] for r in models]);rng=np.random.default_rng(seed)
     if pm.sum()==0:
         if quantile is not None:return None
@@ -98,7 +102,7 @@ def estimate(model,lumi,threshold,n,seed,quantile=None,gamma_background=None):
     gamma=next((c for c in model.comp if c["idx"]==0),None)
     leps=[c for c in model.comp if c["idx"]==1]
     if leps:
-        lepmu=lumi*np.concatenate([c["b"] for c in leps])
+        lepmu=lumi*np.concatenate([c["b"] for c in leps] if lepton_background is None else lepton_background)
         lepmask=np.concatenate([c["mask"] for c in leps],axis=1)
     weights=[]; peaks=[]
     for m,count in enumerate(ns):

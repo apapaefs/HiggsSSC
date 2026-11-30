@@ -1,6 +1,7 @@
 """Profile finite electroweak importance statistics and compare with independent direct showers."""
 import argparse
 import hashlib
+from itertools import combinations
 import json
 from pathlib import Path
 
@@ -26,6 +27,29 @@ def profile(lumi,b,s,e,var,hard):
     if not opt.success:raise ValueError(f'Unconverged EW profile: {opt.message}')
     return dict(local_q0=2*opt.fun,effective_count=neff,profiled_event_weight_scale=float(np.exp(opt.x[0])),
                 hard_normalization_pull=float(opt.x[1]))
+
+
+def seed_checks(pack):
+    comparisons=[];migrations=[]
+    for sample in pack['prompt_samples']:
+        if sample['generation']['name'][:6]!='ew4ljj':continue
+        strata=sample['importance_strata']
+        for item in strata:
+            migrations.append(dict(sample=sample['generation']['name'],case=item['case'],
+                                   truth_range=item['truth_range'],generated=item['generated'],
+                                   reconstructed=item['truth_to_reconstructed']))
+        for a,b in combinations(strata,2):
+            if a['truth_range']!=b['truth_range'] or a['proposal_seed_offset']==b['proposal_seed_offset']:continue
+            for window in a['truth_to_reconstructed']:
+                left=a['truth_to_reconstructed'][window]['individual_seed_unaveraged']
+                right=b['truth_to_reconstructed'][window]['individual_seed_unaveraged']
+                se=np.hypot(left['source_mc_se_fb'],right['source_mc_se_fb'])
+                comparisons.append(dict(sample=sample['generation']['name'],truth_range=a['truth_range'],
+                    reconstructed_window_gev=window,cases=[a['case'],b['case']],rates_fb=[left['selected_fb'],right['selected_fb']],
+                    source_errors_fb=[left['source_mc_se_fb'],right['source_mc_se_fb']],
+                    difference_in_source_errors=(left['selected_fb']-right['selected_fb'])/se if se>0 else None,
+                    effective_sources=[left['effective_events'],right['effective_events']]))
+    return comparisons,migrations
 
 
 def main():
@@ -63,13 +87,33 @@ def main():
         direct.append(dict(sample=name,direct_fb=weight,direct_mc_se_fb=np.sqrt(max(0.,variance)),
                       importance_fb=mean,importance_mc_and_hard_se_fb=np.sqrt(max(0.,vimp)),
                       difference_in_combined_errors=(weight-mean)/np.sqrt(variance+vimp) if variance+vimp>0 else None))
-    record=dict(weighted_input_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),scope=pack['scope'],
+    seeds,migrations=seed_checks(pack)
+    record=dict(hard_jet_threshold_integrals=pack['both_hard_jets_pt_thresholds_gev'],
+                generated_truth_mass_gev=pack['generated_ew_truth_m4l_gev'],
+                scope_outside_generated_range=pack.get('ew_far_migration'),
+                independent_importance_seed_checks=seeds,by_true_to_reconstructed_interval=migrations,
+                weighted_input_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),scope=pack['scope'],
                 available_direct_input_sha256=hashlib.sha256(direct_path.read_bytes()).hexdigest(),
                 independent_direct_categories_available=[r['generation']['name'] for r in ds],
                 number_shared_proposal_integrals=len(pack['shared_normalizations']),mass_windows=rows,
                 direct_shower_checks_at_125=direct,event_source_coverage=[dict(sample=k,hard_integrals=
                     [n['id'] for n in pack['shared_normalizations'] if k in n['derivatives_fb']]) for k in by_source],
                 interpretation='The per-mass, four-lepton-only Asimov diagnostic assumes all other background rates fixed. The source-weight moment-matched auxiliary likelihood assigns effective count (sum w)^2 / Var(sum w) to an independent rate scale. The separate Gaussian nuisance propagates the shared hard-integration derivatives. A mass window with zero EW yield has unconstrained unobserved tails in this diagnostic. The alternate global scans propagate full source and common integration covariance coherently, along either the 125 GeV windows or the 110–120 and 130–160 GeV sidebands. Forward importance weights and finite effective event counts do not define exact Poisson control observations.')
+    four=Search('fourlepton',scenario)
+    from excursion import estimate
+    ref=json.loads((a.output.parent/(scenario+'-fourlepton.json')).read_text())
+    checks=[]
+    for i,case in enumerate(('simulated_ew_rate_zero','simulated_ew_weighted','simulated_ew_rate_x4')):
+        other=Search('fourlepton',case)
+        for j,row in enumerate(ref['crossings']):
+            res=estimate(four,row['global_luminosity_fb_inv'],row['score_threshold'],15000,409031+100*i+j,
+                         lepton_background=[c['b'] for c in other.comp])
+            checks.append(dict(alternative=case,requested_power=row['power_requested'],**res))
+    record['fourlepton_nominal_threshold_null_checks']=checks
+    truth=HIST/'fourlepton_controls/ew-truth-check.json'
+    if truth.exists():
+        record['independent_fixed_order_truth_check']=json.loads(truth.read_text())
+        record['independent_fixed_order_sha256']=hashlib.sha256(truth.read_bytes()).hexdigest()
     a.output.write_text(json.dumps(record,indent=2,allow_nan=False)+'\n')
 
 

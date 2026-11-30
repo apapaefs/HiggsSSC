@@ -2,7 +2,9 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import gzip
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -16,11 +18,38 @@ from ew_target_lhe import prepare
 HERE = Path(__file__).resolve().parent
 
 
+def proposal_normalization(lhe, name):
+    with gzip.open(lhe, "rt") as handle:
+        for line in handle:
+            if line.strip() == "<init>":
+                beams = next(handle).split()
+                if int(beams[-1]) != 1 or tuple(map(float, beams[2:4])) != (
+                    20000.0,
+                    20000.0,
+                ):
+                    raise ValueError(
+                        f"Unexpected proposal beams or subprocess count for {name}"
+                    )
+                sigma, error, *_ = map(float, next(handle).split())
+                if not (
+                    math.isfinite(sigma)
+                    and sigma > 0
+                    and math.isfinite(error)
+                    and error >= 0
+                ):
+                    raise ValueError(f"Invalid hard proposal normalization for {name}")
+                return dict(
+                    id=name, sigma_pb=sigma, se_pb=error, relative_mc_se=error / sigma
+                )
+    raise ValueError(f"Missing proposal initialization for {name}")
+
+
 def prepare_window(window, libs, release):
     name = window.name
     f, lo, hi, offset = name.split("-")
     lo, hi, offset = map(int, (lo, hi, offset))
     lhe = window / "process/Events/window/unweighted_events.lhe.gz"
+    normalization = proposal_normalization(lhe, name)
     card = window / "process/Cards/param_card.dat"
     s = window / "proposal.npz"
     t = window / "target-colour.npz"
@@ -112,6 +141,10 @@ def prepare_window(window, libs, release):
         (dest / "hard.json").write_text(
             json.dumps(physical, indent=2, allow_nan=False) + "\n"
         )
+        (dest / "normalization.json").write_text(
+            json.dumps(normalization, indent=2, allow_nan=False) + "\n"
+        )
+        (dest / ".ready").touch()
     print(name, projections["120-130"], flush=True)
 
 

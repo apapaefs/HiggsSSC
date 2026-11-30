@@ -14,7 +14,7 @@ MASSES=np.arange(80.,160.01,.5)
 MODES=("gg_h","vbf_h","wp_h","wm_h","z_h","gg_z_h","tt_h")
 PROMPT4L=('ttz','wwz','wzz','zzz','zzz_invisible','ew4ljj_4e','ew4ljj_mixed','ew4ljj_4mu')
 SCENARIOS=("gem","gem_fake_stress","gem_signal_response","gem_direct_response","gem_4e_response",
-           "gem_pointing","gem_vertex","gem_legacy_photon_rate","simulated","simulated_fake_stress","simulated_born_mixture","simulated_native_ggf","simulated_ggf_only","simulated_cone","simulated_bbh","simulated_sdc_background","simulated_electron_fakes","simulated_correlated_fakes","simulated_continuum4l","simulated_theory_low","simulated_theory_high","simulated_lhc_response","simulated_lhc_penalty","simulated_mixed_zz","simulated_prefix","simulated_full_qq","simulated_ew_weighted","simulated_ew_peak_up","simulated_ew_peak_down","simulated_ew_tail_up","simulated_ew_tail_down","simulated_modern_templates")
+           "gem_pointing","gem_vertex","gem_legacy_photon_rate","simulated","simulated_fake_stress","simulated_born_mixture","simulated_native_ggf","simulated_ggf_only","simulated_cone","simulated_bbh","simulated_sdc_background","simulated_electron_fakes","simulated_correlated_fakes","simulated_continuum4l","simulated_theory_low","simulated_theory_high","simulated_lhc_response","simulated_lhc_penalty","simulated_mixed_zz","simulated_prefix","simulated_full_qq","simulated_ew_weighted","simulated_ew_peak_up","simulated_ew_peak_down","simulated_ew_tail_up","simulated_ew_tail_down","simulated_ew_jet15","simulated_ew_jet20","simulated_ew_leading_zero","simulated_ew_leading_x4","simulated_ew_rate_zero","simulated_ew_rate_x4","simulated_modern_templates")
 
 
 def table(path):
@@ -29,6 +29,7 @@ def write_result(path,record):
     with tempfile.NamedTemporaryFile('w',dir=path.parent,prefix='.'+path.name+'.',delete=False) as stream:
         json.dump(record,stream,indent=2,allow_nan=False)
         stream.write('\n')
+    os.chmod(stream.name,0o644)
     os.replace(stream.name,path)
 
 
@@ -243,6 +244,21 @@ def fourlepton(masses,scenario):
             raise ValueError('Incomplete prompt four-lepton production or flavour mismatch')
         for rare in pack['prompt_samples']:
             for i,v in rare['rates_fb']:rates['irreducible'].flat[i]+=v
+        if scenario in ('simulated_ew_rate_zero','simulated_ew_rate_x4'):
+            delta=-1. if scenario.endswith('zero') else 3.
+            for rare in pack['prompt_samples']:
+                if rare['generation']['name'].startswith('ew4ljj'):
+                    for i,y in rare['rates_fb']:rates['irreducible'].flat[i]+=delta*y
+        if scenario in ('simulated_ew_leading_zero','simulated_ew_leading_x4'):
+            from ew_covariance import dominant_source
+            leading,_=dominant_source(pack)
+            rates['irreducible']+=(-1. if scenario.endswith('zero') else 3.)*leading.reshape(nf,nb)
+        if scenario in ('simulated_ew_jet15','simulated_ew_jet20'):
+            threshold='15' if scenario.endswith('15') else '20'
+            rows=pack['hard_jet_pt_spectra']['all_ew']
+            for sign,key in ((-1.,'10'),(1.,threshold)):
+                for i,y in rows[key]['rates_fb']:
+                    rates['irreducible'].flat[i]+=sign*y
         if scenario in ('simulated_ew_peak_up','simulated_ew_peak_down','simulated_ew_tail_up','simulated_ew_tail_down'):
             from ew_covariance import components,direction
             ew,event,hard,_=components(pack)
@@ -255,7 +271,7 @@ def fourlepton(masses,scenario):
             else:
                 center=.5*(edges[:-1]+edges[1:])
                 mask=[((center>=110)&(center<120))|((center>=130)&(center<160))]*nf
-            shift=direction(arc['flavours'],edges,mask,event+hard)
+            shift=direction(mask,event+hard)
             sign=1 if scenario.endswith('up') else -1
             rates['irreducible']+=(np.maximum(0.,ew+sign*shift)-ew).reshape(nf,nb)
         if scenario in ('simulated_electron_fakes','simulated_correlated_fakes'):

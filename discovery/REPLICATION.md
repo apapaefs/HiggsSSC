@@ -18,6 +18,16 @@ The four-lepton benchmark uses the neighbouring `fourlepton` directory. Its `SHA
 
 The complete quark-continuum projection is in `fourlepton/products/full-nominal/`. Verify the seven new inputs and outputs from the same `fourlepton` directory using `sha256sum --quiet -c SHA256SUMS-full-nominal-v2`. The manifest digest is `bff78e6aae9b25d261290e3811ab16b5a022117a7a38e3083a82a96b23fb9e41`. These files include the full candidate sample, mass projection, two selected observables and heavy-flavour isolation controls. Repeating the extraction sequentially from the original 27 event streams produced identical candidate CSVs (1,922,899 bytes) and exactly the same mass bins and covariance entries as the disjoint-shard calculation.
 
+The additional 426 files for the electroweak four-lepton plus two-jet calculation occupy 1.20 GB. They include 15 original proposal samples with their generator cards, the 23 corresponding detector inputs with physical weights, all original and retried showers, and the compact projections used in the paper. A student checkout reprojects all 50,010 weighted sources into the mass and selected observables offline. Verify the full event archive in the historical `fourlepton` directory on Timur. The manifest SHA-256 is `9e95ab4b0b1e4b15fefa5c9b73ee2f8ca7e5e5c5ad75592d88f8c14d29081fbe`. [Matrix elements, detector replay and integration checks](historical/fourlepton_controls/README.md) · [Observable and mass covariance checks](historical/fourlepton/weighted-ew-observable-validation.csv)
+
+```bash
+cd /home/shared/HiggsSSC/student-results/ssc40-historical-20261130/fourlepton
+sha256sum --quiet --check SHA256SUMS-weighted-ew-v3
+sha256sum --quiet --check SHA256SUMS-ew-validation-v4
+```
+
+The six-file truth-level validation supplement (115,058 bytes) includes two independent electroweak physics diagnostics. Its manifest `SHA256SUMS-ew-validation-v4` has SHA-256 `01eab82fdb68b5826f10a60e83d3cb4f0591ccee3c3ab1db958e62d9d8600a01`.
+
 ## Refit from a clone
 
 From the repository root, `python student_events.py discovery` reproduces the discovery calculation in a few seconds to a minute on an analysis workstation. Install the three packages in [requirements.txt](requirements.txt) first. The same command runs on Timur. The commands below verify the distributed inputs and write a new results directory.

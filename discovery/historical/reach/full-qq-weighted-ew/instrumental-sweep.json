@@ -1,0 +1,446 @@
+{
+  "scenario": "simulated_ew_weighted",
+  "signal_fb": 1.6482099580198917,
+  "electron_upper_fb": 1.1024478406869436,
+  "additional_background_indistinguishable_from_signal_fb": 0.5457621173329481,
+  "windows_gev": {
+    "4e": [
+      123.0,
+      127.0
+    ],
+    "4mu": [
+      122.5,
+      127.5
+    ],
+    "2e2mu": [
+      122.5,
+      127.5
+    ]
+  },
+  "tests": [
+    {
+      "additional_instrumental_cap_fb": 0.0,
+      "total_instrumental_cap_fb": 1.1024478406869436,
+      "power": 0.5,
+      "joint_sufficient_fb_inv": 7.5014094037025565,
+      "photon_only_sufficient_fb_inv": 7.834525404596156,
+      "predeclared_preferred_sufficient_fb_inv": 7.5014094037025565,
+      "design_months": 9.001691284443067
+    },
+    {
+      "additional_instrumental_cap_fb": 0.0,
+      "total_instrumental_cap_fb": 1.1024478406869436,
+      "power": 0.9,
+      "joint_sufficient_fb_inv": 11.18157228501339,
+      "photon_only_sufficient_fb_inv": 11.639164980338714,
+      "predeclared_preferred_sufficient_fb_inv": 11.18157228501339,
+      "design_months": 13.417886742016067
+    },
+    {
+      "additional_instrumental_cap_fb": 0.1,
+      "total_instrumental_cap_fb": 1.2024478406869437,
+      "power": 0.5,
+      "joint_sufficient_fb_inv": 7.622195064402625,
+      "photon_only_sufficient_fb_inv": 7.834525404596156,
+      "predeclared_preferred_sufficient_fb_inv": 7.622195064402625,
+      "design_months": 9.14663407728315
+    },
+    {
+      "additional_instrumental_cap_fb": 0.1,
+      "total_instrumental_cap_fb": 1.2024478406869437,
+      "power": 0.9,
+      "joint_sufficient_fb_inv": 11.346544747390466,
+      "photon_only_sufficient_fb_inv": 11.639164980338714,
+      "predeclared_preferred_sufficient_fb_inv": 11.346544747390466,
+      "design_months": 13.615853696868559
+    },
+    {
+      "additional_instrumental_cap_fb": 0.25,
+      "total_instrumental_cap_fb": 1.3524478406869436,
+      "power": 0.5,
+      "joint_sufficient_fb_inv": 7.766042656229164,
+      "photon_only_sufficient_fb_inv": 7.834525404596156,
+      "predeclared_preferred_sufficient_fb_inv": 7.766042656229164,
+      "design_months": 9.319251187474997
+    },
+    {
+      "additional_instrumental_cap_fb": 0.25,
+      "total_instrumental_cap_fb": 1.3524478406869436,
+      "power": 0.9,
+      "joint_sufficient_fb_inv": 11.544856969255086,
+      "photon_only_sufficient_fb_inv": 11.639164980338714,
+      "predeclared_preferred_sufficient_fb_inv": 11.544856969255086,
+      "design_months": 13.853828363106103
+    },
+    {
+      "additional_instrumental_cap_fb": 0.4,
+      "total_instrumental_cap_fb": 1.5024478406869437,
+      "power": 0.5,
+      "joint_sufficient_fb_inv": 7.867864064428081,
+      "photon_only_sufficient_fb_inv": 7.834525404596156,
+      "predeclared_preferred_sufficient_fb_inv": 7.834525404596156,
+      "design_months": 9.401430485515387
+    },
+    {
+      "additional_instrumental_cap_fb": 0.4,
+      "total_instrumental_cap_fb": 1.5024478406869437,
+      "power": 0.9,
+      "joint_sufficient_fb_inv": 11.68734263559495,
+      "photon_only_sufficient_fb_inv": 11.639164980338714,
+      "predeclared_preferred_sufficient_fb_inv": 11.639164980338714,
+      "design_months": 13.966997976406457
+    },
+    {
+      "additional_instrumental_cap_fb": 0.5457621173329481,
+      "total_instrumental_cap_fb": 1.6482099580198917,
+      "power": 0.5,
+      "joint_sufficient_fb_inv": null,
+      "photon_only_sufficient_fb_inv": 7.834525404596156,
+      "predeclared_preferred_sufficient_fb_inv": 7.834525404596156,
+      "design_months": 9.401430485515387
+    },
+    {
+      "additional_instrumental_cap_fb": 0.5457621173329481,
+      "total_instrumental_cap_fb": 1.6482099580198917,
+      "power": 0.9,
+      "joint_sufficient_fb_inv": null,
+      "photon_only_sufficient_fb_inv": 11.639164980338714,
+      "predeclared_preferred_sufficient_fb_inv": 11.639164980338714,
+      "design_months": 13.966997976406457
+    },
+    {
+      "additional_instrumental_cap_fb": 1.0,
+      "total_instrumental_cap_fb": 2.102447840686944,
+      "power": 0.5,
+      "joint_sufficient_fb_inv": null,
+      "photon_only_sufficient_fb_inv": 7.834525404596156,
+      "predeclared_preferred_sufficient_fb_inv": 7.834525404596156,
+      "design_months": 9.401430485515387
+    },
+    {
+      "additional_instrumental_cap_fb": 1.0,
+      "total_instrumental_cap_fb": 2.102447840686944,
+      "power": 0.9,
+      "joint_sufficient_fb_inv": null,
+      "photon_only_sufficient_fb_inv": 11.639164980338714,
+      "predeclared_preferred_sufficient_fb_inv": 11.639164980338714,
+      "design_months": 13.966997976406457
+    }
+  ],
+  "source_opportunity_coefficients": [
+    {
+      "sample": "zlightcharm_jj",
+      "visible_fraction": 0.5,
+      "probe": "je+je",
+      "source_events": 4,
+      "assignments": 7,
+      "coefficient_fb": 13468.784000000001,
+      "coefficient_mc_se_fb": 6937.484475735568,
+      "transfer_for_union_bound_to_reach_gap": 4.052051895204111e-05,
+      "transfer_using_coefficient_plus_one_se": 2.67448268644459e-05,
+      "per_object_if_identical_independent": 0.006365572947664736,
+      "per_object_if_maximally_correlated": 4.052051895204111e-05
+    },
+    {
+      "sample": "zlightcharm_jj",
+      "visible_fraction": 0.5,
+      "probe": "jmu+jmu",
+      "source_events": 5,
+      "assignments": 9,
+      "coefficient_fb": 17317.008,
+      "coefficient_mc_se_fb": 7933.317011518448,
+      "transfer_for_union_bound_to_reach_gap": 3.151595918492086e-05,
+      "transfer_using_coefficient_plus_one_se": 2.1614063069841186e-05,
+      "per_object_if_identical_independent": 0.005613907657320422,
+      "per_object_if_maximally_correlated": 3.151595918492086e-05
+    },
+    {
+      "sample": "zlightcharm_jj",
+      "visible_fraction": 1.0,
+      "probe": "ge+je",
+      "source_events": 9,
+      "assignments": 20,
+      "coefficient_fb": 38482.240000000005,
+      "coefficient_mc_se_fb": 14139.27782389808,
+      "transfer_for_union_bound_to_reach_gap": 1.4182181633214387e-05,
+      "transfer_using_coefficient_plus_one_se": 1.0371462852124154e-05
+    },
+    {
+      "sample": "zlightcharm_jj",
+      "visible_fraction": 1.0,
+      "probe": "je+je",
+      "source_events": 27,
+      "assignments": 57,
+      "coefficient_fb": 109674.384,
+      "coefficient_mc_se_fb": 21853.711390108914,
+      "transfer_for_union_bound_to_reach_gap": 4.97620408182961e-06,
+      "transfer_using_coefficient_plus_one_se": 4.149395729590943e-06,
+      "per_object_if_identical_independent": 0.0022307407025088347,
+      "per_object_if_maximally_correlated": 4.97620408182961e-06
+    },
+    {
+      "sample": "zlightcharm_jj",
+      "visible_fraction": 1.0,
+      "probe": "jmu+jmu",
+      "source_events": 32,
+      "assignments": 83,
+      "coefficient_fb": 159701.29600000003,
+      "coefficient_mc_se_fb": 31557.783190812628,
+      "transfer_for_union_bound_to_reach_gap": 3.4173931646299726e-06,
+      "transfer_using_coefficient_plus_one_se": 2.853522664868944e-06,
+      "per_object_if_identical_independent": 0.0018486192589686964,
+      "per_object_if_maximally_correlated": 3.4173931646299726e-06
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 0.5,
+      "probe": "ge",
+      "source_events": 1,
+      "assignments": 1,
+      "coefficient_fb": 0.92494064,
+      "coefficient_mc_se_fb": 0.92494064,
+      "transfer_for_union_bound_to_reach_gap": 0.5900509651440422,
+      "transfer_using_coefficient_plus_one_se": 0.2950254825720211
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 0.5,
+      "probe": "ge+je",
+      "source_events": 2,
+      "assignments": 4,
+      "coefficient_fb": 3.69976256,
+      "coefficient_mc_se_fb": 2.6161271949561007,
+      "transfer_for_union_bound_to_reach_gap": 0.14751274128601055,
+      "transfer_using_coefficient_plus_one_se": 0.08641096322251139
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 0.5,
+      "probe": "je+je",
+      "source_events": 6,
+      "assignments": 12,
+      "coefficient_fb": 11.09928768,
+      "coefficient_mc_se_fb": 4.531265220726616,
+      "transfer_for_union_bound_to_reach_gap": 0.04917091376200352,
+      "transfer_using_coefficient_plus_one_se": 0.03491636673374345,
+      "per_object_if_identical_independent": 0.22174515499104713,
+      "per_object_if_maximally_correlated": 0.04917091376200352
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 0.5,
+      "probe": "je+jmu",
+      "source_events": 3,
+      "assignments": 4,
+      "coefficient_fb": 3.69976256,
+      "coefficient_mc_se_fb": 2.265632610363308,
+      "transfer_for_union_bound_to_reach_gap": 0.14751274128601055,
+      "transfer_using_coefficient_plus_one_se": 0.09148800737365229
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 0.5,
+      "probe": "jmu",
+      "source_events": 2,
+      "assignments": 2,
+      "coefficient_fb": 1.84988128,
+      "coefficient_mc_se_fb": 1.3080635974780503,
+      "transfer_for_union_bound_to_reach_gap": 0.2950254825720211,
+      "transfer_using_coefficient_plus_one_se": 0.17282192644502278
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 0.5,
+      "probe": "jmu+jmu",
+      "source_events": 8,
+      "assignments": 14,
+      "coefficient_fb": 12.94916896,
+      "coefficient_mc_se_fb": 4.716290372274999,
+      "transfer_for_union_bound_to_reach_gap": 0.04214649751028873,
+      "transfer_using_coefficient_plus_one_se": 0.030894306627840377,
+      "per_object_if_identical_independent": 0.20529612151789114,
+      "per_object_if_maximally_correlated": 0.04214649751028873
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "ge",
+      "source_events": 1,
+      "assignments": 1,
+      "coefficient_fb": 0.92494064,
+      "coefficient_mc_se_fb": 0.92494064,
+      "transfer_for_union_bound_to_reach_gap": 0.5900509651440422,
+      "transfer_using_coefficient_plus_one_se": 0.2950254825720211
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "ge+ge",
+      "source_events": 6,
+      "assignments": 16,
+      "coefficient_fb": 14.79905024,
+      "coefficient_mc_se_fb": 6.408176729861097,
+      "transfer_for_union_bound_to_reach_gap": 0.03687818532150264,
+      "transfer_using_coefficient_plus_one_se": 0.02573472326714683,
+      "per_object_if_identical_independent": 0.19203693738836453,
+      "per_object_if_maximally_correlated": 0.03687818532150264
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "ge+je",
+      "source_events": 13,
+      "assignments": 30,
+      "coefficient_fb": 27.748219199999994,
+      "coefficient_mc_se_fb": 8.06344555706767,
+      "transfer_for_union_bound_to_reach_gap": 0.019668365504801413,
+      "transfer_using_coefficient_plus_one_se": 0.015239786282910471
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "ge+jmu",
+      "source_events": 2,
+      "assignments": 2,
+      "coefficient_fb": 1.84988128,
+      "coefficient_mc_se_fb": 1.3080635974780503,
+      "transfer_for_union_bound_to_reach_gap": 0.2950254825720211,
+      "transfer_using_coefficient_plus_one_se": 0.17282192644502278
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "je",
+      "source_events": 2,
+      "assignments": 2,
+      "coefficient_fb": 1.84988128,
+      "coefficient_mc_se_fb": 1.3080635974780503,
+      "transfer_for_union_bound_to_reach_gap": 0.2950254825720211,
+      "transfer_using_coefficient_plus_one_se": 0.17282192644502278
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "je+je",
+      "source_events": 31,
+      "assignments": 81,
+      "coefficient_fb": 74.92019184,
+      "coefficient_mc_se_fb": 15.056942740601643,
+      "transfer_for_union_bound_to_reach_gap": 0.007284579816593114,
+      "transfer_using_coefficient_plus_one_se": 0.006065564544557191,
+      "per_object_if_identical_independent": 0.08534974995038423,
+      "per_object_if_maximally_correlated": 0.007284579816593114
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "je+jmu",
+      "source_events": 5,
+      "assignments": 5,
+      "coefficient_fb": 4.6247032,
+      "coefficient_mc_se_fb": 2.068230146192161,
+      "transfer_for_union_bound_to_reach_gap": 0.11801019302880844,
+      "transfer_using_coefficient_plus_one_se": 0.08154303787343868
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "jmu",
+      "source_events": 1,
+      "assignments": 1,
+      "coefficient_fb": 0.92494064,
+      "coefficient_mc_se_fb": 0.92494064,
+      "transfer_for_union_bound_to_reach_gap": 0.5900509651440422,
+      "transfer_using_coefficient_plus_one_se": 0.2950254825720211
+    },
+    {
+      "sample": "wzj",
+      "visible_fraction": 1.0,
+      "probe": "jmu+jmu",
+      "source_events": 40,
+      "assignments": 107,
+      "coefficient_fb": 98.96864847999998,
+      "coefficient_mc_se_fb": 17.95909868830841,
+      "transfer_for_union_bound_to_reach_gap": 0.00551449500134619,
+      "transfer_using_coefficient_plus_one_se": 0.004667515885236085,
+      "per_object_if_identical_independent": 0.07425964584716378,
+      "per_object_if_maximally_correlated": 0.00551449500134619
+    },
+    {
+      "sample": "zgamma",
+      "visible_fraction": 0.5,
+      "probe": "ge+je",
+      "source_events": 1,
+      "assignments": 2,
+      "coefficient_fb": 202.49576,
+      "coefficient_mc_se_fb": 202.49576,
+      "transfer_for_union_bound_to_reach_gap": 0.002695177999445263,
+      "transfer_using_coefficient_plus_one_se": 0.0013475889997226315
+    },
+    {
+      "sample": "zgamma",
+      "visible_fraction": 0.5,
+      "probe": "je+je",
+      "source_events": 1,
+      "assignments": 2,
+      "coefficient_fb": 202.49576,
+      "coefficient_mc_se_fb": 202.49576,
+      "transfer_for_union_bound_to_reach_gap": 0.002695177999445263,
+      "transfer_using_coefficient_plus_one_se": 0.0013475889997226315,
+      "per_object_if_identical_independent": 0.051915103769955645,
+      "per_object_if_maximally_correlated": 0.002695177999445263
+    },
+    {
+      "sample": "zgamma",
+      "visible_fraction": 0.5,
+      "probe": "jmu+jmu",
+      "source_events": 1,
+      "assignments": 2,
+      "coefficient_fb": 202.49576,
+      "coefficient_mc_se_fb": 202.49576,
+      "transfer_for_union_bound_to_reach_gap": 0.002695177999445263,
+      "transfer_using_coefficient_plus_one_se": 0.0013475889997226315,
+      "per_object_if_identical_independent": 0.051915103769955645,
+      "per_object_if_maximally_correlated": 0.002695177999445263
+    },
+    {
+      "sample": "zgamma",
+      "visible_fraction": 1.0,
+      "probe": "ge+je",
+      "source_events": 7,
+      "assignments": 13,
+      "coefficient_fb": 1316.22244,
+      "coefficient_mc_se_fb": 506.2394,
+      "transfer_for_union_bound_to_reach_gap": 0.0004146427691454251,
+      "transfer_using_coefficient_plus_one_se": 0.0002994642221605848
+    },
+    {
+      "sample": "zgamma",
+      "visible_fraction": 1.0,
+      "probe": "je+je",
+      "source_events": 18,
+      "assignments": 38,
+      "coefficient_fb": 3847.419439999999,
+      "coefficient_mc_se_fb": 960.5217271902264,
+      "transfer_for_union_bound_to_reach_gap": 0.00014185147365501386,
+      "transfer_using_coefficient_plus_one_se": 0.00011351264467570286,
+      "per_object_if_identical_independent": 0.011910141630350743,
+      "per_object_if_maximally_correlated": 0.00014185147365501386
+    },
+    {
+      "sample": "zgamma",
+      "visible_fraction": 1.0,
+      "probe": "jmu+jmu",
+      "source_events": 20,
+      "assignments": 50,
+      "coefficient_fb": 5062.393999999999,
+      "coefficient_mc_se_fb": 1231.733621472261,
+      "transfer_for_union_bound_to_reach_gap": 0.00010780711997781053,
+      "transfer_using_coefficient_plus_one_se": 8.670973169833643e-05,
+      "per_object_if_identical_independent": 0.01038302075399113,
+      "per_object_if_maximally_correlated": 0.00010780711997781053
+    }
+  ],
+  "interpretation": "The combined test pools the lepton counts in the three separate flavour windows. At total unknown instrumental rate equal to the signal the aggregate signal-plus-background lepton count is exactly reproducible under the null. For each added rate cap the test with the lower required exposure can be selected before examining data. A photon-only test covers arbitrary uncalibrated lepton contamination.",
+  "coefficient_scope": "Each coefficient sums eligible charge assignments grouped by the source shower and is an upper opportunity count. The product with a per-assignment joint fake probability upper bound gives an upper yield by the union bound. Reaching the rate gap with that product is necessary for this source alone to account for it and insufficient to establish an actual event yield. Alternative visible fractions, multiple assignments, and possible source overlap preclude adding all entries. The finite-source errors do not measure identification or conversion efficiencies. ge+ge uses distinct photons each reconstructed as one electron, and does not model two tracks from the same conversion."
+}

@@ -1,0 +1,228 @@
+{
+  "proposal_normalization": [
+    {
+      "id": "4e-115-135-0",
+      "sigma_pb": 1.328861e-06,
+      "se_pb": 4.081604e-09,
+      "relative_mc_se": 0.0030715055976509205,
+      "events": 5922,
+      "negative_events": 1,
+      "negative_source_ids": [
+        2765
+      ],
+      "event_mean_pb": 1.3288190746369472e-06,
+      "ratio": 0.9999684501516315
+    },
+    {
+      "id": "4e-115-135-151",
+      "sigma_pb": 1.334612e-06,
+      "se_pb": 4.066261e-09,
+      "relative_mc_se": 0.003046773893835812,
+      "events": 6000,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 1.3346997e-06,
+      "ratio": 1.0000657119822092
+    },
+    {
+      "id": "4e-135-160-0",
+      "sigma_pb": 9.83638e-06,
+      "se_pb": 4.145361e-08,
+      "relative_mc_se": 0.004214315632376952,
+      "events": 257,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 9.8363804e-06,
+      "ratio": 1.0000000406653666
+    },
+    {
+      "id": "4e-135-160-303",
+      "sigma_pb": 9.848011e-06,
+      "se_pb": 4.089802e-08,
+      "relative_mc_se": 0.004152921843811913,
+      "events": 3000,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 9.848021199999999e-06,
+      "ratio": 1.0000010357421412
+    },
+    {
+      "id": "4e-160-185-0",
+      "sigma_pb": 9.096283e-05,
+      "se_pb": 3.20242e-07,
+      "relative_mc_se": 0.003520580879024982,
+      "events": 3000,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 9.096282900000001e-05,
+      "ratio": 0.9999999890064987
+    },
+    {
+      "id": "4e-185-425-0",
+      "sigma_pb": 0.001051956,
+      "se_pb": 3.438742e-06,
+      "relative_mc_se": 0.003268902881869584,
+      "events": 231,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 0.0010519564,
+      "ratio": 1.0000003802440407
+    },
+    {
+      "id": "4e-65-90-0",
+      "sigma_pb": 5.233171e-09,
+      "se_pb": 4.249549e-11,
+      "relative_mc_se": 0.008120409212693414,
+      "events": 1800,
+      "negative_events": 1,
+      "negative_source_ids": [
+        1480
+      ],
+      "event_mean_pb": 5.2389734433333325e-09,
+      "ratio": 1.001108781527172
+    },
+    {
+      "id": "4e-90-115-0",
+      "sigma_pb": 5.645645e-08,
+      "se_pb": 3.509201e-10,
+      "relative_mc_se": 0.0062157663119094455,
+      "events": 3000,
+      "negative_events": 1,
+      "negative_source_ids": [
+        2442
+      ],
+      "event_mean_pb": 5.6471315341333335e-08,
+      "ratio": 1.0002633063420272
+    },
+    {
+      "id": "mixed-115-135-0",
+      "sigma_pb": 2.443076e-06,
+      "se_pb": 9.753608e-09,
+      "relative_mc_se": 0.003992347352272299,
+      "events": 6000,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 2.4430755e-06,
+      "ratio": 0.999999795339973
+    },
+    {
+      "id": "mixed-115-135-151",
+      "sigma_pb": 2.438024e-06,
+      "se_pb": 7.710991e-09,
+      "relative_mc_se": 0.00316280356551043,
+      "events": 6000,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 2.4380237e-06,
+      "ratio": 0.9999998769495297
+    },
+    {
+      "id": "mixed-135-160-0",
+      "sigma_pb": 1.911339e-05,
+      "se_pb": 7.442654e-08,
+      "relative_mc_se": 0.0038939476461266154,
+      "events": 4500,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 1.911339e-05,
+      "ratio": 1.0
+    },
+    {
+      "id": "mixed-160-185-0",
+      "sigma_pb": 0.0001822212,
+      "se_pb": 1.092967e-06,
+      "relative_mc_se": 0.005998023281594019,
+      "events": 3000,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 0.00018222121,
+      "ratio": 1.0000000548783565
+    },
+    {
+      "id": "mixed-185-425-0",
+      "sigma_pb": 0.00226894,
+      "se_pb": 1.071619e-05,
+      "relative_mc_se": 0.004722993997196929,
+      "events": 2500,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 0.0022689405000000003,
+      "ratio": 1.00000022036722
+    },
+    {
+      "id": "mixed-65-90-0",
+      "sigma_pb": 7.09286e-09,
+      "se_pb": 4.639382e-11,
+      "relative_mc_se": 0.006540918613930065,
+      "events": 1800,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 7.092859799999999e-09,
+      "ratio": 0.9999999718026296
+    },
+    {
+      "id": "mixed-90-115-0",
+      "sigma_pb": 8.031023e-08,
+      "se_pb": 4.493644e-10,
+      "relative_mc_se": 0.005595356905340702,
+      "events": 3000,
+      "negative_events": 0,
+      "negative_source_ids": [],
+      "event_mean_pb": 8.031023299999997e-08,
+      "ratio": 1.000000037355141
+    }
+  ],
+  "common_momenta": {
+    "mixed": {
+      "events": 24,
+      "pole_mass_and_width_gev": [
+        [
+          125.0,
+          1.0
+        ],
+        [
+          147.5,
+          1.25
+        ]
+      ],
+      "maximum_relative_difference_from_squared_scalar_propagator": 4.3232084578903596e-13,
+      "maximum_relative_change_in_continuum_matrix_element": 0.0
+    },
+    "4e": {
+      "events": 24,
+      "pole_mass_and_width_gev": [
+        [
+          125.0,
+          1.0
+        ],
+        [
+          147.5,
+          1.25
+        ]
+      ],
+      "maximum_relative_difference_from_squared_scalar_propagator": 1.2495560142156137e-12,
+      "maximum_relative_change_in_continuum_matrix_element": 0.0
+    }
+  },
+  "sign_convention": "The native signed XWGTUP in pb is multiplied by the positive matrix-element ratio, inverse sampling fraction and 1000/N. Repeated detector assignments keep the signed hard weight.",
+  "negative_target_sources": [
+    {
+      "detector_case": "4e-90-115-0",
+      "original_source": 2442,
+      "native_reweighted_fb": -1.9996442084219825e-08,
+      "displayed_candidates": 0
+    },
+    {
+      "detector_case": "4mu-115-135-0",
+      "original_source": 2765,
+      "native_reweighted_fb": -1.7881675219754042e-07,
+      "displayed_candidates": 0
+    },
+    {
+      "detector_case": "4e-65-90-0",
+      "original_source": 1480,
+      "native_reweighted_fb": -1.6286332334117577e-07,
+      "displayed_candidates": 0
+    }
+  ]
+}

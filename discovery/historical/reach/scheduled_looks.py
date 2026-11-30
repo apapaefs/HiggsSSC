@@ -73,6 +73,7 @@ def cumulative_power(model,series,toys,seed):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--scenario',default='simulated');p.add_argument('--joint',type=Path,default=HERE/'simultaneous-backgrounds.json')
+    p.add_argument('--ew-interval',type=Path,help='Envelope of alternative EW prompt rates at all tested masses')
     p.add_argument('--output',type=Path,default=HERE/'scheduled-looks.json')
     p.add_argument('--toys',type=int,default=90000);p.add_argument('--seed',type=int,default=20261130)
     a=p.parse_args();joint=json.loads(a.joint.read_text())
@@ -80,16 +81,24 @@ def main():
     model=ConditionalJoint('combined',a.scenario,effective_exposure(HIST/'fourlepton/hf.json'))
     model.p0=joint['photon_null_transfer']['fraction_ceiling']
     model.wg=np.log((model.p1/(1-model.p1))/(model.p0/(1-model.p0)))
+    extra=0.
+    if a.ew_interval:
+        bounds=json.loads(a.ew_interval.read_text());i=model.model.anchor
+        if bounds['masses_gev']!=model.model.mass.tolist():raise ValueError('Inconsistent EW discovery mass grid')
+        low=bounds['lepton_prompt_minimum_fb'][i];high=bounds['lepton_prompt_maximum_fb'][i]
+        if not low<=model.b4<=high:raise ValueError('EW interval excludes the nominal lepton background')
+        model.s4+=model.b4-low;model.b4=low;extra=high-low
     result=[]
     for stress in joint['results']:
-        model.gmax=stress['instrumental_upper_fb']
+        model.gmax=stress['instrumental_upper_fb']+extra
         for history,series in luminosities().items():
             rows=cumulative_power(model,series,a.toys,a.seed)
             result.append(dict(instrumental=stress['instrumental'],schedule=history,opportunities=rows))
     photon=OnOff('diphoton',a.scenario);photon.p0=model.p0
     photon_only=[dict(schedule=history,opportunities=cumulative_power(photon,series,a.toys,a.seed))
                  for history,series in luminosities().items()]
-    a.output.write_text(json.dumps(dict(photon_only=photon_only,scenario=a.scenario,toys=a.toys,seed=a.seed,results=result,
+    a.output.write_text(json.dumps(dict(ew_prompt_treatment=('mass-dependent EW envelope' if a.ew_interval else 'nominal prompt rates'),
+        ew_extra_interval_at_125_fb=extra,photon_only=photon_only,scenario=a.scenario,toys=a.toys,seed=a.seed,results=result,
         family='161 tested masses and exactly eight seminar dates 2003–2006, with equal alpha allocation across all 1,288 opportunities. Every look uses its cumulative collision data, the same observed zero heavy-flavour controls and data frozen 16 days before the seminar.',
         scope='Global false-positive probability bounded across all announced masses and looks in a single startup history. The probabilities of reaching the true 125 GeV rejection region are conservative lower bounds on discovery by each date. Each schedule is a distinct counterfactual. The instrumental null permits the listed envelope; injected signal and prompt collision background are nominal and heavy-flavour and instrumental truth are zero.'),indent=2)+'\n')
 

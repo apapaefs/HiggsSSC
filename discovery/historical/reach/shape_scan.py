@@ -111,10 +111,14 @@ def guard(model,rows,variants,output):
     return records
 
 
+def spectrum_kwargs(candidate):
+    return candidate if isinstance(candidate,dict) else {'gamma_background':candidate}
+
+
 def calibrate(m,L,models,n,seed):
     # The scoring weights and centering stay at their nominal values throughout.
     pivot=14.5
-    probes={name:estimate(m,L,pivot,500,seed+i,gamma_background=y)["probability"] for i,(name,y) in enumerate(models.items())}
+    probes={name:estimate(m,L,pivot,500,seed+i,**spectrum_kwargs(y))["probability"] for i,(name,y) in enumerate(models.items())}
     leader=max(probes,key=probes.get)
     order=[leader]+[name for name in models if name!=leader]
     high=-np.inf;limiter=None
@@ -122,15 +126,15 @@ def calibrate(m,L,models,n,seed):
         y=models[name];lng=seed+400*i
         floor=pivot if limiter is None else high
         if limiter is not None:
-            audit=estimate(m,L,high,700,lng,gamma_background=y)
+            audit=estimate(m,L,high,700,lng,**spectrum_kwargs(y))
             if audit["probability"]+3*audit["mc_se"]<ALPHA*.993:continue
         for j in range(8):
-            rate=estimate(m,L,floor,800,lng+j+1,gamma_background=y)["probability"]
+            rate=estimate(m,L,floor,800,lng+j+1,**spectrum_kwargs(y))["probability"]
             if 1.05*ALPHA<rate<2.4*ALPHA:break
             floor+=np.clip(.78*np.log(max(rate,1e-100)/(1.6*ALPHA)),-4.,5.)
-        candidate=estimate(m,L,floor,n,lng+81,quantile=ALPHA*.993,gamma_background=y)
+        candidate=estimate(m,L,floor,n,lng+81,quantile=ALPHA*.993,**spectrum_kwargs(y))
         if candidate is None:
-            candidate=estimate(m,L,floor-.6,n,lng+91,quantile=ALPHA*.993,gamma_background=y)
+            candidate=estimate(m,L,floor-.6,n,lng+91,quantile=ALPHA*.993,**spectrum_kwargs(y))
         if candidate is not None and candidate>high:high,limiter=candidate,name
     if limiter is None:raise ValueError("Could not calibrate coherent alternatives")
     return high,limiter
@@ -156,7 +160,7 @@ def solve(m,target,models,initial,n,seed):
         L+=np.clip((target-p)/slope,-.06*L,.06*L)
     scores,_=m.ensemble(L,2*n,seed+20002,True)
     p=(scores>cut).mean()
-    checks={name:estimate(m,L,cut,n,seed+31000+i,gamma_background=y) for i,(name,y) in enumerate(models.items())}
+    checks={name:estimate(m,L,cut,n,seed+31000+i,**spectrum_kwargs(y)) for i,(name,y) in enumerate(models.items())}
     return dict(target=target,global_fb_inv=L,design_months=1.2*L,checked_power=p,power_mc_se=np.sqrt(p*(1-p)/(2*n)),
                 score_threshold=cut,limiting_model=limiter,null_checks=checks,history=history,calendar=calendar(L))
 

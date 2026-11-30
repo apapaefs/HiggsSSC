@@ -37,7 +37,31 @@ def components(pack):
     return total,event,hard,separate
 
 
-def direction(flavour,edges,mask,covariance):
+def direction(mask,covariance):
     h=np.concatenate(mask)
     v=float(h@covariance@h)
     return covariance@h/np.sqrt(v) if v>0 else np.zeros_like(h)
+
+
+def dominant_source(pack):
+    import hashlib
+    import json
+    from inputs import HIST
+    file=HIST/'fourlepton_controls/importance-candidates.npz'
+    if hashlib.sha256(file.read_bytes()).hexdigest()!=pack['weighted_source_packet_sha256']:
+        raise ValueError('Weighted hard-event archive differs from EW spectra')
+    with np.load(file) as f:
+        rows=f['mass'];metadata=json.loads(str(f['metadata']))
+    fractions={s['case']:s['normalization_weight'] for src in pack['prompt_samples'] if src['generation']['name'].startswith('ew4ljj')
+               for s in src['importance_strata']}
+    weight=rows['rate_fb']*np.array([fractions[r['case']] for r in metadata])[rows['case']]
+    selected=(110<=rows['mass'])&(rows['mass']<160)
+    keys=rows['case'].astype(np.int64)*2**32+rows['source']
+    index,inv=np.unique(keys[selected],return_inverse=True)
+    totals=np.bincount(inv,weights=weight[selected]);imax=np.argmax(totals)
+    key=index[imax];source=keys==key
+    edges=np.array(pack['mass_edges_gev']);nb=len(edges)-1
+    cells=nb*rows['flavour'][source].astype(int)+np.searchsorted(edges,rows['mass'][source],side='right')-1
+    rates=np.bincount(cells,weights=weight[source],minlength=nb*len(pack['flavours']))
+    return rates,dict(case=metadata[key//2**32]['case'],source=int(key%2**32),selected_weight_fb=totals[imax],
+                      fraction_of_110_160=totals[imax]/totals.sum(),reconstructed_masses_gev=rows['mass'][source].tolist())

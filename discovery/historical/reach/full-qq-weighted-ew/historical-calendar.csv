@@ -1,0 +1,5 @@
+schedule,discovery_probability,exposure_fb_inverse,data_available,announcement_opportunity
+lhc_like,0.5,2.1118797418482456,2004-10-12,2004-12-13
+lhc_like,0.9,3.379882728626929,2005-05-18,2005-07-04
+ssc_plan,0.5,2.1118797418482456,2005-07-04,2005-12-13
+ssc_plan,0.9,3.379882728626929,2005-08-24,2005-12-13

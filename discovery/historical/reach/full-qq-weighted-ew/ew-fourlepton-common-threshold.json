@@ -1,0 +1,272 @@
+{
+  "scenario": "simulated_ew_weighted",
+  "channel": "fourlepton",
+  "ew_spectra": [
+    "central",
+    "peak_up",
+    "peak_down",
+    "tail_up",
+    "tail_down",
+    "jet15",
+    "jet20",
+    "leading_zero",
+    "leading_x4",
+    "rate_zero",
+    "rate_x4"
+  ],
+  "mass_hypotheses": 101,
+  "true_mass_gev": 125,
+  "template_sha256": "79289917cc56c01bddfc9dd5eb451466440d02d6490aab8da3406d539a3c480b",
+  "robust_crossings": [
+    {
+      "power_requested": 0.5,
+      "global_luminosity_fb_inv": 5.1403124860481135,
+      "global_design_months": 6.168374983257736,
+      "checked_power": 0.4938125,
+      "checked_power_mc_se": 0.001767631589315736,
+      "checked_global_p": 2.849883628842795e-07,
+      "checked_global_p_mc_se": 3.4216686697285312e-09,
+      "local_fb_inv": 4.292986533853295,
+      "local_design_months": 5.151583840623954,
+      "sufficient_bonferroni_fb_inv": 5.97187812955618,
+      "score_threshold": 16.00744199953552,
+      "anchor_null_exact": 5.417460647035174e-09,
+      "anchor_null_sampled": 5.252104783991738e-09,
+      "anchor_null_se": 3.49078265272198e-10,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-06-16",
+          "seminar": "2005-07-04"
+        },
+        "ssc_plan": {
+          "data": "2005-11-03",
+          "seminar": "2005-12-13"
+        }
+      },
+      "history": [
+        [
+          5.132432331704738,
+          0.4981624540613515,
+          0.004330151904062611,
+          16.020427253778692
+        ],
+        [
+          5.1403124860481135,
+          0.495425,
+          0.002499895344684453,
+          16.00744199953552
+        ]
+      ],
+      "alternative_null_checks": {
+        "central": {
+          "probability": 2.1013474652889637e-07,
+          "mc_se": 8.138685326934334e-10,
+          "sum_local_probabilities": 3.190185949463471e-07,
+          "max_local_probability": 1.338160135002739e-08,
+          "mean_multiplicity_reciprocal": 0.658691216931217
+        },
+        "peak_up": {
+          "probability": 2.0964756115776274e-07,
+          "mc_se": 8.115266028669822e-10,
+          "sum_local_probabilities": 3.194290195534153e-07,
+          "max_local_probability": 1.3386550876510615e-08,
+          "mean_multiplicity_reciprocal": 0.6563197089947089
+        },
+        "peak_down": {
+          "probability": 2.0883558567252527e-07,
+          "mc_se": 8.135447017102949e-10,
+          "sum_local_probabilities": 3.186113595383579e-07,
+          "max_local_probability": 1.3376653424418894e-08,
+          "mean_multiplicity_reciprocal": 0.6554555555555557
+        },
+        "tail_up": {
+          "probability": 2.1166601619897946e-07,
+          "mc_se": 8.278910362702256e-10,
+          "sum_local_probabilities": 3.250343788518042e-07,
+          "max_local_probability": 1.3381667592270567e-08,
+          "mean_multiplicity_reciprocal": 0.6512111640211641
+        },
+        "tail_down": {
+          "probability": 2.071390316225995e-07,
+          "mc_se": 7.993691989128417e-10,
+          "sum_local_probabilities": 3.157071436505427e-07,
+          "max_local_probability": 1.3381534667946782e-08,
+          "mean_multiplicity_reciprocal": 0.6561113227513229
+        },
+        "jet15": {
+          "probability": 2.0969274453548602e-07,
+          "mc_se": 8.136087307744387e-10,
+          "sum_local_probabilities": 3.186932068755165e-07,
+          "max_local_probability": 1.335462466866572e-08,
+          "mean_multiplicity_reciprocal": 0.6579768253968252
+        },
+        "jet20": {
+          "probability": 2.096959043766092e-07,
+          "mc_se": 8.058839759050194e-10,
+          "sum_local_probabilities": 3.179044599335895e-07,
+          "max_local_probability": 1.334966987420114e-08,
+          "mean_multiplicity_reciprocal": 0.6596192592592593
+        },
+        "leading_zero": {
+          "probability": 2.0777920924587552e-07,
+          "mc_se": 8.048429969361534e-10,
+          "sum_local_probabilities": 3.167848770625449e-07,
+          "max_local_probability": 1.338160135002739e-08,
+          "mean_multiplicity_reciprocal": 0.6559000264550265
+        },
+        "leading_x4": {
+          "probability": 2.2910116131224976e-07,
+          "mc_se": 9.131521044410641e-10,
+          "sum_local_probabilities": 3.5488020411610446e-07,
+          "max_local_probability": 1.338160135002739e-08,
+          "mean_multiplicity_reciprocal": 0.6455732347282347
+        },
+        "rate_zero": {
+          "probability": 1.9672567440051126e-07,
+          "mc_se": 7.574025234889373e-10,
+          "sum_local_probabilities": 2.9792366909508033e-07,
+          "max_local_probability": 1.3002901512800353e-08,
+          "mean_multiplicity_reciprocal": 0.6603224074074074
+        },
+        "rate_x4": {
+          "probability": 2.8504860920255275e-07,
+          "mc_se": 1.1412525782374782e-09,
+          "sum_local_probabilities": 4.439263485408612e-07,
+          "max_local_probability": 1.4653728289462043e-08,
+          "mean_multiplicity_reciprocal": 0.642107886002886
+        }
+      },
+      "independent_upper_null_check": {
+        "probability": 2.8486553842848977e-07,
+        "mc_se": 9.850789976464308e-10,
+        "sum_local_probabilities": 4.4392634854086126e-07,
+        "max_local_probability": 1.4653728289462043e-08,
+        "mean_multiplicity_reciprocal": 0.6416954960317461
+      }
+    },
+    {
+      "power_requested": 0.9,
+      "global_luminosity_fb_inv": 9.240194869809198,
+      "global_design_months": 11.088233843771038,
+      "checked_power": 0.9056,
+      "checked_power_mc_se": 0.0010337349757070236,
+      "checked_global_p": 2.8090090677181455e-07,
+      "checked_global_p_mc_se": 3.0764854528877167e-09,
+      "local_fb_inv": 8.624116816004577,
+      "local_design_months": 10.348940179205492,
+      "sufficient_bonferroni_fb_inv": 10.612025734941534,
+      "score_threshold": 16.363529030878233,
+      "anchor_null_exact": 1.4010305439304372e-09,
+      "anchor_null_sampled": 1.2340169441028231e-09,
+      "anchor_null_se": 9.924649024124682e-11,
+      "calendar": {
+        "lhc_like": {
+          "data": "2005-10-06",
+          "seminar": "2005-12-13"
+        },
+        "ssc_plan": null
+      },
+      "history": [
+        [
+          9.618071275473056,
+          0.9178729468236706,
+          0.0023777734056521973,
+          16.326892688333736
+        ],
+        [
+          9.240194869809198,
+          0.902675,
+          0.0014819990247550772,
+          16.363529030878233
+        ]
+      ],
+      "alternative_null_checks": {
+        "central": {
+          "probability": 2.003861122184958e-07,
+          "mc_se": 7.121705516509892e-10,
+          "sum_local_probabilities": 2.8508839273509803e-07,
+          "max_local_probability": 9.369790462327209e-09,
+          "mean_multiplicity_reciprocal": 0.7028911640211639
+        },
+        "peak_up": {
+          "probability": 2.0139513587091229e-07,
+          "mc_se": 7.180471412695283e-10,
+          "sum_local_probabilities": 2.855392780118278e-07,
+          "max_local_probability": 9.371279356484556e-09,
+          "mean_multiplicity_reciprocal": 0.7053149999999999
+        },
+        "peak_down": {
+          "probability": 2.008325677536286e-07,
+          "mc_se": 7.130555085266322e-10,
+          "sum_local_probabilities": 2.84641884015392e-07,
+          "max_local_probability": 9.368301779212508e-09,
+          "mean_multiplicity_reciprocal": 0.7055622486772487
+        },
+        "tail_up": {
+          "probability": 2.0276457838068052e-07,
+          "mc_se": 7.271235001054815e-10,
+          "sum_local_probabilities": 2.901626073672378e-07,
+          "max_local_probability": 9.369931980547225e-09,
+          "mean_multiplicity_reciprocal": 0.6987963756613755
+        },
+        "tail_down": {
+          "probability": 1.9892149384685796e-07,
+          "mc_se": 7.102621703193667e-10,
+          "sum_local_probabilities": 2.8262211037923005e-07,
+          "max_local_probability": 9.369647844995848e-09,
+          "mean_multiplicity_reciprocal": 0.7038426455026455
+        },
+        "jet15": {
+          "probability": 1.9949583579244047e-07,
+          "mc_se": 7.146603142071964e-10,
+          "sum_local_probabilities": 2.8473461549921305e-07,
+          "max_local_probability": 9.35305210230852e-09,
+          "mean_multiplicity_reciprocal": 0.7006378042328044
+        },
+        "jet20": {
+          "probability": 1.9867496010761788e-07,
+          "mc_se": 7.116534762319023e-10,
+          "sum_local_probabilities": 2.837283824465374e-07,
+          "max_local_probability": 9.350487697635015e-09,
+          "mean_multiplicity_reciprocal": 0.700229417989418
+        },
+        "leading_zero": {
+          "probability": 1.998731583216144e-07,
+          "mc_se": 7.12404895627508e-10,
+          "sum_local_probabilities": 2.8354804340681745e-07,
+          "max_local_probability": 9.369790462327209e-09,
+          "mean_multiplicity_reciprocal": 0.7049005026455026
+        },
+        "leading_x4": {
+          "probability": 2.226844683784671e-07,
+          "mc_se": 8.262745207744639e-10,
+          "sum_local_probabilities": 3.2418986856339723e-07,
+          "max_local_probability": 9.369790462327209e-09,
+          "mean_multiplicity_reciprocal": 0.6868952116402115
+        },
+        "rate_zero": {
+          "probability": 1.8688436113849175e-07,
+          "mc_se": 6.637872540876182e-10,
+          "sum_local_probabilities": 2.6477678926695447e-07,
+          "max_local_probability": 9.118904874919885e-09,
+          "mean_multiplicity_reciprocal": 0.7058185185185184
+        },
+        "rate_x4": {
+          "probability": 2.8544872438650985e-07,
+          "mc_se": 1.0694731637856906e-09,
+          "sum_local_probabilities": 4.1942532237109764e-07,
+          "max_local_probability": 1.0159073496865343e-08,
+          "mean_multiplicity_reciprocal": 0.6805710317460316
+        }
+      },
+      "independent_upper_null_check": {
+        "probability": 2.8664644166174036e-07,
+        "mc_se": 9.249014229723386e-10,
+        "sum_local_probabilities": 4.1942532237109764e-07,
+        "max_local_probability": 1.0159073496865343e-08,
+        "mean_multiplicity_reciprocal": 0.6834266468253968
+      }
+    }
+  ],
+  "scope": "A single four-lepton score is calibrated on the upper envelope of eleven EW alternatives in each individual mass/flavour bin. Its positive event weights make the upper Poisson null stochastically dominate each alternative globally. At each exposure there is one threshold over 101 masses. Power is measured using the nominal prompt continuum and nominal signal; the known other prompt rates and zero heavy flavour and instrumental contributions are assumed. The broad heavy-flavour or fake envelopes require separate controls."
+}

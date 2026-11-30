@@ -1,0 +1,125 @@
+{
+  "bkg_prompt_aa": {
+    "angular_integral_fb": 17036.65409201326,
+    "mass_integral_fb": 17036.654092013196,
+    "integral_mc_se_fb": 20.200712288885754,
+    "source_events": {
+      "bkg_prompt_aa": 80740000
+    }
+  },
+  "bkg_loop_gg_aa": {
+    "angular_integral_fb": 3821.236005329482,
+    "mass_integral_fb": 3821.2360053294806,
+    "integral_mc_se_fb": 95.77202022961961,
+    "source_events": {
+      "focused_inside": 416000,
+      "broad_outside": 104000
+    }
+  },
+  "bkg_gamma_j": {
+    "angular_integral_fb": 8016.441813330853,
+    "mass_integral_fb": 8016.44181333085,
+    "integral_mc_se_fb": 25.396931814251403,
+    "source_events": {
+      "bkg_gamma_j": 49935000
+    }
+  },
+  "bkg_dijet_double_fake": {
+    "angular_integral_fb": 7497.31081879498,
+    "mass_integral_fb": 7497.310818794978,
+    "integral_mc_se_fb": 21.48062519467525,
+    "source_events": {
+      "bkg_dijet_double_fake": 285600000
+    }
+  },
+  "bkg_dy_ee": {
+    "angular_integral_fb": 19.500715097010072,
+    "mass_integral_fb": 19.500715097010104,
+    "integral_mc_se_fb": 0.7137136802014538,
+    "source_events": {
+      "bkg_dy_ee": 100000
+    }
+  },
+  "w_gamma": {
+    "angular_integral_fb": 8.008694830625858,
+    "mass_integral_fb": 8.008694830625858,
+    "integral_mc_se_fb": 0.9839383956108126,
+    "source_events": {
+      "generated": 100000
+    }
+  },
+  "z_gamma": {
+    "angular_integral_fb": 11.394360567138824,
+    "mass_integral_fb": 11.394360567138833,
+    "integral_mc_se_fb": 0.6437798935444167,
+    "source_events": {
+      "generated": 100000
+    }
+  },
+  "w_gammagamma": {
+    "angular_integral_fb": 9.877450448688752,
+    "mass_integral_fb": 9.877450448688755,
+    "integral_mc_se_fb": 0.3727449334430417,
+    "source_events": {
+      "generated": 10000
+    }
+  },
+  "z_gammagamma": {
+    "angular_integral_fb": 8.00028507627971,
+    "mass_integral_fb": 8.00028507627971,
+    "integral_mc_se_fb": 0.36856187278040853,
+    "source_events": {
+      "generated": 10000
+    }
+  },
+  "tt_gammagamma": {
+    "angular_integral_fb": 2.036042098192225,
+    "mass_integral_fb": 2.0360420981922243,
+    "integral_mc_se_fb": 0.07461315028476288,
+    "source_events": {
+      "generated": 10000
+    }
+  },
+  "gg_h": {
+    "angular_integral_fb": 91.95197090240922,
+    "mass_integral_fb": 91.95197090240922,
+    "integral_mc_se_fb": 1.997071835914725,
+    "source_events": 60000
+  },
+  "vbf_h": {
+    "angular_integral_fb": 9.827134179739382,
+    "mass_integral_fb": 9.827134179739385,
+    "integral_mc_se_fb": 0.11008156971621134,
+    "source_events": 30000
+  },
+  "wp_h": {
+    "angular_integral_fb": 0.9694108715134501,
+    "mass_integral_fb": 0.9694108715134506,
+    "integral_mc_se_fb": 0.01799860950574586,
+    "source_events": 15000
+  },
+  "wm_h": {
+    "angular_integral_fb": 0.8063870059165349,
+    "mass_integral_fb": 0.8063870059165354,
+    "integral_mc_se_fb": 0.013852280228435584,
+    "source_events": 15000
+  },
+  "z_h": {
+    "angular_integral_fb": 1.0673591949835863,
+    "mass_integral_fb": 1.067359194983586,
+    "integral_mc_se_fb": 0.018228129662624496,
+    "source_events": 15000
+  },
+  "gg_z_h": {
+    "angular_integral_fb": 0.18606682934476626,
+    "mass_integral_fb": 0.18606682934476618,
+    "integral_mc_se_fb": 0.0023271541136110695,
+    "source_events": 15000
+  },
+  "tt_h": {
+    "angular_integral_fb": 1.4931395701970298,
+    "mass_integral_fb": 1.493139570197031,
+    "integral_mc_se_fb": 0.04742802485753891,
+    "source_events": 15000
+  }
+}
