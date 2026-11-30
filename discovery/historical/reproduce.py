@@ -188,6 +188,17 @@ def extract_packets(source, directory):
                     shutil.copyfileobj(src,dest)
 
 
+def prefix_reports(folder,output,environment):
+    env=dict(environment,SSC_AUDITED_PREFIX="1")
+    def run(script,*args):
+        subprocess.run([sys.executable,str(REACH/script),*map(str,args)],env=env,check=True)
+    run("summary.py","--scenario","simulated_prefix","--results",folder,"--output",output)
+    run("report.py","--results",folder,"--output",output)
+    if (folder/"simultaneous.json").is_file():
+        run("uncertainty_plot.py","--scenario","simulated_prefix","--joint",folder/"simultaneous.json",
+            "--power-table",output/"sideband-discovery-power.csv","--output",output/"uncertainty-power.pdf")
+
+
 def reproduce(target, scratch, require_complete):
     done = []
     pending = []
@@ -292,6 +303,11 @@ def reproduce(target, scratch, require_complete):
         run("diphoton/working_point_fit.py","--input",gamma,"--output",gamma)
         run("plots.py","diphoton","--input",gamma,"--output",gamma)
         run("plots.py","sideband","--input",gamma,"--output",gamma)
+        if all((PHOTONS/("angular-"+kind+".npz")).is_file() for kind in ("nlo","dijet","box")):
+            run("diphoton/angular.py","--input",gamma,"--rare-packets",packet_dir,"--output",gamma)
+            completed("Selected diphoton Collins–Soper angle with all ten backgrounds and seven signal modes")
+        else:
+            pending.append("Inclusive angular distribution awaits the full NLO, dijet and box angular projections")
         for name in ("continuum.npz","box.npz","dijet.npz","flavour-transfer.json"):
             (gamma/name).unlink()
         completed("Inclusive photon mass spectrum and held-out sideband fits")
@@ -340,8 +356,7 @@ def reproduce(target, scratch, require_complete):
             completed("Repeated-seminar probability with the joint mass and calendar trials correction")
         if (prefix/"discovery-summary.csv").is_file():
             run("reach/prefix_replay.py","--verify")
-            run("reach/summary.py","--scenario","simulated_prefix","--results",stage,"--output",stage)
-            run("reach/report.py","--results",stage,"--output",stage)
+            prefix_reports(stage,stage,env)
             completed("Audited prefix significance, mass-dependent probabilities and discovery-power plot")
     coherent=REACH/"simulated-diphoton-coherent-shapes.csv"
     if coherent.is_file():
@@ -378,8 +393,18 @@ def main():
     parser.add_argument("--output",type=Path,default=Path("results/historical"))
     parser.add_argument("--require-complete",action="store_true",help="Require both channels and all discovery calibrations")
     parser.add_argument("--refresh-inputs",action="store_true",help="Maintainer operation: hash the current release inputs")
+    parser.add_argument("--refresh-prefix",action="store_true",help="Rebuild every calibrated prefix report and its checksums")
     args=parser.parse_args()
-    if args.refresh_inputs:
+    if args.refresh_prefix:
+        source=REACH/"prefix-200k"
+        with tempfile.TemporaryDirectory() as tmp:
+            env=dict(os.environ,MPLCONFIGDIR=str(Path(tmp)/"mpl"),MPLBACKEND="Agg",OPENBLAS_NUM_THREADS="1",
+                     MKL_NUM_THREADS="1",OMP_NUM_THREADS="1",VECLIB_MAXIMUM_THREADS="1")
+            prefix_reports(source,source,env)
+            for flag,file in (("--record","simulated_prefix-combined-sideband-scan.json"),("--looks","scheduled-looks.json")):
+                subprocess.run([sys.executable,str(HERE/"calendar_plot.py"),flag,str(source/file),"--output",str(source)],env=env,check=True)
+            subprocess.run([sys.executable,str(REACH/"prefix_replay.py"),"--verify"],env=env,check=True)
+    if args.refresh_inputs or args.refresh_prefix:
         files = input_set()
         MANIFEST.write_text("".join(f"{digest(p)}  {p.relative_to(REPO).as_posix()}\n" for p in files))
         print(f"Recorded {len(files)} files in {MANIFEST}")

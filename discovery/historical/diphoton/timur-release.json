@@ -1,0 +1,22 @@
+{
+  "files": 1748,
+  "bytes": 7830209504,
+  "sha256_manifest": "88eedbea5f6955d16bb121cf96f111e116a0a8957dea8d569c0b66612cc432b7",
+  "rare_events": 230000,
+  "rare_shower_shards": 230,
+  "rare_example_root_shards": 5,
+  "isolation_events": 160000,
+  "parent_inputs": [
+    "sb20_prompt_000001",
+    "sb20_prompt_000002",
+    "sb20_prompt_000003",
+    "sb20_prompt_000004",
+    "sb20_gammaj_000001",
+    "sb20_gammaj_000002",
+    "sb20_gammaj_000003",
+    "sb20_gammaj_000004"
+  ],
+  "scanned_signal_mass_gev": 125,
+  "additional_signal_sources": "/home/shared/HiggsSSC/student-results/ssc40-tag-diphoton-20261125",
+  "stable_higgs_source": "/home/shared/HiggsSSC/fourlepton/ssc40-20261118/nominal/events"
+}

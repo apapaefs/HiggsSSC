@@ -51,6 +51,8 @@ Each stage writes to the matching subdirectory in the output. The [LaTeX reach t
 python3 discovery/historical/reach/reproduce.py --suite all --jobs 2 --output results/historical-refit
 ~~~
 
+After rerunning any of the 23 searches in the fixed quark subsample, maintainers run `python3 discovery/historical/reproduce.py --refresh-prefix`. This regenerates the full scenario ledger, discovery-power and uncertainty figures, and announcement calendars, verifies the search records, and updates the release hashes. Rebuilding individual figures ahead of the remaining variations can otherwise leave an old scenario table in the release.
+
 The PDF figures show expected yields. The invariant-mass figures use 10 fb⁻¹ to display the shape on a common basis with the original GEM study. The inclusive photon mass spectrum shows the seven-mode signal and each of ten backgrounds. A separate four-lepton control figure displays the conditional electron-fake spectra when the two jets pass identification independently or with full correlation. The calendar tables give the first scheduled opportunity following collection of the specified exposure. The separate repeated-seminar study explicitly controls the family of eight scheduled tests. [Diphoton mass spectrum](diphoton/diphoton-mass.pdf) · [Photon sideband and Z-region fits](diphoton/sideband-validation.pdf) · [Held-out variation across the scan](reach/sideband-closure.pdf) · [Four-lepton electron-fake control spectra](fourlepton_controls/fake-mass.pdf) · [Likelihood and calendar](reach/README.md)
 
 

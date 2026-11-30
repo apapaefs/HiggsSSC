@@ -1,4 +1,176 @@
 {
+  "photon_only": [
+    {
+      "schedule": "lhc_like",
+      "opportunities": [
+        {
+          "seminar": "2003-07-04",
+          "data_cutoff": "2003-06-18",
+          "luminosity_fb_inv": 2.499315e-06,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2003-12-13",
+          "data_cutoff": "2003-11-27",
+          "luminosity_fb_inv": 0.017750057584,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-07-04",
+          "data_cutoff": "2004-06-18",
+          "luminosity_fb_inv": 0.49749773951,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-12-13",
+          "data_cutoff": "2004-11-27",
+          "luminosity_fb_inv": 2.580226128367,
+          "design_extension": false,
+          "first_crossing": 219,
+          "single_look_power": 0.0024333333333333334,
+          "probability_discovery_by_seminar": 0.0024333333333333334,
+          "mc_se": 0.00016422925108999385
+        },
+        {
+          "seminar": "2005-07-04",
+          "data_cutoff": "2005-06-18",
+          "luminosity_fb_inv": 5.262552153236,
+          "design_extension": false,
+          "first_crossing": 7353,
+          "single_look_power": 0.08385555555555556,
+          "probability_discovery_by_seminar": 0.08413333333333334,
+          "mc_se": 0.0009252922394546826
+        },
+        {
+          "seminar": "2005-12-13",
+          "data_cutoff": "2005-11-27",
+          "luminosity_fb_inv": 12.146764892959,
+          "design_extension": false,
+          "first_crossing": 70399,
+          "single_look_power": 0.8662333333333333,
+          "probability_discovery_by_seminar": 0.8663444444444445,
+          "mc_se": 0.0011342728851789264
+        },
+        {
+          "seminar": "2006-07-04",
+          "data_cutoff": "2006-06-18",
+          "luminosity_fb_inv": 15.26255215323527,
+          "design_extension": true,
+          "first_crossing": 9996,
+          "single_look_power": 0.9768888888888889,
+          "probability_discovery_by_seminar": 0.9774111111111111,
+          "mc_se": 0.0004952959944165185
+        },
+        {
+          "seminar": "2006-12-13",
+          "data_cutoff": "2006-11-27",
+          "luminosity_fb_inv": 22.146764892958956,
+          "design_extension": true,
+          "first_crossing": 2026,
+          "single_look_power": 0.9999222222222223,
+          "probability_discovery_by_seminar": 0.9999222222222223,
+          "mc_se": 2.9396093541492543e-05
+        }
+      ]
+    },
+    {
+      "schedule": "ssc_plan",
+      "opportunities": [
+        {
+          "seminar": "2003-07-04",
+          "data_cutoff": "2003-06-18",
+          "luminosity_fb_inv": 7.040301e-06,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2003-12-13",
+          "data_cutoff": "2003-11-27",
+          "luminosity_fb_inv": 0.05,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-07-04",
+          "data_cutoff": "2004-06-18",
+          "luminosity_fb_inv": 0.152971195738,
+          "design_extension": false,
+          "first_crossing": 0,
+          "single_look_power": 0.0,
+          "probability_discovery_by_seminar": 0.0,
+          "mc_se": 0.0
+        },
+        {
+          "seminar": "2004-12-13",
+          "data_cutoff": "2004-11-27",
+          "luminosity_fb_inv": 0.6,
+          "design_extension": false,
+          "first_crossing": 1,
+          "single_look_power": 1.1111111111111112e-05,
+          "probability_discovery_by_seminar": 1.1111111111111112e-05,
+          "mc_se": 1.111104938254458e-05
+        },
+        {
+          "seminar": "2005-07-04",
+          "data_cutoff": "2005-06-18",
+          "luminosity_fb_inv": 2.075279313678,
+          "design_extension": false,
+          "first_crossing": 54,
+          "single_look_power": 0.0006,
+          "probability_discovery_by_seminar": 0.0006111111111111111,
+          "mc_se": 8.237702311263659e-05
+        },
+        {
+          "seminar": "2005-12-13",
+          "data_cutoff": "2005-11-27",
+          "luminosity_fb_inv": 5.861596320526,
+          "design_extension": false,
+          "first_crossing": 11815,
+          "single_look_power": 0.13183333333333333,
+          "probability_discovery_by_seminar": 0.1318888888888889,
+          "mc_se": 0.0011278997683824333
+        },
+        {
+          "seminar": "2006-07-04",
+          "data_cutoff": "2006-06-18",
+          "luminosity_fb_inv": 8.782326024868269,
+          "design_extension": true,
+          "first_crossing": 33767,
+          "single_look_power": 0.5047777777777778,
+          "probability_discovery_by_seminar": 0.5070777777777777,
+          "mc_se": 0.001666499675173247
+        },
+        {
+          "seminar": "2006-12-13",
+          "data_cutoff": "2006-11-27",
+          "luminosity_fb_inv": 15.666538764591955,
+          "design_extension": true,
+          "first_crossing": 42779,
+          "single_look_power": 0.9822555555555555,
+          "probability_discovery_by_seminar": 0.9824,
+          "mc_se": 0.0004383078573078256
+        }
+      ]
+    }
+  ],
   "scenario": "simulated_prefix",
   "toys": 90000,
   "seed": 20261130,

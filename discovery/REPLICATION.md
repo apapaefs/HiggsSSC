@@ -2,6 +2,18 @@
 
 The [historical two-channel search](historical/README.md) has a separate student command, physics benchmarks, spectra and global significance calibration.
 
+## Historical selections and event inputs
+
+Run `python3 student_events.py historical` from a clean analysis checkout after installing `discovery/requirements.txt`. The output includes the GEM and SDC comparisons, LHC validation, photon sideband fits, flavour-resolved four-lepton spectra and mass-scan calibrations. Each result records the event samples used. The [historical analysis guide](historical/README.md) gives the exact sample scope and the commands for rerunning the simulated experiments.
+
+The new historical diphoton inputs on Timur occupy 7.83 GB in 1,748 files under `/home/shared/HiggsSSC/student-results/ssc40-historical-20261130/diphoton`. They include the 230,000 rare-background hard events and all 230 shower summaries, five example ROOT shards, the 160,000 isolation-test events, their eight hard parents, signal inputs and detector cards. The released histograms can also be analysed from Git alone. [Archive inventory](historical/diphoton/timur-release.json) · [Event-level replay](historical/diphoton/README.md)
+
+```bash
+cd /home/shared/HiggsSSC/student-results/ssc40-historical-20261130/diphoton
+sha256sum --quiet --check SHA256SUMS
+sha256sum SHA256SUMS
+```
+
 ## Refit from a clone
 
 From the repository root, `python student_events.py discovery` reproduces the discovery calculation in a few seconds to a minute on an analysis workstation. Install the three packages in [requirements.txt](requirements.txt) first. The same command runs on Timur. The commands below verify the distributed inputs and write a new results directory.

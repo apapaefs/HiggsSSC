@@ -76,6 +76,7 @@ def main():
         run([HERE/'auxiliary_power.py','--scenario',scenario,'--output',a.output/(scenario+'-auxiliary.json')])
     if 'simulated' in suites:
         run([HERE/'simultaneous.py','--output',a.output/'simultaneous-backgrounds.json'])
+        run([HERE/'uncertainty_plot.py','--joint',a.output/'simultaneous-backgrounds.json','--power-table',a.output/'simulated-figures/sideband-discovery-power.csv','--output',a.output/'simulated-figures/uncertainty-power.pdf'])
         run([HERE/'instrumental_sweep.py','--joint',a.output/'simultaneous-backgrounds.json','--output',a.output/'instrumental-sweep.json'])
         run([HERE/'scheduled_looks.py','--joint',a.output/'simultaneous-backgrounds.json','--output',a.output/'scheduled-looks.json'])
         run([HERE/'profile.py','--output',a.output/'joint-profile.json'])

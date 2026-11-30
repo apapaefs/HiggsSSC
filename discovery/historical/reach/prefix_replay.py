@@ -49,9 +49,19 @@ def verify(folder):
     for required in ('joint-profile.json','independent-tail.json','simultaneous.json','auxiliary.json',
                      'combined-shape-and-HF.json',CENTRAL+'-combined-coherent-shapes.json',
                      'sideband-discovery-probability.pdf','sideband-local-probabilities.csv',
-                     'sideband-discovery-power.csv','discovery-summary.csv','scheduled-looks.json','instrumental-sweep.json'):
+                     'sideband-discovery-power.csv','discovery-summary.csv','scheduled-looks.json','instrumental-sweep.json','uncertainty-power.pdf','uncertainty-power.csv'):
         if not (folder/required).exists():raise FileNotFoundError(folder/required)
+    shapes=json.loads((folder/(CENTRAL+'-combined-coherent-shapes.json')).read_text())
+    for crossing in shapes['robust_crossings']:
+        if abs(crossing['checked_power']-crossing['target'])>max(.018,5*crossing['power_mc_se']):
+            raise ValueError('Coherent shape power check failed')
+        for v in crossing['null_checks'].values():
+            if v['probability']>1.025*ALPHA+5*v['mc_se']:raise ValueError('Coherent shape global null check failed')
+    for row in json.loads((folder/'scheduled-looks.json').read_text())['results']:
+        values=[look['probability_discovery_by_seminar'] for look in row['opportunities']]
+        if len(values)!=8 or any(b<a for a,b in zip(values,values[1:])):raise ValueError('Invalid cumulative discovery probability')
     joint=json.loads((folder/'simultaneous.json').read_text())
+    if len(joint['mass_grid'])!=161:raise ValueError('Incomplete joint mass grid')
     for r in joint['results']+joint['peak_mc_variations']:
         for t in r['conditional_sufficient']:
             if t['achieved_power']<t['target_power']-1e-7:
@@ -82,6 +92,7 @@ def main():
             ['scheduled_looks.py','--scenario',CENTRAL,'--joint',folder/'simultaneous.json','--output',folder/'scheduled-looks.json'],
             ['summary.py','--scenario',CENTRAL,'--results',folder,'--output',folder]]
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(run,second))
+    run(['uncertainty_plot.py','--scenario',CENTRAL,'--joint',folder/'simultaneous.json','--power-table',folder/'sideband-discovery-power.csv','--output',folder/'uncertainty-power.pdf'])
     run(['report.py','--results',folder,'--output',folder]);verify(folder)
 
 

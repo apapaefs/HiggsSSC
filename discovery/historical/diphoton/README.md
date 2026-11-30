@@ -84,3 +84,17 @@ We generated 48,000 additional gluon-fusion events with PYTHIA 8.318.3 at eight 
 From the repository root, run `python3 discovery/historical/diphoton/mass_templates.py --output /tmp/mass-templates.json` to recompute the templates from the seed histograms. Add `--response /path/to/response.so` for fresh showers using the same build as for bottom fusion. [Response build](bbh/README.md)
 
 The nominal sideband fit floats a coefficient for the change in photon identification within 10 GeV of the Z pole, in addition to the smooth continuum polynomial. In an alternative fit we fix that step using the training sideband fractions of zero-, one- and two-photon sources and the linked efficiencies 0.86 and 0.96. The largest nominal held-out absolute bias plus one simulation standard error falls from 1.50 to 1.12 reference Higgs yields at 85.5 GeV. The nominal value at 125 GeV is 0.124 in the more restrictive direction for either fit. This comparison uses the same independent parent splits. [Fixed working-point fit](working-point-fit.json) · [All scanned masses](working-point-fit.csv)
+
+## Selected angular distribution
+
+The background-inclusive figure shows the absolute cosine of the photon polar angle in the Collins–Soper frame. Both photons pass the historical selection, the event passes the trigger, and the diphoton mass lies between 80 and 160 GeV. The seven bins span the accepted range from 0 to 0.7. The seven Higgs modes, signed direct-photon and photon–jet samples, disjoint gluon-box mass strata, dijet and dielectron fakes, and five rare processes use the same weights as the mass spectrum. Each independent source collision supplies a vector of bin weights. This preserves the covariance when one collision gives several photon assignments. The common photon-isolation transfer is recorded separately.
+
+The student command reconstructs the figure from the compact angles and source covariances. To regenerate the continuum projection from the full Timur release, use the `release`, `native` and `d` locations above. The Python environment for this step also needs uproot. The three jobs read the particle-response inputs and can run independently.
+
+~~~bash
+python3 "$d/angular_sources.py" nlo   "$release" "$native" "$work/angular-nlo.npz" --workers 3
+python3 "$d/angular_sources.py" dijet "$release" "$native" "$work/angular-dijet.npz" --workers 2
+python3 "$d/angular_sources.py" box   "$release" "$native" "$work/angular-box.npz"
+cp "$d/signal-events.npz" "$work/"
+python3 "$d/angular.py" --sources "$work" --input "$d" --rare-packets "$work/packets" --output "$work"
+~~~
