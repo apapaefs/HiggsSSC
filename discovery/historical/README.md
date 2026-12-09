@@ -96,7 +96,7 @@ Each stage writes to the matching subdirectory in the output. The [LaTeX reach t
 python3 discovery/historical/reach/prefix_replay.py --weighted-ew --jobs 2 --output results/historical-refit
 ~~~
 
-To compare a manuscript checkout with a completed student replay, run `python3 discovery/historical/paper_inputs.py results/historical paper --weighted-ew`. This checks the matching paper figures, tables and numerical macros. To install regenerated versions in a working manuscript checkout, add `--install`.
+To verify the manuscript checkout against a completed student replay in `results/historical`, first run `python3 discovery/historical/reach/direct_ew.py --output results/direct-ew`. Then run `python3 discovery/historical/paper_inputs.py results/historical paper --weighted-ew --direct-ew-fit results/direct-ew`. The audit checks the direct-sample discovery table, four-lepton yields and figures, and the startup calendar alongside the earlier importance-sampled results. Add `--install` to update the calculated inputs in a working manuscript checkout.
 
 Before publishing a revised set of likelihood outputs, maintainers run `python3 discovery/historical/reproduce.py --refresh-reports`. For a change restricted to one frozen study, use `--refresh-prefix`, `--refresh-full-quarks` or `--refresh-weighted-ew`. This regenerates the full scenario ledger, discovery-power and uncertainty figures, and announcement calendars, verifies the search records, and updates the release hashes. Rebuilding individual figures ahead of the remaining variations can otherwise leave an old scenario table in the release.
 

@@ -5,6 +5,7 @@ from datetime import date
 import json
 import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 HERE=Path(__file__).resolve().parent
 FIGURES={
@@ -132,7 +133,7 @@ def lepton_yields(archive_path, rare_path):
             var=sum(v*(1 if i==j else 2) for row in rows for i,j,v in row['source_covariance_fb2'] if i in use and j in use)
             if key==r'EW $4\ell jj$':
                 # Flavours from the same hard integral move together.
-                for nuisance in rare['shared_normalizations']:
+                for nuisance in rare.get('shared_normalizations', []):
                     shift=sum(v for derivative in nuisance['derivatives_fb'].values()
                               for i,v in derivative if i in use)
                     var+=shift**2
@@ -205,16 +206,82 @@ def common_threshold_macros(folder,scenario):
     return ''.join('\\newcommand{\\'+key+'}{'+f'{v:.2f}'+'}\n' for key,v in out.items())
 
 
+def direct_inputs(folder, reference):
+    """Manuscript products from the independently generated EW background and its combined fit."""
+    from calendar_plot import plot as plot_calendar
+    from plots import direct_lepton_figures
+
+    fit = folder / "combined-sideband-scan.json"
+    result = json.loads(fit.read_text())
+    family = json.loads((folder / "common-threshold.json").read_text())
+    if (result["scenario"], result["channel"], result["treatment"]) != (
+        "simulated_direct_ew", "combined", "photon_on_off_scan"
+    ) or family["direct_scan_input_sha256"] != result["scan_input_sha256"]:
+        raise ValueError("The direct exposures and common-threshold check must use the same combined scan")
+    protected = family["supported_exposure_check"]
+    if not protected["all_envelope_nulls_below_target"] or protected["native_power"]["probability"] < .9:
+        raise ValueError("The reported exposure must demonstrate 90% power with the protected threshold")
+
+    products = {}
+    lines = [
+        r"\begin{table}[htbp]\centering",
+        r"\caption{Luminosity for one SSC experiment to discover a 125~GeV Higgs in the combined diphoton and four-lepton search. We vary the simulation of the electroweak $4\ell jj$ background and use the same signal, photon sidebands and other four-lepton backgrounds. The percentages are the probabilities of crossing the one-sided $5\sigma$ threshold.}\label{tab:direct-ew-reach}",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{@{}lrrrrrr@{}}\toprule",
+        r"& \multicolumn{2}{c}{Local [fb$^{-1}$]} & \multicolumn{2}{c}{Global [fb$^{-1}$]} & \multicolumn{2}{c}{Global [months]} \\",
+        r"EW $4\ell jj$ sample & 50\% & 90\% & 50\% & 90\% & 50\% & 90\% \\ \midrule",
+    ]
+    for label, scan in (("Importance sampled", reference), ("Direct generation", result)):
+        rows = sorted(scan["crossings"], key=lambda r: r["power_requested"])
+        if [row["power_requested"] for row in rows] != [.5, .9]:
+            raise ValueError("The comparison needs both discovery probabilities")
+        cells = [f"{row[key]:.{digits}f}" for key, digits in (
+            ("local_fb_inv", 3), ("global_luminosity_fb_inv", 3), ("global_design_months", 2)
+        ) for row in rows]
+        lines.append(" & ".join([label, *cells]) + r" \\")
+    products[Path("sections/direct-ew-reach.tex")] = "\n".join([
+        *lines, r"\bottomrule\end{tabular}", r"\end{table}", ""
+    ]).encode()
+    numbers = {"DirectProtectedNinety": protected["global_fb_inv"]}
+    for row in result["crossings"]:
+        key = "DirectMedian" if row["power_requested"] == .5 else "DirectNinety"
+        numbers[key] = row["global_luminosity_fb_inv"]
+        numbers[key + "Months"] = row["global_design_months"]
+    products[Path("sections/direct-ew-numbers.tex")] = "".join(
+        rf"\newcommand{{\{key}}}{{{value:.{3 if key in ('DirectMedian', 'DirectNinety') else 2}f}}}" + "\n"
+        for key, value in numbers.items()
+    ).encode()
+
+    controls = HERE / "fourlepton_controls/direct-20261208/spectra.json"
+    products[Path("sections/direct-ew-flavour-yields.tex")] = lepton_yields(
+        HERE / "fourlepton/archive-spectra.json", controls
+    ).encode()
+    with TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        direct_lepton_figures(out)
+        for name in ("direct-ew-lepton-mass.pdf", "direct-ew-lepton-observables.pdf"):
+            products[Path("figures") / name] = (out / name).read_bytes()
+        plot_calendar(fit, HERE / "reach/ssc-mock-luminosity.csv", out)
+        products[Path("figures/direct-ew-calendar.pdf")] = (out / "historical-calendar.pdf").read_bytes()
+        products[Path("sections/direct-ew-calendar-rows.tex")] = calendar_table(out / "historical-calendar.csv").encode()
+    return products
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('inputs',type=Path,help='Historical analysis output or the released historical directory')
     p.add_argument('paper',type=Path,help='Checkout of the HiggsAtSSC manuscript')
     p.add_argument('--install',action='store_true',help='Update the named manuscript inputs')
+    p.add_argument('--direct-ew-fit',type=Path,help='Add the direct EW comparison from a direct_ew.py output directory')
     scope_group=p.add_mutually_exclusive_group()
     scope_group.add_argument('--prefix-200k',action='store_true',help='Use the explicitly labelled quark subsample')
     scope_group.add_argument('--full-quarks',action='store_true',help='Use the complete quark sample and five rare prompt processes')
     scope_group.add_argument('--weighted-ew',action='store_true',help='Use complete quark spectra and all eight rare prompt processes from the weighted electroweak calculation')
     a=p.parse_args()
+    if a.direct_ew_fit:
+        if a.prefix_200k or a.full_quarks:
+            p.error('The direct comparison uses the eight-prompt importance-sampled reference')
+        a.weighted_ew=True
     if not (a.paper/'main.tex').is_file():
         p.error('Specify a manuscript checkout containing main.tex')
     base=a.inputs
@@ -272,13 +339,16 @@ def main():
         expected[Path('sections/historical-reach-table.tex')]=table.replace(scope_label,'tab:historical-reach').encode()
     else:
         expected[Path('sections/historical-reach-table.tex')]=(base/'historical-reach-table.tex').read_bytes()
+    if a.direct_ew_fit:
+        expected.update(direct_inputs(a.direct_ew_fit, search))
     for filename,data in expected.items():
         path=a.paper/filename
         if a.install:
             path.write_bytes(data)
         elif not path.is_file() or path.read_bytes()!=data:
             raise ValueError(f'Manuscript input differs: {filename}')
-    print(f'{"Installed" if a.install else "Verified"} {len(expected)} manuscript tables, figures and numerical inputs for {scenario}.')
+    studies = f'{scenario} and the independent electroweak refit' if a.direct_ew_fit else scenario
+    print(f'{"Installed" if a.install else "Verified"} {len(expected)} manuscript tables, figures and numerical inputs for {studies}.')
 
 
 if __name__=='__main__':

@@ -329,6 +329,8 @@ def fourlepton_mass(archives, controls, output, lumi, study="fourlepton"):
     detail="Prompt backgrounds, instrumental transfer factors treated separately"
     if study=="weighted-ew":
         detail=r"Full quark continuum and eight rare prompt processes, matrix-element-weighted EW $4\ell jj$"
+    if study=="direct-ew-lepton":
+        detail=r"Full quark continuum and eight rare prompt processes, directly generated EW $4\ell jj$"
     if freeze_five:
         detail=r"First 200,000 $q\bar q$ showers per flavour" if study=="prefix" else r"Full $q\bar q$ samples, five rare prompt processes"
         if pack["pending_samples"]:
@@ -380,7 +382,21 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
         archived=source.with_name("archive-prefix200k.json")
     mass_data=json.loads(archived.read_text())
     expected={s["sample"] for s in mass_data["samples"]}
-    controls=control_spectra(source.parent.parent/"fourlepton_controls"/("spectra-importance.json" if study=="weighted-ew" else "spectra.json"),freeze_five)
+    rare_dir = source.parent.parent / "fourlepton_controls"
+    if study == "direct-ew-lepton":
+        from fourlepton.observables import project_candidates
+        direct = rare_dir / "direct-20261208"
+        controls = control_spectra(direct / "spectra.json", False)
+        for row in controls["prompt_samples"]:
+            generation = row["generation"]
+            name = generation["name"]
+            if name.startswith("ew4ljj_"):
+                folder = direct / name
+                scale = 1000 * generation["cross_section_pb"] / generation["generated"]
+                samples.append(project_candidates(name, "extra_prompt", folder / "gem.csv",
+                                                  folder / "observables.csv", scale))
+    else:
+        controls=control_spectra(rare_dir/("spectra-importance.json" if study=="weighted-ew" else "spectra.json"),freeze_five)
     expected.update(s["generation"]["name"] for s in controls["prompt_samples"])
     if freeze_five:
         samples=[s for s in samples if s["name"] not in controls["pending_samples"]]
@@ -388,7 +404,7 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
     if missing or (not freeze_five and controls["pending_samples"]):
         raise ValueError("Four-lepton observable projections unavailable for "+
                          ", ".join(sorted(missing.union(controls["pending_samples"]))))
-    if study=="weighted-ew":
+    if study in ("weighted-ew", "direct-ew-lepton"):
         # Marginalising each variable recovers exactly the experimental-mass selection,
         # including correlations between flavour hypotheses for the same hard event.
         mass_samples={s["sample"]:s for s in mass_data["samples"]}
@@ -405,7 +421,7 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
                 rows.append(dict(process=name,observable=key,accepted_fb=reference[0].sum(),
                                  max_flavour_rate_difference_fb=np.max(abs(actual[0]-reference[0])),
                                  max_flavour_covariance_difference_fb2=np.max(abs(actual[1]-reference[1]))))
-        rows_to_csv(output/"weighted-ew-observable-validation.csv",rows)
+        rows_to_csv(output/(study+"-observable-validation.csv"),rows)
     zeros=empty_heavy_flavour()
     for sample in controls["control_samples"]:
         if sample["windows"]["110-160"]["candidate_sources"]:
@@ -453,7 +469,8 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
                                  **{name:x[k,i] for name,x in absolute.items()}))
         group_labels = {"continuum":r"$q\bar q,gg\to4\ell$", "ttZ":r"$t\bar tZ$",
                         "ew4ljj":r"EW $4\ell jj$", "triboson":"Triboson", "reducible":"Other tight leptons"}
-        background = [g for g in group_labels if g in groups]
+        order = ("continuum", "ttZ", "triboson", "ew4ljj", "reducible") if study == "direct-ew-lepton" else group_labels
+        background = [g for g in order if g in groups]
         stacked(ax, edges, [groups[g] for g in background], [group_labels[g] for g in background],
                 COLOURS[:len(background)], groups["signal"])
         ax.set(xlabel=label,ylabel="Expected events / GeV",xlim=(0,100 if key=="z2_gev" else 80))
@@ -461,6 +478,8 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
     title=rf"SSC expectation, {lumi:g} fb$^{{-1}}$, $110\leq m_{{4\ell}}<160$ GeV"
     if study=="weighted-ew":
         title+="\n"+r"Full quark continuum and eight rare prompt processes, matrix-element-weighted EW $4\ell jj$"
+    if study=="direct-ew-lepton":
+        title+="\n"+r"Full quark continuum and eight rare prompt processes, directly generated EW $4\ell jj$"
     if freeze_five:
         title+="\n"+(r"First 200,000 $q\bar q$ showers per flavour" if study=="prefix" else r"Full $q\bar q$ samples, five rare prompt processes")
         nmissing=len(missing.union(controls["pending_samples"]))
@@ -471,6 +490,16 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
     rows_to_csv(output/(stem+".csv"),rows)
     fig.savefig(output/(stem+".pdf"),metadata=PDF_META)
     plt.close(fig)
+
+
+def direct_lepton_figures(output, historical=HERE):
+    """Write the direct-sample four-lepton mass and kinematic plots at design exposure."""
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    continuum = historical / "fourlepton"
+    rare = historical / "fourlepton_controls/direct-20261208/spectra.json"
+    fourlepton_mass(continuum / "archive-spectra.json", rare, output, 10., study="direct-ew-lepton")
+    fourlepton_observables(continuum / "observables.json", output, 10., study="direct-ew-lepton")
 
 
 def flavour_moments(sample,edges,mass_range=None):

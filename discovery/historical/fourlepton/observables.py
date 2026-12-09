@@ -33,6 +33,13 @@ def run_sample(task, exe, out):
         [str(exe), str(root), str(seed), str(selected), str(output)], check=True
     )
 
+    result = project_candidates(name, kind, selected, output, scale)
+    receipt.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n")
+    return result
+
+
+def project_candidates(name, kind, selected, output, scale):
+    """Project recorded detector candidates, grouping all assignments from the same hard event."""
     def read_weights(file):
         yields = defaultdict(float)
         with file.open() as f:
@@ -71,7 +78,7 @@ def run_sample(task, exe, out):
     result = dict(
         name=name,
         category=kind,
-        candidate_sha256=stamp,
+        candidate_sha256=hashlib.sha256(selected.read_bytes()).hexdigest(),
         normalization_fb=scale,
         events=len({k[0] for k in nominal}),
         observables={},
@@ -91,9 +98,6 @@ def run_sample(task, exe, out):
                 [int(i), int(j), w] for (i, j), w in sorted(cov.items())
             ],
         )
-    receipt.write_text(
-        json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n"
-    )
     return result
 
 
