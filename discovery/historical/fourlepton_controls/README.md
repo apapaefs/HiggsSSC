@@ -116,9 +116,39 @@ cmp "$four/observables-importance.json" /tmp/ssc-ew-observables.json
 
 On Timur the full release is in `/home/shared/HiggsSSC/student-results/ssc40-historical-20261130/fourlepton`. Run `sha256sum --quiet --check SHA256SUMS-weighted-ew-v3` inside that directory. This manifest covers 426 files totalling 1,200,565,220 bytes. Its SHA-256 is `9e95ab4b0b1e4b15fefa5c9b73ee2f8ca7e5e5c5ad75592d88f8c14d29081fbe`. The `weighted-ew/proposals` directory contains each original hard sample and its cards. The `weighted-ew/accepted-inputs` directory contains each physical continuum hard event, source weight, detector input and simulation output. The compact packet and the projected spectra are under `weighted-ew/products`.
 
-The independent numerical checks and source-sign audit are under `weighted-ew/validation`. The separate `SHA256SUMS-ew-validation-v4` manifest covers six files and 115,058 bytes, with digest `01eab82fdb68b5826f10a60e83d3cb4f0591ccee3c3ab1db958e62d9d8600a01`. Independent direct, unweighted production at 2,500 events per decay flavour is a separate comparison. For this production, the [collector](collect_direct.py) verifies the LHE and ROOT digests, deposits each successful flavour and selects one replica per flavour for the combined sample. After all three complete, the shared release path is `independent-direct/spectra.json`, with a `SHA256SUMS-direct-eight-v1` receipt.
+The independent numerical checks and source-sign audit are under `weighted-ew/validation`. The separate `SHA256SUMS-ew-validation-v4` manifest covers six files and 115,058 bytes, with digest `01eab82fdb68b5826f10a60e83d3cb4f0591ccee3c3ab1db958e62d9d8600a01`.
 
-A fresh production uses the generation, matrix-library and detector steps below. The packed candidate replay needs only NumPy, SciPy and the small files in this checkout.
+### Independent continuum generation on Timur
+
+The original direct generation requested 2,500 unweighted events per decay flavour. The mixed-flavour run produced all 2,500. The principal four-electron and four-muon runs produced 537 and 249. Two earlier replicas produced 210 and 49, respectively. All four short runs wrote valid Les Houches files. MadGraph reported that its final unweighting step could not reach the requested count. The final algorithm lowers the reference event weight until it reaches the permitted weight-truncation limit. At that point the generated pool yielded too few events of common weight. In the principal four-electron run it skipped the second refinement because its integrated cross section had stabilised. The four-muon run refined 12 further phase-space channels and still fell short. The production wrapper checked the event count and stopped those files before the shower. [Generator and count check](generate.py) · [Original collector](collect_direct.py)
+
+The recovery uses fresh random seeds and the native non-Higgs electroweak matrix elements for both same-flavour processes. Each has 876 integration channels. The earlier inclusive cross sections determine how much computing time each channel receives. We average independent integrations of a given channel and then sum over channels. Each hard event carries its share of its channel's cross section in the statistical analysis. For a selection with event weights $w_i$, the effective event count is $(\sum_i w_i)^2/\sum_i w_i^2$. We report this separately for inclusive and selected events. The mixed-flavour input is the original unweighted sample. [Reproduce the native generation from a clean directory](native-generation.md) · [Event weights and integration records](ew_native_release.py) · [Hard-level selection and comparison](direct_truth.py) · [Combined discovery fit](../reach/direct-ew/README.md)
+
+For example, replaying the four-electron integration channel G2006 with seed 420394 gave the same integral of 0.15199 fb with both event-storage settings. The default setting wrote five events. The revised setting wrote 559 weighted events, including the original five momenta. This test isolates the effect of event storage at fixed matrix elements and integration points. Only one copy of this seed enters the calculation.
+
+To check the loose parton-level rate directly, run from the repository root on Timur. The selection uses the four hard leptons before showering. It requires $116\leq m_{4\ell}<134$ GeV, $p_{T,\ell}>6$ GeV and $|\eta_\ell|<3$. At least one opposite-sign same-flavour pairing must give a smaller pair mass above 6 GeV and a larger pair mass between 60 and 110 GeV.
+
+```sh
+rare=discovery/historical/fourlepton_controls
+direct=/home/shared/HiggsSSC/student-results/ssc40-historical-20261130/fourlepton/independent-direct-20261208
+python3 "$rare/direct_truth.py" --campaign "$direct" --reference "$rare/ew-truth-check.json" \
+  "$direct/ew4ljj_mixed/hard/events.lhe.gz" --output /tmp/ssc-direct-ew-truth.json
+```
+
+| Hard flavour | Direct events generated | Passing the loose selection | Direct cross section (fb) | Importance-sampled cross section (fb) |
+|---|---:|---:|---:|---:|
+| Four electrons | 313,257 | 1,226 | 0.00535 ± 0.00084 | 0.01017 ± 0.00225 |
+| Two electrons and two muons | 2,500 | 18 | 0.01649 ± 0.00387 | 0.01801 ± 0.00367 |
+| Four muons | 323,358 | 1,189 | 0.00528 ± 0.00088 | 0.01387 ± 0.00511 |
+| Sum | 639,115 | 2,433 | 0.02712 ± 0.00406 | 0.04205 ± 0.00669 |
+
+The uncertainties in the table describe finite hard-event statistics. The direct four-electron and four-muon rates agree within 0.06 of their combined Monte Carlo standard error, as expected for a flavour-independent hard selection. The three-flavour direct rate is 35.5% below the importance estimate, a difference of 1.9 combined source standard errors. Restoring the earlier native integration-channel normalizations on the same new event shapes gives 0.00707 fb in four electrons and 0.00724 fb in four muons, or 0.03080 fb including mixed flavour. The hard comparison precedes the detector selection. [Full truth-level results and effective event counts](direct-20261208/truth.json) · [Detector projections and event identities](direct-20261208/README.md)
+
+Two integration channels dominate the nominal inclusive error. MadEvent inflates the last-three-iteration error when the iterations disagree. The four-electron channel G1985 originally gave $0.00484\pm1.09$ fb. Four independently seeded repeats with ten times the starting integration budget gave a mean of 0.00166 fb and a between-seed standard error of 0.00056 fb. The corresponding four-muon channel G1001.007 went from $0.000238\pm0.403$ fb to $0.00000885\pm0.00000144$ fb. None of the 330 repeat events passed the loose selection in the table. The study reports the original integrator errors, the repeats and a discovery test allowing the total rate of each affected channel to contribute at the Higgs mass. [Individual integrations and empirical variations](direct-20261208/error-probe.json) · [Discovery sensitivities](../reach/direct-ew/README.md)
+
+### Regenerating the importance samples
+
+A fresh importance-sampled production uses the generation, matrix-library and detector steps below. The packed candidate replay needs only NumPy, SciPy and the small files in this checkout.
 
 ```sh
 python3 ew_importance.py /path/to/bin/mg5_aMC /work/ew --flavour mixed --cores 4

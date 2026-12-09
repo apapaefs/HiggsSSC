@@ -1,6 +1,7 @@
 """Assemble conditional GEM-style mass-window hypotheses for one SSC experiment."""
 import csv
 import gzip
+import hashlib
 import json
 import os
 import tempfile
@@ -13,8 +14,17 @@ HIST=HERE.parent
 MASSES=np.arange(80.,160.01,.5)
 MODES=("gg_h","vbf_h","wp_h","wm_h","z_h","gg_z_h","tt_h")
 PROMPT4L=('ttz','wwz','wzz','zzz','zzz_invisible','ew4ljj_4e','ew4ljj_mixed','ew4ljj_4mu')
+DIRECT_EW="simulated_direct_ew"
+DIRECT_EW_DIAGNOSTIC="simulated_direct_ew_diagnostic"
+DIRECT_EW_PILOT_NORM="simulated_direct_ew_pilot_normalization"
+DIRECT_EW_PEAK=(DIRECT_EW+"_peak_down",DIRECT_EW+"_peak_up")
+DIRECT_EW_ACCEPTED_CHART=(DIRECT_EW+"_accepted_chart_down",DIRECT_EW+"_accepted_chart_up")
+DIRECT_EW_SCOPES=(DIRECT_EW,DIRECT_EW_PILOT_NORM,*DIRECT_EW_PEAK,*DIRECT_EW_ACCEPTED_CHART)
 SCENARIOS=("gem","gem_fake_stress","gem_signal_response","gem_direct_response","gem_4e_response",
            "gem_pointing","gem_vertex","gem_legacy_photon_rate","simulated","simulated_fake_stress","simulated_born_mixture","simulated_native_ggf","simulated_ggf_only","simulated_cone","simulated_bbh","simulated_sdc_background","simulated_electron_fakes","simulated_correlated_fakes","simulated_continuum4l","simulated_theory_low","simulated_theory_high","simulated_lhc_response","simulated_lhc_penalty","simulated_mixed_zz","simulated_prefix","simulated_full_qq","simulated_ew_weighted","simulated_ew_peak_up","simulated_ew_peak_down","simulated_ew_tail_up","simulated_ew_tail_down","simulated_ew_jet15","simulated_ew_jet20","simulated_ew_leading_zero","simulated_ew_leading_x4","simulated_ew_rate_zero","simulated_ew_rate_x4","simulated_modern_templates")
+SCENARIOS += DIRECT_EW_SCOPES
+if os.environ.get("SSC_DIRECT_EW_DIAGNOSTIC"):
+    SCENARIOS += (DIRECT_EW_DIAGNOSTIC,)
 
 
 def table(path):
@@ -131,7 +141,7 @@ def photon(scenario,masses):
             rows=comparison[comparison["observable"]=="direct_angular_pTmin12"]
             correction=np.interp(centers,rows["mass_gev"],rows["ratio"])
             base+=(correction-1)*np.interp(centers,nodes,ref["direct_angular_fb_per_gev"])
-    elif scenario not in SCENARIOS:
+    elif scenario not in SCENARIOS and scenario!=DIRECT_EW_DIAGNOSTIC:
         raise ValueError(f"Unknown photon background scenario {scenario}")
     rare=table(HIST/"diphoton/rare-spectra.csv")
     if not np.array_equal(rare["low_gev"],full[:-1]): raise ValueError("Rare spectra have different binning")
@@ -200,6 +210,8 @@ def weighted_ew(scenario):
 
 
 def lepton_release(scenario):
+    if scenario in DIRECT_EW_SCOPES:return 'full quark archive and eight rare prompt sources, three independent native electroweak samples'
+    if scenario==DIRECT_EW_DIAGNOSTIC:return 'short-cohort diagnostic with independent native electroweak samples'
     if weighted_ew(scenario):return 'full quark archive and eight rare prompt sources, three full-matrix-element importance samples'
     if audited_prefix(scenario):return '200k quark prefix and five non-EW rare prompt sources'
     if five_prompt(scenario):return 'full quark archive and five non-EW rare prompt sources'
@@ -207,11 +219,47 @@ def lepton_release(scenario):
 
 
 def fourlepton_files(scenario):
+    if scenario==DIRECT_EW_DIAGNOSTIC:
+        location=os.environ.get('SSC_DIRECT_EW_DIAGNOSTIC')
+        if not location or not Path(location).is_file():
+            raise ValueError("The short-cohort diagnostic requires an archived packet. Run direct_ew.py "
+                             "--diagnostic-spectra PATH --output SEPARATE_DIRECTORY.")
+        return HIST/'fourlepton/archive-spectra.json',Path(location)
+    if scenario==DIRECT_EW_PILOT_NORM:
+        return HIST/'fourlepton/archive-spectra.json', HIST/'fourlepton_controls/direct-20261208/spectra-pilot-normalization.json'
+    if scenario in DIRECT_EW_SCOPES:
+        return HIST/'fourlepton/archive-spectra.json', HIST/'fourlepton_controls/direct-20261208/spectra.json'
     partial=audited_prefix(scenario)
     archive=HIST/("fourlepton/archive-prefix200k.json" if partial else "fourlepton/archive-spectra.json")
     prompt=HERE/'prefix-200k/prompt.json' if five_prompt(scenario) else HIST/'fourlepton_controls/spectra.json'
     if weighted_ew(scenario):prompt=HIST/'fourlepton_controls/spectra-importance.json'
     return Path(os.environ.get("SSC_FOURLEPTON_SPECTRA",archive)),prompt
+
+
+def accepted_native_chart_shift(pack, edges, up):
+    """Vary the normalization of the chart with the largest native 125 GeV integration error."""
+    row=next(r for r in pack["prompt_samples"] if r["generation"]["name"]=="ew4ljj_4mu")
+    folder=fourlepton_files(DIRECT_EW)[1].parent/"ew4ljj_4mu"
+    roster=folder/"chart-normalizations.csv"
+    candidates=folder/"fit-sources.csv.gz"
+    for path,digest in ((roster,row["pilot_normalization_support"]["chart_normalizations_sha256"]),
+                        (candidates,row["source_audit"]["fit_sources_sha256"])):
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+            raise ValueError("Mismatched native chart or accepted source file")
+    chart="P1_qq_llllqq/G2244.008"
+    with roster.open() as f:
+        record=next(r for r in csv.DictReader(f) if r["chart"]==chart)
+    frac=float(record["native_integral_se_pb"])/float(record["native_cross_section_pb"])
+    factor=frac if up else -min(1.,frac)
+    delta=np.zeros((len(pack["flavours"]),len(edges)-1))
+    with gzip.open(candidates,"rt") as f:
+        for r in csv.DictReader(f):
+            if r["chart"]==chart:
+                if r["seed"]!="520446":raise ValueError("Accepted chart has a different replica")
+                i=int(r["channel"])-1
+                j=np.searchsorted(edges,float(r["mass_gev"]),side="right")-1
+                delta[i,j]+=factor*1000*float(r["weight_pb"])*float(r["response_probability"])
+    return delta
 
 
 def fourlepton(masses,scenario):
@@ -230,11 +278,23 @@ def fourlepton(masses,scenario):
             factor=signal_scale(mode,scenario)
         for i,v in item["rates_fb"]: rates[cat].flat[i]+=v*factor
     if scenario.startswith('simulated') and scenario!='simulated_continuum4l':
-        partial=five_prompt(scenario)
+        partial=scenario not in (*DIRECT_EW_SCOPES,DIRECT_EW_DIAGNOSTIC) and five_prompt(scenario)
         pack=read_json(prompt_file)
         np.testing.assert_array_equal(pack['mass_edges_gev'],edges)
         names=[s['generation']['name'] for s in pack['prompt_samples']]
-        if weighted_ew(scenario):
+        if scenario in DIRECT_EW_SCOPES:
+            ew=[r for r in pack['prompt_samples'] if r['generation']['name'].startswith('ew4ljj_')]
+            valid_scopes=(('independent_native_pilot_normalization_stress',) if scenario==DIRECT_EW_PILOT_NORM else
+                          ('complete_independent_unweighted','complete_independent_stratified'))
+            if (pack.get('scope') not in valid_scopes or
+                    pack.get('pending_samples') or
+                    any(r.get('estimator')=='full_matrix_element_importance' or
+                        not r['generation'].get('source_sha256') or r['generation']['generated']<=0 for r in ew)):
+                raise ValueError('Incomplete independent native electroweak release')
+        elif scenario==DIRECT_EW_DIAGNOSTIC:
+            if pack.get('scope')!='diagnostic_short_native_cohorts' or pack.get('pending_samples'):
+                raise ValueError('Expected the independently audited short native cohorts')
+        elif weighted_ew(scenario):
             ew=[r for r in pack['prompt_samples'] if r['generation']['name'].startswith('ew4ljj')]
             if (pack.get('scope')!='full_madgraph_ew_importance' or pack.get('pending_samples') or
                     len(ew)!=3 or any(r.get('estimator')!='full_matrix_element_importance' for r in ew)):
@@ -244,6 +304,8 @@ def fourlepton(masses,scenario):
             raise ValueError('Incomplete prompt four-lepton production or flavour mismatch')
         for rare in pack['prompt_samples']:
             for i,v in rare['rates_fb']:rates['irreducible'].flat[i]+=v
+        if scenario in DIRECT_EW_ACCEPTED_CHART:
+            rates["irreducible"]+=accepted_native_chart_shift(pack,edges,scenario.endswith("_up"))
         if scenario in ('simulated_ew_rate_zero','simulated_ew_rate_x4'):
             delta=-1. if scenario.endswith('zero') else 3.
             for rare in pack['prompt_samples']:
@@ -259,7 +321,7 @@ def fourlepton(masses,scenario):
             for sign,key in ((-1.,'10'),(1.,threshold)):
                 for i,y in rows[key]['rates_fb']:
                     rates['irreducible'].flat[i]+=sign*y
-        if scenario in ('simulated_ew_peak_up','simulated_ew_peak_down','simulated_ew_tail_up','simulated_ew_tail_down'):
+        if scenario in (*DIRECT_EW_PEAK,'simulated_ew_peak_up','simulated_ew_peak_down','simulated_ew_tail_up','simulated_ew_tail_down'):
             from ew_covariance import components,direction
             ew,event,hard,_=components(pack)
             if '_peak_' in scenario:
@@ -273,7 +335,11 @@ def fourlepton(masses,scenario):
                 mask=[((center>=110)&(center<120))|((center>=130)&(center<160))]*nf
             shift=direction(mask,event+hard)
             sign=1 if scenario.endswith('up') else -1
-            rates['irreducible']+=(np.maximum(0.,ew+sign*shift)-ew).reshape(nf,nb)
+            delta=np.maximum(0.,ew+sign*shift)-ew
+            if scenario in DIRECT_EW_PEAK:
+                # Signed native cells unrelated to the peak keep their central estimate.
+                delta=np.where(shift!=0.,delta,0.)
+            rates['irreducible']+=delta.reshape(nf,nb)
         if scenario in ('simulated_electron_fakes','simulated_correlated_fakes'):
             fake=read_json(HIST/'fourlepton_controls/fake-shapes.json')
             np.testing.assert_array_equal(edges,fake['mass_edges_gev'])

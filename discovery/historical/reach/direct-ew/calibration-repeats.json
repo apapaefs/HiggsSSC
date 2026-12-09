@@ -1,0 +1,47 @@
+{
+  "toys_per_calibration": 20000,
+  "crossings": [
+    {
+      "seed": 791301,
+      "requested_power": 0.5,
+      "weighted_fb_inv": 2.1118797418482456,
+      "direct_fb_inv": 2.117303927324776,
+      "delta_fb_inv": 0.00542418547653023
+    },
+    {
+      "seed": 791301,
+      "requested_power": 0.9,
+      "weighted_fb_inv": 3.379882728626929,
+      "direct_fb_inv": 3.3688158541265834,
+      "delta_fb_inv": -0.011066874500345492
+    },
+    {
+      "seed": 871301,
+      "requested_power": 0.5,
+      "weighted_fb_inv": 2.1039814750929375,
+      "direct_fb_inv": 2.11141913869614,
+      "delta_fb_inv": 0.007437663603202527
+    },
+    {
+      "seed": 871301,
+      "requested_power": 0.9,
+      "weighted_fb_inv": 3.35929789984728,
+      "direct_fb_inv": 3.3509271076401586,
+      "delta_fb_inv": -0.008370792207121447
+    },
+    {
+      "seed": 971301,
+      "requested_power": 0.5,
+      "weighted_fb_inv": 2.112137846514923,
+      "direct_fb_inv": 2.1063510389406193,
+      "delta_fb_inv": -0.005786807574303943
+    },
+    {
+      "seed": 971301,
+      "requested_power": 0.9,
+      "weighted_fb_inv": 3.3567451058954356,
+      "direct_fb_inv": 3.3558812756704306,
+      "delta_fb_inv": -0.0008638302250050245
+    }
+  ]
+}

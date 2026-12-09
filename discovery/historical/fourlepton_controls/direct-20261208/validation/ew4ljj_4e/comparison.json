@@ -1,0 +1,10 @@
+{
+  "native_root_blocks": 79,
+  "scan_mass_range_gev": [
+    110,
+    160
+  ],
+  "accepted_candidate_rows": 385,
+  "accepted_source_indices": 385,
+  "both_observable_tables_sha256": "02c9f6170520266cfdb1d74fd8c7f91d41b8592f34d78aa6c45acb7621dc25e9"
+}

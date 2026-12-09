@@ -1,0 +1,687 @@
+{
+  "native_scope": "complete_independent_stratified",
+  "input_and_result_sha256": {
+    "weighted_result": "40c3e7510b8f478f954aa09cf9e1bdc11709ce935c4f6d35a3105ee133eb5d87",
+    "prior_null_family": "a4201697fec9a719587894b91d756580b2de472d16338fdd2906236bd108c8d8",
+    "signal_and_qq_archive": "812bdf1294acd54d2a918701dcb3f4e36a6086f48c9ac8a0dd09189cf550f55f",
+    "weighted_prompt": "1207098480f1302f8aa4607239284dc046c51e9dc0ce6849072beda58394e9b0",
+    "direct_prompt": "cd4b0b885cbf57617d7804a1fd5afc1f91f7aa6084d0deb9fe4764ec199a2adf",
+    "direct_result": "4049b059f0883f45af0b9ad62c472f94f7c82ff8bffda87d221530121ae3fc58",
+    "independent_tail": "f0d7ce361436c7bb8a2d69012175487e35316ffd6931fc3d160fdb7f5cb11c36"
+  },
+  "selected_ew_125": {
+    "weighted": {
+      "rate_fb": 0.000648932440263662,
+      "source_mc_se_fb": 0.00014323827181153485,
+      "fitted_total_fourlepton_background_fb": 0.13825020951691344,
+      "shared_importance_normalization_se_fb": 1.2461142935831628e-06,
+      "by_generated_flavour": {
+        "ew4ljj_4e": {
+          "selected_fb": 9.328067220870306e-05,
+          "source_mc_se_fb": 1.6065680282649537e-05
+        },
+        "ew4ljj_4mu": {
+          "selected_fb": 0.0001468606697926093,
+          "source_mc_se_fb": 2.3238867804984502e-05
+        },
+        "ew4ljj_mixed": {
+          "selected_fb": 0.0004087910982623496,
+          "source_mc_se_fb": 0.00014042454006245946
+        }
+      }
+    },
+    "direct": {
+      "rate_fb": 0.00012095387670445139,
+      "source_mc_se_fb": 3.1836917599383946e-05,
+      "fitted_total_fourlepton_background_fb": 0.13772223095335417,
+      "by_generated_flavour": {
+        "ew4ljj_mixed": {
+          "candidate_sources": 0,
+          "selected_fb": 0,
+          "source_mc_se_fb": 0.0
+        },
+        "ew4ljj_4e": {
+          "candidate_sources": 24,
+          "selected_fb": 7.118357452594898e-05,
+          "source_mc_se_fb": 2.537221831717335e-05
+        },
+        "ew4ljj_4mu": {
+          "candidate_sources": 27,
+          "selected_fb": 4.977030217850243e-05,
+          "source_mc_se_fb": 1.9231220967365973e-05
+        }
+      },
+      "separate_integration_diagnostics": {
+        "ew4ljj_4e": {
+          "integration_normalization_se_fb": 8.809816289075838e-06,
+          "replicable_chart_sum_fb": 1.5435354798421987e-06,
+          "replicated_chart_scatter_se_fb": 8.029794911819975e-07,
+          "replicated_chart_count": 35
+        },
+        "ew4ljj_4mu": {
+          "integration_normalization_se_fb": 9.280042827014306e-05,
+          "replicable_chart_sum_fb": 1.8679478828482915e-05,
+          "replicated_chart_scatter_se_fb": 1.1243743598143139e-05,
+          "replicated_chart_count": 38
+        }
+      }
+    }
+  },
+  "signed_background_audit": {
+    "weighted": {
+      "signed_ew_bins": {
+        "sum": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        },
+        "ew4ljj_4e": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        },
+        "ew4ljj_4mu": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        },
+        "ew4ljj_mixed": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        }
+      },
+      "total_background_projection": {
+        "4e": {
+          "raw_negative_cells": 1,
+          "negative_deficit_fb": 0.0001801001426193357,
+          "peak_projection_change_fb": 0.0,
+          "largest_absolute_bin_change_fb": 0.0001801001426193357
+        },
+        "4mu": {
+          "raw_negative_cells": 1,
+          "negative_deficit_fb": 0.00011836970724782219,
+          "peak_projection_change_fb": 0.0,
+          "largest_absolute_bin_change_fb": 0.00011836970724782219
+        },
+        "2e2mu": {
+          "raw_negative_cells": 0,
+          "negative_deficit_fb": -0.0,
+          "peak_projection_change_fb": 0.0,
+          "largest_absolute_bin_change_fb": 1.734723475976807e-18
+        }
+      }
+    },
+    "direct": {
+      "signed_ew_bins": {
+        "sum": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        },
+        "ew4ljj_mixed": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        },
+        "ew4ljj_4e": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        },
+        "ew4ljj_4mu": {
+          "negative_cells": 0,
+          "negative_sum_fb": 0.0
+        }
+      },
+      "total_background_projection": {
+        "4e": {
+          "raw_negative_cells": 1,
+          "negative_deficit_fb": 0.00018077023118839625,
+          "peak_projection_change_fb": 1.734723475976807e-18,
+          "largest_absolute_bin_change_fb": 0.00018077023118839625
+        },
+        "4mu": {
+          "raw_negative_cells": 1,
+          "negative_deficit_fb": 0.00011836970724782219,
+          "peak_projection_change_fb": 0.0,
+          "largest_absolute_bin_change_fb": 0.00011836970724782219
+        },
+        "2e2mu": {
+          "raw_negative_cells": 1,
+          "negative_deficit_fb": 5.981924327651807e-20,
+          "peak_projection_change_fb": 0.0,
+          "largest_absolute_bin_change_fb": 1.734723475976807e-18
+        }
+      }
+    }
+  },
+  "global_crossings": [
+    {
+      "power_requested": 0.5,
+      "weighted_fb_inv": 2.1118797418482456,
+      "direct_fb_inv": 2.117303927324776,
+      "delta_fb_inv": 0.00542418547653023,
+      "delta_percent": 0.2568415885169279,
+      "delta_design_months": 0.006509022571836276,
+      "local_delta_fb_inv": -0.0011291987452786145
+    },
+    {
+      "power_requested": 0.9,
+      "weighted_fb_inv": 3.379882728626929,
+      "direct_fb_inv": 3.3688158541265834,
+      "delta_fb_inv": -0.011066874500345492,
+      "delta_percent": -0.32743368302726256,
+      "delta_design_months": -0.01328024940041459,
+      "local_delta_fb_inv": -0.0014308210515587838
+    }
+  ],
+  "prior_family_envelope": {
+    "covered_in_every_tested_cell": false,
+    "cells_above_previous_envelope": [
+      {
+        "flavour": "4e",
+        "mass_low_gev": 109.5,
+        "mass_high_gev": 110.0,
+        "excess_fb": 4.533215904425339e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 110.5,
+        "mass_high_gev": 111.0,
+        "excess_fb": 6.608278624297423e-07
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 111.0,
+        "mass_high_gev": 111.5,
+        "excess_fb": 2.276207310227202e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 114.0,
+        "mass_high_gev": 114.5,
+        "excess_fb": 2.942050704385704e-07
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 114.5,
+        "mass_high_gev": 115.0,
+        "excess_fb": 3.2015488301705315e-07
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 115.5,
+        "mass_high_gev": 116.0,
+        "excess_fb": 8.62215749293559e-07
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 116.0,
+        "mass_high_gev": 116.5,
+        "excess_fb": 2.3399095023352804e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 118.0,
+        "mass_high_gev": 118.5,
+        "excess_fb": 1.913606674651576e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 119.0,
+        "mass_high_gev": 119.5,
+        "excess_fb": 1.6409096090048893e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 128.0,
+        "mass_high_gev": 128.5,
+        "excess_fb": 8.971589064267829e-07
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 131.5,
+        "mass_high_gev": 132.0,
+        "excess_fb": 3.6536390731201074e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 132.5,
+        "mass_high_gev": 133.0,
+        "excess_fb": 4.727716819099507e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 134.0,
+        "mass_high_gev": 134.5,
+        "excess_fb": 4.8306368178917605e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 135.5,
+        "mass_high_gev": 136.0,
+        "excess_fb": 4.1890929340796315e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 137.0,
+        "mass_high_gev": 137.5,
+        "excess_fb": 3.13414702084046e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 138.0,
+        "mass_high_gev": 138.5,
+        "excess_fb": 1.4020045776202278e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 138.5,
+        "mass_high_gev": 139.0,
+        "excess_fb": 3.930896955985259e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 139.0,
+        "mass_high_gev": 139.5,
+        "excess_fb": 1.8378605655142675e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 139.5,
+        "mass_high_gev": 140.0,
+        "excess_fb": 4.496836005569126e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 141.0,
+        "mass_high_gev": 141.5,
+        "excess_fb": 2.9033688990608847e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 141.5,
+        "mass_high_gev": 142.0,
+        "excess_fb": 3.150845114159584e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 142.5,
+        "mass_high_gev": 143.0,
+        "excess_fb": 5.666642630876989e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 143.0,
+        "mass_high_gev": 143.5,
+        "excess_fb": 2.9071173940431808e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 144.0,
+        "mass_high_gev": 144.5,
+        "excess_fb": 7.980500882797358e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 146.5,
+        "mass_high_gev": 147.0,
+        "excess_fb": 0.00014993140557516792
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 151.0,
+        "mass_high_gev": 151.5,
+        "excess_fb": 7.776895688074194e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 152.5,
+        "mass_high_gev": 153.0,
+        "excess_fb": 1.5737715032765678e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 153.0,
+        "mass_high_gev": 153.5,
+        "excess_fb": 6.936476637676298e-07
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 154.0,
+        "mass_high_gev": 154.5,
+        "excess_fb": 6.044402659542182e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 154.5,
+        "mass_high_gev": 155.0,
+        "excess_fb": 5.117173965198812e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 155.0,
+        "mass_high_gev": 155.5,
+        "excess_fb": 1.8271955574453158e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 155.5,
+        "mass_high_gev": 156.0,
+        "excess_fb": 6.787837235295874e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 157.5,
+        "mass_high_gev": 158.0,
+        "excess_fb": 5.249488773994074e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 158.0,
+        "mass_high_gev": 158.5,
+        "excess_fb": 6.287727238906034e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 158.5,
+        "mass_high_gev": 159.0,
+        "excess_fb": 0.00013530959156194018
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 159.0,
+        "mass_high_gev": 159.5,
+        "excess_fb": 7.3493761216531645e-06
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 159.5,
+        "mass_high_gev": 160.0,
+        "excess_fb": 0.00011395149971758084
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 160.0,
+        "mass_high_gev": 160.5,
+        "excess_fb": 4.5732778251991214e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 160.5,
+        "mass_high_gev": 161.0,
+        "excess_fb": 1.5676318374766712e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 161.0,
+        "mass_high_gev": 161.5,
+        "excess_fb": 2.4886139791568083e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 161.5,
+        "mass_high_gev": 162.0,
+        "excess_fb": 1.1953617252278247e-05
+      },
+      {
+        "flavour": "4e",
+        "mass_low_gev": 162.0,
+        "mass_high_gev": 162.5,
+        "excess_fb": 2.5571516709197405e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 108.0,
+        "mass_high_gev": 108.5,
+        "excess_fb": 1.3773110500943158e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 110.0,
+        "mass_high_gev": 110.5,
+        "excess_fb": 1.2106233351042058e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 111.0,
+        "mass_high_gev": 111.5,
+        "excess_fb": 9.135296466298952e-07
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 112.5,
+        "mass_high_gev": 113.0,
+        "excess_fb": 0.0006240454228906725
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 113.0,
+        "mass_high_gev": 113.5,
+        "excess_fb": 1.534882969953964e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 115.0,
+        "mass_high_gev": 115.5,
+        "excess_fb": 1.6624442904537504e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 117.0,
+        "mass_high_gev": 117.5,
+        "excess_fb": 1.038940033937924e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 118.0,
+        "mass_high_gev": 118.5,
+        "excess_fb": 2.061808095903811e-07
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 131.0,
+        "mass_high_gev": 131.5,
+        "excess_fb": 3.676846334299327e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 134.0,
+        "mass_high_gev": 134.5,
+        "excess_fb": 3.2973683353619727e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 135.5,
+        "mass_high_gev": 136.0,
+        "excess_fb": 0.0003897016538060849
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 136.0,
+        "mass_high_gev": 136.5,
+        "excess_fb": 4.864619493286787e-07
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 137.0,
+        "mass_high_gev": 137.5,
+        "excess_fb": 1.6604335032357684e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 137.5,
+        "mass_high_gev": 138.0,
+        "excess_fb": 1.0334484175996902e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 138.0,
+        "mass_high_gev": 138.5,
+        "excess_fb": 1.7415716298393655e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 139.0,
+        "mass_high_gev": 139.5,
+        "excess_fb": 2.1004490195573183e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 139.5,
+        "mass_high_gev": 140.0,
+        "excess_fb": 6.706045126416912e-07
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 140.0,
+        "mass_high_gev": 140.5,
+        "excess_fb": 4.271055694500363e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 140.5,
+        "mass_high_gev": 141.0,
+        "excess_fb": 1.1045061731412842e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 141.0,
+        "mass_high_gev": 141.5,
+        "excess_fb": 7.304097967512219e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 141.5,
+        "mass_high_gev": 142.0,
+        "excess_fb": 1.2634803336552744e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 142.0,
+        "mass_high_gev": 142.5,
+        "excess_fb": 1.9184894186844575e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 143.0,
+        "mass_high_gev": 143.5,
+        "excess_fb": 5.597187518547111e-07
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 143.5,
+        "mass_high_gev": 144.0,
+        "excess_fb": 7.64769903639339e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 150.0,
+        "mass_high_gev": 150.5,
+        "excess_fb": 1.0227591021341916e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 151.5,
+        "mass_high_gev": 152.0,
+        "excess_fb": 1.2918897689421713e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 152.5,
+        "mass_high_gev": 153.0,
+        "excess_fb": 2.0291042210534085e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 154.0,
+        "mass_high_gev": 154.5,
+        "excess_fb": 2.4246471019298554e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 157.5,
+        "mass_high_gev": 158.0,
+        "excess_fb": 2.9812228577498663e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 158.5,
+        "mass_high_gev": 159.0,
+        "excess_fb": 2.1202760468476932e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 160.0,
+        "mass_high_gev": 160.5,
+        "excess_fb": 5.525573079935217e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 160.5,
+        "mass_high_gev": 161.0,
+        "excess_fb": 6.560592729536532e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 161.5,
+        "mass_high_gev": 162.0,
+        "excess_fb": 1.9489831135491298e-05
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 162.0,
+        "mass_high_gev": 162.5,
+        "excess_fb": 8.855743777785342e-06
+      },
+      {
+        "flavour": "4mu",
+        "mass_low_gev": 162.5,
+        "mass_high_gev": 163.0,
+        "excess_fb": 6.546441339267718e-06
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 113.0,
+        "mass_high_gev": 113.5,
+        "excess_fb": 0.00040086372972689046
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 131.0,
+        "mass_high_gev": 131.5,
+        "excess_fb": 0.0003580102019564435
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 131.5,
+        "mass_high_gev": 132.0,
+        "excess_fb": 0.0002998764063276687
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 134.5,
+        "mass_high_gev": 135.0,
+        "excess_fb": 0.00040190152963283723
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 138.5,
+        "mass_high_gev": 139.0,
+        "excess_fb": 0.0004744754825386083
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 143.5,
+        "mass_high_gev": 144.0,
+        "excess_fb": 0.0004285534534977419
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 146.5,
+        "mass_high_gev": 147.0,
+        "excess_fb": 0.000352399007798522
+      },
+      {
+        "flavour": "2e2mu",
+        "mass_low_gev": 158.5,
+        "mass_high_gev": 159.0,
+        "excess_fb": 0.0002581590904604516
+      }
+    ]
+  }
+}

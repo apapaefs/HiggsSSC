@@ -1,0 +1,120 @@
+{
+  "definition": "Hard 116 <= m4l < 134 GeV, pTl > 6 GeV, |eta_l| < 3, two OSSF pairs with min mass > 6 and max mass between 60 and 110 GeV",
+  "shards": [
+    {
+      "flavour": "mixed",
+      "sha256": "1c67af6da996c6eab6b7a9bbf0c8bbe78c76c8fbbb94c66de2dfa623e5fccc18",
+      "events": 2500,
+      "passing": 18,
+      "negative_weights": 0,
+      "hard_fb": 2.290036,
+      "hard_integral_se_fb": 0.01098415,
+      "selected_fb": 0.016488259200000004,
+      "source_mc_se_fb": 0.0038730786303384813,
+      "selected_integral_se_fb": 7.908588e-05
+    },
+    {
+      "flavour": "4e",
+      "sha256": "f12e1898c4dca8264f26bfc2572961cc9d1b924fb12462d1b26fa0a7b9b0dbee",
+      "events": 313257,
+      "passing": 1226,
+      "negative_weights": 100,
+      "hard_fb": 0.9327009945430091,
+      "hard_integral_se_fb": 1.093034847661039,
+      "selected_fb": 0.0053527199693943935,
+      "source_mc_se_fb": 0.0008359033485733314,
+      "selected_integral_se_fb": 0.00048215807719165677,
+      "source_error_convention": "Square root of the sum of squared signed source contributions",
+      "inclusive_effective_events": 4771.234919019525,
+      "selected_effective_events": 41.00500953769018,
+      "source_sha256": "be5b15d26618aa6c7b96c45e81cc3db5fd37bb5a553998d32e57b91a6d5af0c5",
+      "charts": 876,
+      "pilot_normalized_selected_fb": 0.007067348767223121,
+      "repeated_chart_selected_se_fb": 0.0009619494015002546
+    },
+    {
+      "flavour": "4mu",
+      "sha256": "667dea4dc6b1dabcd3ce38ecc2c3ad1520fb1c3f4d5dc003bb925aeabbe3aaf9",
+      "events": 323358,
+      "passing": 1189,
+      "negative_weights": 115,
+      "hard_fb": 0.9078796524892896,
+      "hard_integral_se_fb": 0.40375842332796313,
+      "selected_fb": 0.005282489355087093,
+      "source_mc_se_fb": 0.0008790906582698975,
+      "selected_integral_se_fb": 0.00046333288953134973,
+      "source_error_convention": "Square root of the sum of squared signed source contributions",
+      "inclusive_effective_events": 8189.25529440874,
+      "selected_effective_events": 36.108540202257196,
+      "source_sha256": "ec54c804260aefea5b80ec318204068bbd6f90fb1a857290c76cd22cec5e3bfa",
+      "charts": 876,
+      "pilot_normalized_selected_fb": 0.0072404636000466885,
+      "repeated_chart_selected_se_fb": 0.0007143852247184071
+    }
+  ],
+  "by_flavour": {
+    "mixed": {
+      "events": 2500,
+      "passing": 18,
+      "selected_fb": 0.016488259200000004,
+      "source_mc_se_fb": 0.003873078630338481,
+      "selected_integral_se_fb": 7.908588e-05
+    },
+    "4e": {
+      "events": 313257,
+      "passing": 1226,
+      "selected_fb": 0.0053527199693943935,
+      "source_mc_se_fb": 0.0008359033485733315,
+      "selected_integral_se_fb": 0.00048215807719165677
+    },
+    "4mu": {
+      "events": 323358,
+      "passing": 1189,
+      "selected_fb": 0.005282489355087093,
+      "source_mc_se_fb": 0.0008790906582698975,
+      "selected_integral_se_fb": 0.0004633328895313497
+    }
+  },
+  "sum_over_listed_flavours_fb": 0.02712346852448149,
+  "source_mc_se_fb": 0.0040586047935710756,
+  "same_flavour_universality": {
+    "electron_minus_muon_fb": 7.023061430730046e-05,
+    "source_mc_se_fb": 0.0012130683383938063,
+    "difference_over_source_mc_se": 0.057895018841470275
+  },
+  "importance_comparison": {
+    "mixed": {
+      "direct_fb": 0.016488259200000004,
+      "importance_fb": 0.01801385776393903,
+      "difference_fb": -0.001525598563939027,
+      "difference_source_mc_se_fb": 0.005337217665866352,
+      "direct_to_importance": 0.9153097252164919,
+      "difference_over_source_mc_se": -0.28584154880844415
+    },
+    "4e": {
+      "direct_fb": 0.0053527199693943935,
+      "importance_fb": 0.010169039669385895,
+      "difference_fb": -0.004816319699991502,
+      "difference_source_mc_se_fb": 0.0024023187027215442,
+      "direct_to_importance": 0.5263741851168964,
+      "difference_over_source_mc_se": -2.0048629245300296
+    },
+    "4mu": {
+      "direct_fb": 0.005282489355087093,
+      "importance_fb": 0.01386910816822151,
+      "difference_fb": -0.008586618813134416,
+      "difference_source_mc_se_fb": 0.005189270402405894,
+      "direct_to_importance": 0.3808816897968204,
+      "difference_over_source_mc_se": -1.654687103827431
+    },
+    "sum": {
+      "direct_fb": 0.02712346852448149,
+      "importance_fb": 0.042052005601546434,
+      "difference_fb": -0.014928537077064943,
+      "difference_source_mc_se_fb": 0.007822119589444246,
+      "direct_to_importance": 0.6449982143891858,
+      "difference_over_source_mc_se": -1.9085027921601492
+    }
+  },
+  "reference_sha256": "9ee8cf17d07dbb593cb1f77770befef8ba9d7ac30262dffe64af5cc050fcc7e9"
+}

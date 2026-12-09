@@ -45,7 +45,9 @@ int main(int argc, char **argv) {
   config.seed=std::stoull(argv[2]);
   Diagnostics diagnostics;
   for (auto src : requested) {
-    if (tree->GetBranch("numparticles")->GetEntry(src)<=0 || n<0 || n>kMaxParticles ||
+    // A TChain selects a component using the global entry. Its branches use the local entry.
+    const auto local=tree->LoadTree(src);
+    if (local<0 || tree->GetBranch("numparticles")->GetEntry(local)<=0 || n<0 || n>kMaxParticles ||
         tree->GetEntry(src)<=0) throw std::runtime_error("Invalid input entry");
     std::vector<Particle> particles;
     for (int i=0;i<n;++i) particles.push_back({from_array(objects,i),int(std::lround(objects[4][i])),i});

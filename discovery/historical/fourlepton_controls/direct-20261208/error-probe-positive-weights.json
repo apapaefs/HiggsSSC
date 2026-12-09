@@ -1,0 +1,115 @@
+{
+  "description": "Positive and negative hard source weights normalized to each signed MadEvent chart integral before taking an equal mean across its four independent replicas. All dimensional values are fb.",
+  "replicas": {
+    "680011": {
+      "flavour": "4e",
+      "chart": "1985",
+      "events": 42,
+      "negative_events": 0,
+      "positive_source_fb": 0.0014154,
+      "negative_source_fb": 0.0,
+      "integral_fb": 0.0014154,
+      "native_absolute_integration_fb": 0.0014154,
+      "positive_to_signed_source_ratio": 1.0
+    },
+    "680012": {
+      "flavour": "4mu",
+      "chart": "1001.007",
+      "events": 13,
+      "negative_events": 0,
+      "positive_source_fb": 6.7193999999999996e-06,
+      "negative_source_fb": 0.0,
+      "integral_fb": 6.7193999999999996e-06,
+      "native_absolute_integration_fb": 6.719900000000001e-06,
+      "positive_to_signed_source_ratio": 1.0
+    },
+    "680013": {
+      "flavour": "4e",
+      "chart": "1985",
+      "events": 92,
+      "negative_events": 0,
+      "positive_source_fb": 0.00128,
+      "negative_source_fb": 0.0,
+      "integral_fb": 0.00128,
+      "native_absolute_integration_fb": 0.00128,
+      "positive_to_signed_source_ratio": 1.0
+    },
+    "680014": {
+      "flavour": "4mu",
+      "chart": "1001.007",
+      "events": 72,
+      "negative_events": 0,
+      "positive_source_fb": 8.258800000000001e-06,
+      "negative_source_fb": 0.0,
+      "integral_fb": 8.258800000000001e-06,
+      "native_absolute_integration_fb": 8.2627e-06,
+      "positive_to_signed_source_ratio": 1.0
+    },
+    "680015": {
+      "flavour": "4e",
+      "chart": "1985",
+      "events": 4,
+      "negative_events": 0,
+      "positive_source_fb": 0.0032850999999999996,
+      "negative_source_fb": 0.0,
+      "integral_fb": 0.0032851,
+      "native_absolute_integration_fb": 0.0032851,
+      "positive_to_signed_source_ratio": 1.0
+    },
+    "680016": {
+      "flavour": "4mu",
+      "chart": "1001.007",
+      "events": 41,
+      "negative_events": 0,
+      "positive_source_fb": 7.3509e-06,
+      "negative_source_fb": 0.0,
+      "integral_fb": 7.3509e-06,
+      "native_absolute_integration_fb": 7.3516e-06,
+      "positive_to_signed_source_ratio": 1.0
+    },
+    "680017": {
+      "flavour": "4e",
+      "chart": "1985",
+      "events": 49,
+      "negative_events": 0,
+      "positive_source_fb": 0.0006747400000000001,
+      "negative_source_fb": 0.0,
+      "integral_fb": 0.0006747400000000001,
+      "native_absolute_integration_fb": 0.0006747400000000001,
+      "positive_to_signed_source_ratio": 1.0
+    },
+    "680018": {
+      "flavour": "4mu",
+      "chart": "1001.007",
+      "events": 17,
+      "negative_events": 0,
+      "positive_source_fb": 1.3056e-05,
+      "negative_source_fb": 0.0,
+      "integral_fb": 1.3056e-05,
+      "native_absolute_integration_fb": 1.3057e-05,
+      "positive_to_signed_source_ratio": 1.0
+    }
+  },
+  "summary": {
+    "4e": {
+      "positive_source_fb": 0.00166381,
+      "negative_source_fb": 0.0,
+      "signed_fb": 0.00166381,
+      "negative_events": 0,
+      "positive_to_signed_source_ratio": 1.0,
+      "max_replica_positive_to_signed_source_ratio": 1.0,
+      "native_integral_positive_fb": 0.00166381,
+      "native_positive_to_signed_ratio": 1.0
+    },
+    "4mu": {
+      "positive_source_fb": 8.846275e-06,
+      "negative_source_fb": 0.0,
+      "signed_fb": 8.846275e-06,
+      "negative_events": 0,
+      "positive_to_signed_source_ratio": 1.0,
+      "max_replica_positive_to_signed_source_ratio": 1.0,
+      "native_integral_positive_fb": 8.847037500000001e-06,
+      "native_positive_to_signed_ratio": 1.0000861944716846
+    }
+  }
+}

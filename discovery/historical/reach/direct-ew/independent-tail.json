@@ -1,0 +1,28 @@
+{
+  "toys_per_check": 15000,
+  "seed": 359012,
+  "results": [
+    {
+      "file": "combined-sideband-scan.json",
+      "requested_power": 0.5,
+      "global_p_tilt": 2.8757170852955576e-07,
+      "difference_in_standard_errors": -0.5769029756296913,
+      "probability": 2.8516561405456955e-07,
+      "mc_se": 7.061496627700162e-10,
+      "sum_local_probabilities": 3.3756772561109285e-07,
+      "max_local_probability": 2.411827347862737e-09,
+      "mean_multiplicity_reciprocal": 0.844765634920635
+    },
+    {
+      "file": "combined-sideband-scan.json",
+      "requested_power": 0.9,
+      "global_p_tilt": 2.8184488184235855e-07,
+      "difference_in_standard_errors": 0.48286419654153434,
+      "probability": 2.837750351233658e-07,
+      "mc_se": 6.679787957929377e-10,
+      "sum_local_probabilities": 3.3098077398878535e-07,
+      "max_local_probability": 2.301221438457936e-09,
+      "mean_multiplicity_reciprocal": 0.8573761904761905
+    }
+  ]
+}

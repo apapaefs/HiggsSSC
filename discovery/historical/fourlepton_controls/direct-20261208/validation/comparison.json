@@ -1,0 +1,19 @@
+{
+  "shower_entries": 49,
+  "second_shard_first_index": 24,
+  "matched_later_candidates": [
+    {
+      "source": "48",
+      "channel": "2",
+      "mass_gev": "122.66696513733524",
+      "generator_weight": "1",
+      "response_probability": "0.42092557963242189",
+      "z2_gev": "35.9907614177814",
+      "softest_pt_gev": "20.830183294398463"
+    }
+  ],
+  "matching_tables": [
+    "gem",
+    "observables"
+  ]
+}

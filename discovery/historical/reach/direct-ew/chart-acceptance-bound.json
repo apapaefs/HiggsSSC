@@ -1,0 +1,118 @@
+{
+  "source_audit": {
+    "4e": {
+      "chart": "P1_qq_llllqq/G1985",
+      "native_chart_fb": 0.0048373999999999995,
+      "chart_sources": 3,
+      "peak_sources": 0,
+      "peak_fb": 0.0,
+      "accepted_negative_sources_100_170": 0,
+      "accepted_negative_sum_100_170_fb": 0.0
+    },
+    "4mu": {
+      "chart": "P1_qq_llllqq/G1001.007",
+      "native_chart_fb": 0.00023831,
+      "chart_sources": 3,
+      "peak_sources": 0,
+      "peak_fb": 0.0,
+      "accepted_negative_sources_100_170": 0,
+      "accepted_negative_sum_100_170_fb": 0.0
+    }
+  },
+  "repeat_stress_chart_limits_fb": {
+    "4e": 0.0029908820487422275,
+    "4mu": 1.3357985616498394e-05
+  },
+  "other_peak_background_fb": 0.13772223095335417,
+  "max_replica_positive_to_signed_integral": {
+    "4e": 1.0,
+    "4mu": 1.0002361117837941
+  },
+  "mass_hypotheses": 161,
+  "cases": {
+    "nominal_integrals": {
+      "all_in_peak_upper_fb": 0.005075766267799196,
+      "negative_allowance_fb": 5.6267799196027535e-08,
+      "exposures": [
+        {
+          "power_requested": 0.5,
+          "bounded_local": {
+            "target_power": 0.5,
+            "luminosity_fb_inv": 1.7204546056229184,
+            "design_months": 2.064545526747502,
+            "achieved_power": 0.501390763395313
+          },
+          "bounded_sufficient_global": {
+            "target_power": 0.5,
+            "luminosity_fb_inv": 2.39252938171952,
+            "design_months": 2.871035258063424,
+            "achieved_power": 0.5012322071912158
+          },
+          "nominal_local_fb_inv": 1.7068031065874785,
+          "nominal_sufficient_global_fb_inv": 2.3735893951482705
+        },
+        {
+          "power_requested": 0.9,
+          "bounded_local": {
+            "target_power": 0.9,
+            "luminosity_fb_inv": 2.9046015465109,
+            "design_months": 3.48552185581308,
+            "achieved_power": 0.9004954230789493
+          },
+          "bounded_sufficient_global": {
+            "target_power": 0.9,
+            "luminosity_fb_inv": 3.760928452216325,
+            "design_months": 4.51311414265959,
+            "achieved_power": 0.9000033328742395
+          },
+          "nominal_local_fb_inv": 2.886569090212754,
+          "nominal_sufficient_global_fb_inv": 3.7366796242486098
+        }
+      ]
+    },
+    "repeated_integration_stress": {
+      "all_in_peak_upper_fb": 0.0030042431883365375,
+      "negative_allowance_fb": 3.153977811559683e-09,
+      "exposures": [
+        {
+          "power_requested": 0.5,
+          "bounded_local": {
+            "target_power": 0.5,
+            "luminosity_fb_inv": 1.7148891436910185,
+            "design_months": 2.0578669724292222,
+            "achieved_power": 0.50135825463241
+          },
+          "bounded_sufficient_global": {
+            "target_power": 0.5,
+            "luminosity_fb_inv": 2.384855140110393,
+            "design_months": 2.8618261681324717,
+            "achieved_power": 0.5012425673006529
+          },
+          "nominal_local_fb_inv": 1.7068031065874785,
+          "nominal_sufficient_global_fb_inv": 2.3735893951482705
+        },
+        {
+          "power_requested": 0.9,
+          "bounded_local": {
+            "target_power": 0.9,
+            "luminosity_fb_inv": 2.8973050465521104,
+            "design_months": 3.4767660558625324,
+            "achieved_power": 0.9004975837230299
+          },
+          "bounded_sufficient_global": {
+            "target_power": 0.9,
+            "luminosity_fb_inv": 3.7510980959852542,
+            "design_months": 4.501317715182305,
+            "achieved_power": 0.9000026158947262
+          },
+          "nominal_local_fb_inv": 2.886569090212754,
+          "nominal_sufficient_global_fb_inv": 3.7366796242486098
+        }
+      ]
+    }
+  },
+  "diphoton_only_global_fb_inv": [
+    3.4030512921329,
+    5.124322793603307
+  ]
+}

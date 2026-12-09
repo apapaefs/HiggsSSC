@@ -146,7 +146,8 @@ void analyze(const std::string &name, uint64_t seed, const std::string &outname,
       }
     }
     // Validate the variable-length branch before reading its particle arrays.
-    if (tree->GetBranch("numparticles")->GetEntry(entry) <= 0 || count < 0 ||
+    const auto local = tree->LoadTree(entry);
+    if (local < 0 || tree->GetBranch("numparticles")->GetEntry(local) <= 0 || count < 0 ||
         count > kMaxParticles || tree->GetEntry(entry) <= 0 ||
         !std::isfinite(weight))
       throw std::runtime_error("invalid input event");
