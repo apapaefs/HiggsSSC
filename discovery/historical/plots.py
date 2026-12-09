@@ -330,7 +330,7 @@ def fourlepton_mass(archives, controls, output, lumi, study="fourlepton"):
     if study=="weighted-ew":
         detail=r"Full quark continuum and eight rare prompt processes, matrix-element-weighted EW $4\ell jj$"
     if study=="direct-ew-lepton":
-        detail=r"Full quark continuum and eight rare prompt processes, directly generated EW $4\ell jj$"
+        detail=r"$H\to ZZ^*\to4\ell$, $m_H=125$ GeV"
     if freeze_five:
         detail=r"First 200,000 $q\bar q$ showers per flavour" if study=="prefix" else r"Full $q\bar q$ samples, five rare prompt processes"
         if pack["pending_samples"]:
@@ -479,7 +479,7 @@ def fourlepton_observables(source, output, lumi, study="fourlepton"):
     if study=="weighted-ew":
         title+="\n"+r"Full quark continuum and eight rare prompt processes, matrix-element-weighted EW $4\ell jj$"
     if study=="direct-ew-lepton":
-        title+="\n"+r"Full quark continuum and eight rare prompt processes, directly generated EW $4\ell jj$"
+        title=rf"SSC expectation, $\sqrt{{s}}=40$ TeV, {lumi:g} fb$^{{-1}}$, $110\leq m_{{4\ell}}<160$ GeV"
     if freeze_five:
         title+="\n"+(r"First 200,000 $q\bar q$ showers per flavour" if study=="prefix" else r"Full $q\bar q$ samples, five rare prompt processes")
         nmissing=len(missing.union(controls["pending_samples"]))
